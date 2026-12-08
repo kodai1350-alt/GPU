@@ -1,0 +1,2124 @@
+{
+  "date": "2026-12-09",
+  "updatedAt": "2026-12-08T15:32:28.462Z",
+  "durationMs": 8755,
+  "totalOffersMatched": 678,
+  "gpusWithPrices": 39,
+  "shops": [
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "shortName": "Amazon",
+      "color": "#ff9900",
+      "defaultPointRate": 1,
+      "directFetch": true
+    },
+    {
+      "id": "pckoubou",
+      "name": "パソコン工房",
+      "shortName": "PC工房",
+      "color": "#00a0e9",
+      "defaultPointRate": 0,
+      "directFetch": false
+    },
+    {
+      "id": "dospara",
+      "name": "ドスパラ",
+      "shortName": "ドスパラ",
+      "color": "#3b82f6",
+      "defaultPointRate": 0.5,
+      "directFetch": true
+    },
+    {
+      "id": "pcones",
+      "name": "PCワンズ",
+      "shortName": "PCワンズ",
+      "color": "#ef4444",
+      "defaultPointRate": 0,
+      "directFetch": true
+    },
+    {
+      "id": "joshin",
+      "name": "Joshin",
+      "shortName": "Joshin",
+      "color": "#e11d48",
+      "defaultPointRate": 1,
+      "directFetch": false
+    },
+    {
+      "id": "biccamera",
+      "name": "ビックカメラ",
+      "shortName": "ビック",
+      "color": "#f43f5e",
+      "defaultPointRate": 10,
+      "directFetch": false
+    },
+    {
+      "id": "sofmap",
+      "name": "ソフマップ",
+      "shortName": "ソフマップ",
+      "color": "#0ea5e9",
+      "defaultPointRate": 10,
+      "directFetch": true
+    },
+    {
+      "id": "edion",
+      "name": "エディオン",
+      "shortName": "エディオン",
+      "color": "#2563eb",
+      "defaultPointRate": 1,
+      "directFetch": false
+    },
+    {
+      "id": "tsukumo",
+      "name": "ツクモ",
+      "shortName": "ツクモ",
+      "color": "#f59e0b",
+      "defaultPointRate": 1,
+      "directFetch": true
+    },
+    {
+      "id": "applied",
+      "name": "アプライド",
+      "shortName": "アプライド",
+      "color": "#8b5cf6",
+      "defaultPointRate": 1,
+      "directFetch": true
+    },
+    {
+      "id": "yodobashi",
+      "name": "ヨドバシカメラ",
+      "shortName": "ヨドバシ",
+      "color": "#dc2626",
+      "defaultPointRate": 10,
+      "directFetch": true
+    }
+  ],
+  "shopStats": {
+    "sofmap": {
+      "label": "ソフマップ",
+      "ok": true,
+      "count": 0,
+      "ms": 458
+    },
+    "applied": {
+      "label": "アプライド",
+      "ok": true,
+      "count": 0,
+      "ms": 629
+    },
+    "tsukumo": {
+      "label": "ツクモ",
+      "ok": true,
+      "count": 51,
+      "ms": 794
+    },
+    "yodobashi": {
+      "label": "ヨドバシカメラ",
+      "ok": true,
+      "count": 114,
+      "ms": 2187
+    },
+    "pcones": {
+      "label": "PCワンズ",
+      "ok": true,
+      "count": 0,
+      "ms": 2280
+    },
+    "amazon": {
+      "label": "Amazon",
+      "ok": true,
+      "count": 267,
+      "ms": 4438
+    },
+    "kakaku": {
+      "label": "価格.com（11ショップ集約）",
+      "ok": true,
+      "count": 156,
+      "ms": 6147
+    },
+    "dospara": {
+      "label": "ドスパラ",
+      "ok": true,
+      "count": 90,
+      "ms": 8693
+    }
+  },
+  "byGpu": {
+    "rtx-5090": {
+      "offers": {
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "エイスース ASUS ASUS TUF Gaming GeForce RTX 5090 32GB GDDR7 OC Edition グラフィックスカード TUF-RTX5090-O32G-GAMING",
+          "priceYen": 1654230,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001008954982/",
+          "source": "direct"
+        },
+        "sofmap": {
+          "shopId": "sofmap",
+          "title": "MSI GeForce RTX 5090 32G VENTUS 3X OC [PCIExp 32GB]",
+          "priceYen": 1298000,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001673984&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d101441978%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=7175b6925b17546795a6b26ce5e28d1d",
+          "source": "kakaku"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "MSI GeForce RTX 5090 32G VENTUS 3X OC [PCIExp 32GB]",
+          "priceYen": 1301011,
+          "originalPriceYen": null,
+          "explicitPointYen": 13010,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001673984&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DT6S77JK%252fref%253dasc_df_B0DT6S77JK1796695200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DT6S77JK_K0001673984_241%2526me%253dAN1VRQENFRJN5&Hash=eda394297c00769eb5ccbe93f49e9692",
+          "source": "kakaku"
+        },
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "MSI GeForce RTX 5090 32G VENTUS 3X OC [PCIExp 32GB]",
+          "priceYen": 1298000,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001673984&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F4711377301633%252F%253Fcid%253Dkakakukcom&Hash=ba5ea43ed3d8d4c628069917ba2d25c5",
+          "source": "kakaku"
+        },
+        "joshin": {
+          "shopId": "joshin",
+          "title": "MSI GeForce RTX 5090 32G VENTUS 3X OC [PCIExp 32GB]",
+          "priceYen": 1301010,
+          "originalPriceYen": null,
+          "explicitPointYen": 13010,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1877&PrdKey=K0001673984&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d3343316%26pid%3d884622237%26vc_url%3dhttps%253A%252F%252Fjoshinweb%252ejp%252Fperipheral%252F73081%252F4711377301633%252ehtml%253FACK%253DADKC%2526utm_source%253Dkakaku%2526utm_medium%253Daffiliate&Hash=32793799eb51f47b17fc09d74d9551a4",
+          "source": "kakaku"
+        },
+        "biccamera": {
+          "shopId": "biccamera",
+          "title": "MSI GeForce RTX 5090 32G VENTUS 3X OC [PCIExp 32GB]",
+          "priceYen": 1442230,
+          "originalPriceYen": null,
+          "explicitPointYen": 144223,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1676&PrdKey=K0001673984&Url=https%3a%2f%2flinksynergy.jrs5.com%2fdeeplink%3fid%3d%2fVv6e0WKODg%26mid%3d37404%26murl%3dhttps%253a%252f%252fwww%252ebiccamera%252ecom%252fbc%252fitem%252f13825995%252f&Hash=748e07946ea2aeb17781a112e8646465",
+          "source": "kakaku"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "GIGABYTE  GV-N5090AORUSX WB-32GD (GeForce RTX 5090 32GB)",
+          "priceYen": 1299980,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1892/IC521967.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 1298000,
+        "lowestShop": "ソフマップ.com",
+        "itemUrl": "https://kakaku.com/item/K0001673984/",
+        "title": "MSI GeForce RTX 5090 32G VENTUS 3X OC [PCIExp 32GB]"
+      }
+    },
+    "rtx-pro-6000-blackwell": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-4090": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-pro-5000-blackwell-48gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-5080": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "AORUS GeForce RTX 5080 INFINITY 16G　GV-N5080AORUS IF-16GD",
+          "priceYen": 394000,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫わずか",
+          "url": "https://shop.tsukumo.co.jp/goods/4988755076333/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "エイスース ASUS PRIME GeForce RTX 5080 16GB GDDR7 OC Edition グラフィックスカード PRIME-RTX5080-O16G",
+          "priceYen": 413020,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001008907122/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "COLORFUL iGame GeForce RTX 5080 Vulcan OC 16GB-V グラフィックボード 16GB GDDR7 液晶ディスプレイ搭載 オーバークロックモデル",
+          "priceYen": 339800,
+          "originalPriceYen": null,
+          "explicitPointYen": 3398,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0HSBMWRFD",
+          "source": "direct"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "Palit  NE75080019T2-GB2035S (GeForce RTX 5080 Infinity 3 16GB)",
+          "priceYen": 319800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1892/IC663515.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 316162,
+        "lowestShop": "OCNオンラインショップ",
+        "itemUrl": "https://kakaku.com/item/K0001803621/",
+        "title": "Colorful iGame GeForce RTX 5080 Vulcan OC 16GB-V [PCIExp 16GB]"
+      }
+    },
+    "rtx-pro-6000-blackwell-max-q": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-7900-xtx": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-9070-xt": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "Radeon RX 9070XT Challenger 16G　RX9070XT CL 16G",
+          "priceYen": 159800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫わずか",
+          "url": "https://shop.tsukumo.co.jp/goods/4710483942761/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "エイスース ASUS Prime Radeon RX 9070 XT OC Edition 16GB GDDR6 グラフィックボード PRIME-RX9070XT-O16G",
+          "priceYen": 165950,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001008980898/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "XFX Swift AMD Radeon RX 9070XT トリプルファン ゲーミングエディション 16GB GDDR6 HDMI 3xDP AMD RDNA 4 RX-97TSWF3B9",
+          "priceYen": 151800,
+          "originalPriceYen": null,
+          "explicitPointYen": 1518,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0DXLG4FJ3",
+          "source": "direct"
+        },
+        "joshin": {
+          "shopId": "joshin",
+          "title": "ASUS PRIME-RX9070XT-O16G-WHITE [PCIExp 16GB]",
+          "priceYen": 173600,
+          "originalPriceYen": null,
+          "explicitPointYen": 1736,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1877&PrdKey=K0001711303&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d3343316%26pid%3d884622237%26vc_url%3dhttps%253A%252F%252Fjoshinweb%252ejp%252Fperipheral%252F48275%252F0199291234246%252ehtml%253FACK%253DADKC%2526utm_source%253Dkakaku%2526utm_medium%253Daffiliate&Hash=5cbc4aebbf31898644003d05d13608c9",
+          "source": "kakaku"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "ASRock  AMD Radeon RX 9070 XT Challenger 16GB (RX9070XT CL 16G)",
+          "priceYen": 159800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1891/IC566229.html",
+          "source": "direct"
+        },
+        "pckoubou": {
+          "shopId": "pckoubou",
+          "title": "Crowxis CXA-RX9070XT-16G/TF/BK [PCIExp 16GB]",
+          "priceYen": 179800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=3909&PrdKey=K0001806915&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%253D%252FVv6e0WKODg%2526subid%253D1%2526offerid%253D81293%252E1%2526type%253D10%2526tmpid%253D1863%2526RD%255FPARM1%253Dhttp%25253A%25252F%25252Fwww%252Epc%252Dkoubou%252Ejp%25252Fproducts%25252Fdetail%252Ephp%253Fproduct%255Fid%253D1272376&Hash=5c8a84a9d31047e89bf1d2418bd8bf27",
+          "source": "kakaku"
+        },
+        "sofmap": {
+          "shopId": "sofmap",
+          "title": "ASUS PRIME-RX9070XT-O16G-WHITE [PCIExp 16GB]",
+          "priceYen": 171501,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001711303&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d101740313%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=9537f351ac821060536df335bc9aef7b",
+          "source": "kakaku"
+        },
+        "biccamera": {
+          "shopId": "biccamera",
+          "title": "ASUS PRIME-RX9070XT-O16G-WHITE [PCIExp 16GB]",
+          "priceYen": 173600,
+          "originalPriceYen": null,
+          "explicitPointYen": 1736,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1925&PrdKey=K0001711303&Url=https%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d0%26offerid%3d139701.1%26type%3d10%26tmpid%3d2284%26RD_PARM1%3dhttps%25253A%25252F%25252Fwww.kojima.net%25252Fec%25252Fprod_detail.html%25253Fprod%25253D0199291234246%252526sku%25253D0199291234246%252526utm_source%25253Daffiliate%252526utm_medium%25253Dcpa%252526utm_campaign%25253Daff_01_kakaku%252526argument%25253DHk5pL55q%252526dmai%25253Daf_01_kakaku&Hash=6e71dbfb6eb45a283929cb9f2f70238b",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 164800,
+        "lowestShop": "ソフマップ.com",
+        "itemUrl": "https://kakaku.com/item/K0001764789/",
+        "title": "ASRock Radeon RX 9070 XT Taichi White 16GB OC [PCIExp 16GB]"
+      }
+    },
+    "rtx-4080-super": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "MSI GeForce RTX 4080 SUPER 16G VENTUS 3X OC [PCIExp 16GB]",
+          "priceYen": 338523,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001603033&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0CSZBB691%252fref%253dasc_df_B0CSZBB6911796684400000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0CSZBB691_K0001603033_3ed%2526me%253dA17MDEBLR1WREM&Hash=929ae7f668a4330cd7b916ba5c82a805",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 338523,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001603033/",
+        "title": "MSI GeForce RTX 4080 SUPER 16G VENTUS 3X OC [PCIExp 16GB]"
+      }
+    },
+    "ai-pro-r9700": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-4080": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 399800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001544294/",
+        "title": "GIGABYTE GV-N4080EAGLE OC-16GD [PCIExp 16GB]"
+      }
+    },
+    "rtx-5070-ti": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "MSI GeForce RTX 5070 Ti 16G VENTUS 3X PZ OC [PCIExp 16GB]",
+          "priceYen": 229799,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001717841&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F4711377404358%252F%253Fcid%253Dkakakukcom&Hash=3f8c838159a64ff6c7181e6a0ec8f04d",
+          "source": "kakaku"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "エイスース ASUS PRIME GeForce RTX 5070 Ti 16GB GDDR7 OC Edition グラフィックスカード PRIME-RTX5070TI-O16G",
+          "priceYen": 285550,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001008949599/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "PNY GeFORCE RTX 5070 Ti 16GB Overclocked TripleFan グラフィックスボード VCG5070T16TFXPB1-O VD9079",
+          "priceYen": 240202,
+          "originalPriceYen": 263436,
+          "explicitPointYen": 2402,
+          "isSale": true,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0DXL7GSYC",
+          "source": "direct"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "Palit  NE7507T019T2-GB2031U (GeForce RTX 5070 Ti GamingPro-S 16GB)",
+          "priceYen": 235800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1892/IC526330.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 229799,
+        "lowestShop": "TSUKUMO",
+        "itemUrl": "https://kakaku.com/item/K0001717841/",
+        "title": "MSI GeForce RTX 5070 Ti 16G VENTUS 3X PZ OC [PCIExp 16GB]"
+      }
+    },
+    "rx-9070": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "ASUS PRIME-RX9070-O16G [PCIExp 16GB]",
+          "priceYen": 139800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001679963&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DZBT1KT8%252fref%253dasc_df_B0DZBT1KT81796673600000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DZBT1KT8_K0001679963_262%2526me%253dA2VZ32DT2QREJU&Hash=6335f705b4c63554a9dacfb1e81bab23",
+          "source": "kakaku"
+        },
+        "joshin": {
+          "shopId": "joshin",
+          "title": "ASRock Radeon RX 9070 Challenger 16GB [PCIExp 16GB]",
+          "priceYen": 125800,
+          "originalPriceYen": null,
+          "explicitPointYen": 1258,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1877&PrdKey=K0001680011&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d3343316%26pid%3d884622237%26vc_url%3dhttps%253A%252F%252Fjoshinweb%252ejp%252Fperipheral%252F48275%252F4711581490475%252ehtml%253FACK%253DADKC%2526utm_source%253Dkakaku%2526utm_medium%253Daffiliate&Hash=69fd2f87401850320b17275f99ce2eb4",
+          "source": "kakaku"
+        },
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "ASRock Radeon RX 9070 Challenger 16GB [PCIExp 16GB]",
+          "priceYen": 125800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001680011&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F4711581490475%252F%253Fcid%253Dkakakukcom&Hash=329ab063134e406e6cdd36f7c23adae3",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 125800,
+        "lowestShop": "Joshin",
+        "itemUrl": "https://kakaku.com/item/K0001680011/",
+        "title": "ASRock Radeon RX 9070 Challenger 16GB [PCIExp 16GB]"
+      }
+    },
+    "rx-7900-xt": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "Sapphire 21323-01-20G AMD Radeon RX 7900 XT ゲーミンググラフィックスカード 20GB GDDR6 AMD RDNA 3 ブラック",
+          "priceYen": 179378,
+          "originalPriceYen": null,
+          "explicitPointYen": 1794,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0BMNGT8XM",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 236046,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001503594/",
+        "title": "XFX RX-79TMERCU9 [PCIExp 20GB]"
+      }
+    },
+    "rtx-4070-ti-super": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "MSI GeForce RTX 4070 Ti SUPER 16G VENTUS 3X OC [PCIExp 16GB]",
+          "priceYen": 349800,
+          "originalPriceYen": null,
+          "explicitPointYen": 3498,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001601176&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0CQMRVZ3M%252fref%253dasc_df_B0CQMRVZ3M1796695200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0CQMRVZ3M_K0001601176_98e%2526me%253dA1AHTBIQ6XNC38&Hash=f3704818debedc383c0a921110bfc131",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 323131,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001625064/",
+        "title": "PNY GeForce RTX 4070 Ti SUPER 16GB OC XLR8 ARGB オーバークロック トリプルファン VERTO VCG4070TS16TFXXPB1-O [PCIExp 16GB]"
+      }
+    },
+    "rtx-4070-ti": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 279000,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001507103/",
+        "title": "ASUS TUF-RTX4070TI-12G-GAMING [PCIExp 12GB]"
+      }
+    },
+    "rtx-5070": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "GeForce RTX 5070 12G VENTUS 2X OC",
+          "priceYen": 149980,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://shop.tsukumo.co.jp/goods/4711377308229/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "MSI エムエスアイ GeForce RTX 5070 12G VENTUS 2X OC グラフィックボード GeForce RTX 5070 12G VENTUS 2X OC",
+          "priceYen": 165530,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001008988438/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "MSI GeForce RTX 5070 12G VENTUS 2X OC グラフィックスボード VD9071",
+          "priceYen": 150482,
+          "originalPriceYen": 168486,
+          "explicitPointYen": 1505,
+          "isSale": true,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0DX7JJ87N",
+          "source": "direct"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "MSI  GeForce RTX 5070 12G VENTUS 2X OC (GeForce RTX 5070 12GB)",
+          "priceYen": 149980,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1892/IC522757.html",
+          "source": "direct"
+        },
+        "pckoubou": {
+          "shopId": "pckoubou",
+          "title": "MSI GeForce RTX 5070 12G VENTUS 2X OC [PCIExp 12GB]",
+          "priceYen": 166800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=3909&PrdKey=K0001679747&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%253D%252FVv6e0WKODg%2526subid%253D1%2526offerid%253D81293%252E1%2526type%253D10%2526tmpid%253D1863%2526RD%255FPARM1%253Dhttp%25253A%25252F%25252Fwww%252Epc%252Dkoubou%252Ejp%25252Fproducts%25252Fdetail%252Ephp%253Fproduct%255Fid%253D1133257&Hash=a09bb5e3b1f250bcd80781b8cb951190",
+          "source": "kakaku"
+        },
+        "biccamera": {
+          "shopId": "biccamera",
+          "title": "ASUS DUAL-RTX5070-O12G [PCIExp 12GB]",
+          "priceYen": 166440,
+          "originalPriceYen": null,
+          "explicitPointYen": 16644,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1925&PrdKey=K0001692991&Url=https%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d0%26offerid%3d139701.1%26type%3d10%26tmpid%3d2284%26RD_PARM1%3dhttps%25253A%25252F%25252Fwww.kojima.net%25252Fec%25252Fprod_detail.html%25253Fprod%25253D0199291046214%252526sku%25253D0199291046214%252526utm_source%25253Daffiliate%252526utm_medium%25253Dcpa%252526utm_campaign%25253Daff_01_kakaku%252526argument%25253DHk5pL55q%252526dmai%25253Daf_01_kakaku&Hash=00b763647295e24bb664a64eca511861",
+          "source": "kakaku"
+        },
+        "sofmap": {
+          "shopId": "sofmap",
+          "title": "ASUS DUAL-RTX5070-O12G [PCIExp 12GB]",
+          "priceYen": 167800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001692991&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d101574599%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=5f3857e6d74033bdfc1f8d357a17491a",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 148254,
+        "lowestShop": "ディーライズ",
+        "itemUrl": "https://kakaku.com/item/K0001679747/",
+        "title": "MSI GeForce RTX 5070 12G VENTUS 2X OC [PCIExp 12GB]"
+      }
+    },
+    "rx-7900-gre": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-9070-gre-12gb": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "ASRock Radeon RX 9070 GRE Challenger 12GB [PCIExp 12GB]",
+          "priceYen": 91204,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001807962&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F4711581495043%252F%253Fcid%253Dkakakukcom&Hash=d497073c19b49502ff74c5d32e569ef5",
+          "source": "kakaku"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "クロウシス CROWXIS Radeon RX9070GRE 搭載グラフィックボード CXA-RX9070GRE-12G/TF/BK",
+          "priceYen": 109780,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001010276655/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "GIGABYTE Radeon RX 9070 GRE グラフィックボード PCI-E 5.0 GDDR6 12GB Boost 2920MHz 4画面出力 WINDFORCE冷却システム 【国内正規代理店品】 GV-R907GREGAMING OC-12GD",
+          "priceYen": 99800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0H3L65FCZ",
+          "source": "direct"
+        },
+        "joshin": {
+          "shopId": "joshin",
+          "title": "ASRock Radeon RX 9070 GRE Challenger 12GB [PCIExp 12GB]",
+          "priceYen": 94980,
+          "originalPriceYen": null,
+          "explicitPointYen": 949,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1877&PrdKey=K0001807962&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d3343316%26pid%3d884622237%26vc_url%3dhttps%253A%252F%252Fjoshinweb%252ejp%252Fperipheral%252F48275%252F4711581495043%252ehtml%253FACK%253DADKC%2526utm_source%253Dkakaku%2526utm_medium%253Daffiliate&Hash=634c496550901b34163574964fb14dcc",
+          "source": "kakaku"
+        },
+        "pckoubou": {
+          "shopId": "pckoubou",
+          "title": "ASRock Radeon RX 9070 GRE Challenger 12GB [PCIExp 12GB]",
+          "priceYen": 99800,
+          "originalPriceYen": null,
+          "explicitPointYen": 453,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=3909&PrdKey=K0001807962&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%253D%252FVv6e0WKODg%2526subid%253D1%2526offerid%253D81293%252E1%2526type%253D10%2526tmpid%253D1863%2526RD%255FPARM1%253Dhttp%25253A%25252F%25252Fwww%252Epc%252Dkoubou%252Ejp%25252Fproducts%25252Fdetail%252Ephp%253Fproduct%255Fid%253D1272850&Hash=5c6f859bec31ebdf7e766ebda44ce261",
+          "source": "kakaku"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "GIGABYTE  GV-R907GREGAMING OC-12GD (Radeon RX 9070 GRE 12GB)",
+          "priceYen": 93800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1891/IC637640.html",
+          "source": "direct"
+        },
+        "sofmap": {
+          "shopId": "sofmap",
+          "title": "GIGABYTE GV-R907GREGAMING OC-12GD [PCIExp 12GB]",
+          "priceYen": 144800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001787993&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d102070391%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=d50097cda41ac8f5aa85cd005a57c7f8",
+          "source": "kakaku"
+        },
+        "biccamera": {
+          "shopId": "biccamera",
+          "title": "GIGABYTE GV-R907GREGAMING OC-12GD [PCIExp 12GB]",
+          "priceYen": 160980,
+          "originalPriceYen": null,
+          "explicitPointYen": 16098,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1676&PrdKey=K0001787993&Url=https%3a%2f%2flinksynergy.jrs5.com%2fdeeplink%3fid%3d%2fVv6e0WKODg%26mid%3d37404%26murl%3dhttps%253a%252f%252fwww%252ebiccamera%252ecom%252fbc%252fitem%252f15178045%252f&Hash=5061f071c1ce9b600e9647f9c069a4d2",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 91204,
+        "lowestShop": "TSUKUMO",
+        "itemUrl": "https://kakaku.com/item/K0001807962/",
+        "title": "ASRock Radeon RX 9070 GRE Challenger 12GB [PCIExp 12GB]"
+      }
+    },
+    "rtx-3090-ti": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-6950-xt": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 243875,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001440251/",
+        "title": "MSI Radeon RX 6950 XT GAMING X TRIO 16G [PCIExp 16GB]"
+      }
+    },
+    "rtx-4070-super": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "ASUS TUF-RTX4070S-O12G-GAMING [PCIExp 12GB]",
+          "priceYen": 235800,
+          "originalPriceYen": null,
+          "explicitPointYen": 2358,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001598928&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0CS6CJNHH%252fref%253dasc_df_B0CS6CJNHH1796684400000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0CS6CJNHH_K0001598928_6c2%2526me%253dA1AHTBIQ6XNC38&Hash=3eb2984e7924defe5d6b49a739ea89bd",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 232800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001598939/",
+        "title": "GIGABYTE GV-N407SWF3OC-12GD [PCIExp 12GB]"
+      }
+    },
+    "rx-6900-xt": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "ASRock Radeon RX 6900 XT OC Formula 16GB [PCIExp 16GB]",
+          "priceYen": 143550,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001350724&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0957GBK9W%252fref%253dasc_df_B0957GBK9W1796695200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0957GBK9W_K0001350724_200%2526me%253dA3KR0XCC5GL9N9&Hash=7a93f3e845ffd87afbb5bff50b2d829c",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 127800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001331384/",
+        "title": "MSI Radeon RX 6900 XT GAMING X TRIO 16G [PCIExp 16GB]"
+      }
+    },
+    "rx-7800-xt": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "玄人志向 RD-RX7800XT-E16GB/DF [PCIExp 16GB]",
+          "priceYen": 129800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001642766&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DCG2QCNB%252fref%253dasc_df_B0DCG2QCNB1796662800000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DCG2QCNB_K0001642766_7c2%2526me%253dA36GTCSVBTK4SX&Hash=792d589b71faf1fa893a9e8963037d44",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 129800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001642766/",
+        "title": "玄人志向 RD-RX7800XT-E16GB/DF [PCIExp 16GB]"
+      }
+    },
+    "rtx-3090": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-pro-4500-blackwell": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-pro-4000-blackwell": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-3080-ti": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "ZOTAC ZOTAC GAMING GeForce RTX 3080 Ti AMP Holo ZT-A30810F-10P [PCIExp 12GB]",
+          "priceYen": 135000,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001359477&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB095Y9JQGR%252fref%253dasc_df_B095Y9JQGR1796695200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B095Y9JQGR_K0001359477_234%2526me%253dA1F8WPNDF7GYNT&Hash=e31235146362ee7d42747198b91ae0e9",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 135000,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001359477/",
+        "title": "ZOTAC ZOTAC GAMING GeForce RTX 3080 Ti AMP Holo ZT-A30810F-10P [PCIExp 12GB]"
+      }
+    },
+    "rx-6800-xt": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "MSI Radeon RX 6800 XT GAMING X TRIO 16G [PCIExp 16GB]",
+          "priceYen": 124284,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001323525&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB08RJ6YBH5%252fref%253dasc_df_B08RJ6YBH51796662800000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B08RJ6YBH5_K0001323525_5b9%2526me%253dA3PMBZ6IH0DZMD&Hash=94f114bd8e6a451471638fcab3c6e8c2",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 112800,
+        "lowestShop": "ディーライズ",
+        "itemUrl": "https://kakaku.com/item/K0001323525/",
+        "title": "MSI Radeon RX 6800 XT GAMING X TRIO 16G [PCIExp 16GB]"
+      }
+    },
+    "rtx-3080-12gb": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "MSI GeForce RTX 3080 GAMING Z TRIO 12G LHR [PCIExp 12GB]",
+          "priceYen": 183694,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001416128&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB09QKL8XG5%252fref%253dasc_df_B09QKL8XG51796673600000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B09QKL8XG5_K0001416128_355%2526me%253dA37RHH4EUQHMOH&Hash=a25b26909c0ca590258ea003a84b9776",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 183694,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001416128/",
+        "title": "MSI GeForce RTX 3080 GAMING Z TRIO 12G LHR [PCIExp 12GB]"
+      }
+    },
+    "arc-pro-b70": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-4070": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "MSI GeForce RTX 4070 VENTUS 2X 12G OC [PCIExp 12GB]",
+          "priceYen": 140000,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001529517&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0BZB7DS7Q%252fref%253dasc_df_B0BZB7DS7Q1796706000000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0BZB7DS7Q_K0001529517_cfa%2526me%253dA17MDEBLR1WREM&Hash=bdaaebcac8f523eb56e44d8ecede102c",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 140000,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001529517/",
+        "title": "MSI GeForce RTX 4070 VENTUS 2X 12G OC [PCIExp 12GB]"
+      }
+    },
+    "rtx-3080-10gb": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "MSI GeForce RTX 3080 GAMING X TRIO 10G [PCIExp 10GB]",
+          "priceYen": 97700,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001285835&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB08HR7SV3M%252fref%253dasc_df_B08HR7SV3M1796673600000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B08HR7SV3M_K0001285835_470%2526me%253dA16QJ1LUOSLN5D&Hash=29df294368a887838fdd4b5dcf44fc33",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 85000,
+        "lowestShop": "楽天市場",
+        "itemUrl": "https://kakaku.com/item/K0001289738/",
+        "title": "玄人志向 GALAKURO GAMING GG-RTX3080-E10GB/TP [PCIExp 10GB]"
+      }
+    },
+    "rx-7700-xt": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-9060-xt-16gb": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "XFX SWIFT AMD Radeon RX 9060XT OC Triple Fan Gaming Edition with 16GB GDDR6　RX-96TS316B7-GP/U",
+          "priceYen": 88800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫わずか",
+          "url": "https://shop.tsukumo.co.jp/goods/4589785196789/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "クロウシス CROWXIS Radeon RX9060XT 搭載グラフィックボード CXA-RX9060XT-16G/DF/BK",
+          "priceYen": 117850,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001010276656/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "【ブラックパッケージ】XFX Swift AMD Radeon™ RX 9060 XT OC 16GB White Gaming EditionホワイトゲーミングエディションRX-96TSW16WQ-1Y国内正規品",
+          "priceYen": 89800,
+          "originalPriceYen": null,
+          "explicitPointYen": 898,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0FY2KXPN1",
+          "source": "direct"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "GIGABYTE  GV-R9060XTGAMING OC-16GD (Radeon RX 9060 XT 16GB)",
+          "priceYen": 96800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1891/IC528537.html",
+          "source": "direct"
+        },
+        "biccamera": {
+          "shopId": "biccamera",
+          "title": "ASUS DUAL-RX9060XT-16G [PCIExp 16GB]",
+          "priceYen": 134130,
+          "originalPriceYen": null,
+          "explicitPointYen": 13413,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1925&PrdKey=K0001707620&Url=https%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d0%26offerid%3d139701.1%26type%3d10%26tmpid%3d2284%26RD_PARM1%3dhttps%25253A%25252F%25252Fwww.kojima.net%25252Fec%25252Fprod_detail.html%25253Fprod%25253D0199291196766%252526sku%25253D0199291196766%252526utm_source%25253Daffiliate%252526utm_medium%25253Dcpa%252526utm_campaign%25253Daff_01_kakaku%252526argument%25253DHk5pL55q%252526dmai%25253Daf_01_kakaku&Hash=a230af0d106ef51e85670f20a8a952d5",
+          "source": "kakaku"
+        },
+        "sofmap": {
+          "shopId": "sofmap",
+          "title": "ASUS DUAL-RX9060XT-16G [PCIExp 16GB]",
+          "priceYen": 142980,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001707620&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d101691668%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=c6950a7da30127521fde741b68e41289",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 94800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001693234/",
+        "title": "玄人志向 RD-RX9060XT-E16GB/DF [PCIExp 16GB]"
+      }
+    },
+    "rx-9060-xt-8gb": {
+      "offers": {
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "クロウシス CROWXIS Radeon RX9060XT 搭載グラフィックボード CXA-RX9060XT-8G/DF/WH",
+          "priceYen": 99780,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001010276657/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "玄人志向 RD-RX9060XT-E8GB/DF [PCIExp 8GB]",
+          "priceYen": 79800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001693233&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0FBRMYPP9%252fref%253dasc_df_B0FBRMYPP91796662800000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0FBRMYPP9_K0001693233_30b%2526me%253dA1P4H6L9Y738GS&Hash=23326c94f435b789707c06d7566b966c",
+          "source": "kakaku"
+        },
+        "joshin": {
+          "shopId": "joshin",
+          "title": "Crowxis CXA-RX9060XT-8G/DF/BK [PCIExp 8GB]",
+          "priceYen": 87800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1877&PrdKey=K0001810539&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d3343316%26pid%3d884622237%26vc_url%3dhttps%253A%252F%252Fjoshinweb%252ejp%252Fperipheral%252F48276%252F4988755077453%252ehtml%253FACK%253DADKC%2526utm_source%253Dkakaku%2526utm_medium%253Daffiliate&Hash=480a634eadbd13b8a0ed278d53eba67f",
+          "source": "kakaku"
+        },
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "Crowxis CXA-RX9060XT-8G/DF/BK [PCIExp 8GB]",
+          "priceYen": 87800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001810539&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F4988755077453%252F%253Fcid%253Dkakakukcom&Hash=fcdbb477158a500f3a1b9e7ad5a0baf0",
+          "source": "kakaku"
+        },
+        "pckoubou": {
+          "shopId": "pckoubou",
+          "title": "Crowxis CXA-RX9060XT-8G/DF/BK [PCIExp 8GB]",
+          "priceYen": 87800,
+          "originalPriceYen": null,
+          "explicitPointYen": 399,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=3909&PrdKey=K0001810539&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%253D%252FVv6e0WKODg%2526subid%253D1%2526offerid%253D81293%252E1%2526type%253D10%2526tmpid%253D1863%2526RD%255FPARM1%253Dhttp%25253A%25252F%25252Fwww%252Epc%252Dkoubou%252Ejp%25252Fproducts%25252Fdetail%252Ephp%253Fproduct%255Fid%253D1277426&Hash=480b8f2bd44e8adfd742a1db9f3ae9e8",
+          "source": "kakaku"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "GIGABYTE  GV-R9060XTGAMING OC-8GD (Radeon RX 9060 XT 8GB)",
+          "priceYen": 74800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1891/IC528538.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 79800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001693233/",
+        "title": "玄人志向 RD-RX9060XT-E8GB/DF [PCIExp 8GB]"
+      }
+    },
+    "rx-6800": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 168600,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001323526/",
+        "title": "MSI Radeon RX 6800 GAMING X TRIO 16G [PCIExp 16GB]"
+      }
+    },
+    "rtx-5060-ti-16gb": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "PNY GeForce RTX 5060 Ti 16GB Overclocked Dualfan　VCG5060T16DFXPB1-O",
+          "priceYen": 144980,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://shop.tsukumo.co.jp/goods/0751492795072/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "エイスース ASUS Dual GeForce RTX 5060 Ti 16GB GDDR7 White OC Edition グラフィックカード ホワイト DUAL-RTX5060TI-O16G-WHITE",
+          "priceYen": 157110,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": true,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001009404717/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "ASUS NVIDIA GeForce RTX 5060 Ti オーバークロック 16GB GDDR7 ビデオカード DUAL-RTX5060TI-O16G-WHITE 国内正規代理店品",
+          "priceYen": 133313,
+          "originalPriceYen": 176565,
+          "explicitPointYen": 1333,
+          "isSale": true,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0FQS5HKLS",
+          "source": "direct"
+        },
+        "sofmap": {
+          "shopId": "sofmap",
+          "title": "ASUS DUAL-RTX5060TI-O16G-WHITE [PCIExp 16GB]",
+          "priceYen": 131980,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001711990&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d101748423%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=36ca1e1da68a6bb3b9ba99e8df87258a",
+          "source": "kakaku"
+        },
+        "pckoubou": {
+          "shopId": "pckoubou",
+          "title": "ASUS DUAL-RTX5060TI-O16G-WHITE [PCIExp 16GB]",
+          "priceYen": 131980,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=3909&PrdKey=K0001711990&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%253D%252FVv6e0WKODg%2526subid%253D1%2526offerid%253D81293%252E1%2526type%253D10%2526tmpid%253D1863%2526RD%255FPARM1%253Dhttp%25253A%25252F%25252Fwww%252Epc%252Dkoubou%252Ejp%25252Fproducts%25252Fdetail%252Ephp%253Fproduct%255Fid%253D1177118&Hash=a20269ec33dda3f79ce7ffe2e0328e20",
+          "source": "kakaku"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "PNY  VCG5060T16TFXXPB1-O (GeForce RTX 5060 Ti 16GB)",
+          "priceYen": 143980,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1892/IC640024.html",
+          "source": "direct"
+        },
+        "biccamera": {
+          "shopId": "biccamera",
+          "title": "ASUS DUAL-RTX5060TI-O16G-WHITE [PCIExp 16GB]",
+          "priceYen": 163969,
+          "originalPriceYen": null,
+          "explicitPointYen": 16397,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1676&PrdKey=K0001711990&Url=https%3a%2f%2flinksynergy.jrs5.com%2fdeeplink%3fid%3d%2fVv6e0WKODg%26mid%3d37404%26murl%3dhttps%253a%252f%252fwww%252ebiccamera%252ecom%252fbc%252fitem%252f14474666%252f&Hash=c61781bff9139a34d0bc94eb6e6cda07",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 131980,
+        "lowestShop": "ソフマップ.com",
+        "itemUrl": "https://kakaku.com/item/K0001711990/",
+        "title": "ASUS DUAL-RTX5060TI-O16G-WHITE [PCIExp 16GB]"
+      }
+    },
+    "rtx-5060-ti-8gb": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "PNY GeForce RTX 5060 Ti 8GB Overclocked Dualfan　VCG5060T8DFXPB1-O",
+          "priceYen": 94800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://shop.tsukumo.co.jp/goods/0751492795652/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "カラフル COLORFUL GeForce RTX 5060 Ti搭載 グラフィックボード RTX5060Ti Gaming DUO 8GB-V",
+          "priceYen": 105330,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001010227764/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "GIGABYTE GeForce RTX 5060 Ti EAGLE OC ICE 8G グラフィックスボード GV-N506TEAGLE OC ICE-8GD",
+          "priceYen": 85000,
+          "originalPriceYen": null,
+          "explicitPointYen": 850,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0GVMTZQ2P",
+          "source": "direct"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "Palit  NE7506TH19P1-B67DR (GeForce RTX 5060 Ti RiTONA OC 8GB)",
+          "priceYen": 93800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1892/IC670683.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 93800,
+        "lowestShop": "ドスパラ",
+        "itemUrl": "https://kakaku.com/item/K0001808508/",
+        "title": "Palit Microsystems NE7506TH19P1-B67DR (GeForce RTX 5060 Ti RiTONA OC 8GB) [PCIExp 8GB] ドスパラ限定モデル"
+      }
+    },
+    "titan-rtx": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "arc-pro-b65": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-3070-ti": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "玄人志向 GALAKURO GAMING GG-RTX3070Ti-E8GB/TP [PCIExp 8GB]",
+          "priceYen": 98800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001361228&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB096SK53YL%252fref%253dasc_df_B096SK53YL1796662800000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B096SK53YL_K0001361228_7d5%2526me%253dA1DZU1PT1BJDKT&Hash=7ae23aa4c6b78266c00669dd6ea75df1",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 98800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001361228/",
+        "title": "玄人志向 GALAKURO GAMING GG-RTX3070Ti-E8GB/TP [PCIExp 8GB]"
+      }
+    },
+    "arc-b580": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-2080-ti": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-9060": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-pro-4000-blackwell-sff": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-3070": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "GAINWARD GeForce RTX 3070 Phantom+ NE63070019P2-1040M [PCIExp 8GB]",
+          "priceYen": 79800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001415958&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB09MS27FNC%252fref%253dasc_df_B09MS27FNC1796695200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B09MS27FNC_K0001415958_3c8%2526me%253dA12ZCJLPBF0NQF&Hash=69f8f9557e5c6700f2f8c6c446e2a338",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 60000,
+        "lowestShop": "楽天市場",
+        "itemUrl": "https://kakaku.com/item/K0001330846/",
+        "title": "玄人志向 GALAKURO GAMING GG-RTX3070-E8GB/OC/DF2 [PCIExp 8GB]"
+      }
+    },
+    "rtx-5060": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "GAINWARD GeForce RTX 5060 Ghost NE75060019P1-GB2063B [PCIExp 8GB]",
+          "priceYen": 78800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001690137&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F4710562245387%252F%253Fcid%253Dkakakukcom&Hash=e7b25f000e087629d72b60fbc7175354",
+          "source": "kakaku"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "GIGABYTE ギガバイト Geforce RTX 5060搭載 グラフィックボード GV-N5060WF2MAX OCV2-8GD",
+          "priceYen": 91250,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001010167084/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "MSI GeForce RTX 5060 8G VENTUS 2X OC グラフィックスボード VD9187",
+          "priceYen": 79801,
+          "originalPriceYen": null,
+          "explicitPointYen": 798,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0972BP9YR",
+          "source": "direct"
+        },
+        "pckoubou": {
+          "shopId": "pckoubou",
+          "title": "Manli M-N506NV2/D78G-M2677 [PCIExp 8GB]",
+          "priceYen": 74980,
+          "originalPriceYen": null,
+          "explicitPointYen": 340,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=3909&PrdKey=K0001810239&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%253D%252FVv6e0WKODg%2526subid%253D1%2526offerid%253D81293%252E1%2526type%253D10%2526tmpid%253D1863%2526RD%255FPARM1%253Dhttp%25253A%25252F%25252Fwww%252Epc%252Dkoubou%252Ejp%25252Fproducts%25252Fdetail%252Ephp%253Fproduct%255Fid%253D1277364&Hash=02d7e48e594d74a54c2cdd9263c8e1a2",
+          "source": "kakaku"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "Palit  NE75060V19P1-GB2051L (GeForce RTX 5060 Infinity 2 OC V1 8GB)",
+          "priceYen": 79800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1892/IC663514.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 74980,
+        "lowestShop": "パソコン工房",
+        "itemUrl": "https://kakaku.com/item/K0001810239/",
+        "title": "Manli M-N506NV2/D78G-M2677 [PCIExp 8GB]"
+      }
+    },
+    "arc-a770-8gb": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 72000,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001494128/",
+        "title": "ASRock Intel Arc A770 Phantom Gaming D 8GB OC [PCIExp 8GB]"
+      }
+    },
+    "rx-6750-xt": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 125061,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001440226/",
+        "title": "MSI Radeon RX 6750 XT MECH 2X 12G OC [PCIExp 12GB]"
+      }
+    },
+    "rtx-4060-ti-8gb": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "玄人志向 GK-RTX4060Ti-E8GB/WHITE/DF [PCIExp 8GB]",
+          "priceYen": 99800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001539763&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0C66G625Q%252fref%253dasc_df_B0C66G625Q1796673600000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0C66G625Q_K0001539763_1f4%2526me%253dA1WWE19YXVOKMO&Hash=574c058b794cf1026bdcf5fbc8486368",
+          "source": "kakaku"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 99800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001539763/",
+        "title": "玄人志向 GK-RTX4060Ti-E8GB/WHITE/DF [PCIExp 8GB]"
+      }
+    },
+    "arc-a770-16gb": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "Acer Predator BiFrost Intel Arc A770 OC ゲーミンググラフィックスカード (16GB GDDR6、PCIe 4.0、HDMI 2.0 1、DisplayPort 2.1)",
+          "priceYen": 78422,
+          "originalPriceYen": null,
+          "explicitPointYen": 784,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0BXJJ1CYK",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": null
+    },
+    "rtx-4060-ti-16gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "titan-v": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "arc-pro-b60": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-6700-xt": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "Sapphire NITRO+ Radeon RX 6700 XT OC グラフィックスボード 11306-01-20G VD7606",
+          "priceYen": 95000,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B08ZCBWMHC",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 89600,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001361296/",
+        "title": "MSI Radeon RX 6700 XT MECH 2X 12G OC [PCIExp 12GB]"
+      }
+    },
+    "arc-b570": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "SPARKLE Intel Arc B570 グラフィックカードOC版 デュアル AXL ファン「GUARDIAN」シリーズ [ B570 GUARDIAN OC 10GB ]",
+          "priceYen": 56712,
+          "originalPriceYen": null,
+          "explicitPointYen": 1701,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0DR337DJG",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 56712,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001670529/",
+        "title": "SPARKLE SPARKLE Intel Arc B570 GUARDIAN OC SB570G-10GOC [PCIExp 10GB]"
+      }
+    },
+    "arc-a750": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "WEELIAO Intel Arc A750 Aシリーズ グラフィックス 限定版 8GB PCI Express 4.0 グラフィックスカード GDDR6 | TBP 225 W",
+          "priceYen": 40133,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0CQSZHBCS",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 62110,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001486592/",
+        "title": "ASRock Intel Arc A750 Challenger D 8GB OC [PCIExp 8GB]"
+      }
+    },
+    "rtx-3060-ti-gddr6x": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-3060-ti": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 71500,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001316758/",
+        "title": "玄人志向 GALAKURO GK-RTX3060Ti-E8GB/WHITE [PCIExp 8GB]"
+      }
+    },
+    "rtx-2080-super": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-6700": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-7600-xt": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 108800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001601191/",
+        "title": "GIGABYTE GV-R76XTGAMING OC-16GD [PCIExp 16GB]"
+      }
+    },
+    "rtx-2080": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "titan-xp": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-7600": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "ASUS Dual Radeon RX 7600 EVO OCエディション 8GB GDDR6 ゲーミンググラフィックスカード (AMD Radeon RX7600、PCIe 4.0、HDMI 2.1 x 1、DisplayPort 1.4a)",
+          "priceYen": 56000,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0DKPGQT97",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 52800,
+        "lowestShop": "R．Bストア",
+        "itemUrl": "https://kakaku.com/item/K0001680201/",
+        "title": "ASUS DUAL-RX7600-O8G-EVO [PCIExp 8GB]"
+      }
+    },
+    "rtx-pro-2000-blackwell": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-4060": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 104649,
+        "lowestShop": "楽天市場",
+        "itemUrl": "https://kakaku.com/item/K0001548658/",
+        "title": "MSI GeForce RTX 4060 VENTUS 2X BLACK 8G OC [PCIExp 8GB]"
+      }
+    },
+    "arc-a580": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "titan-x": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-5050": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "GeForce RTX 5050 Gaming DUO 8GB-V",
+          "priceYen": 74800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://shop.tsukumo.co.jp/goods/4988755076920/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "エイスース ASUS Dual GeForce RTX 5050 8GB GDDR6 OC Edition グラフィックボード DUAL-RTX5050-O8G",
+          "priceYen": 70450,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001009227095/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "ASUS DUAL GeForce RTX 5050 8GB GDDR6 OC エディション ビデオカード DUAL-RTX5050-O8G 国内正規代理店品",
+          "priceYen": 64044,
+          "originalPriceYen": 84646,
+          "explicitPointYen": 640,
+          "isSale": true,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0FH5X31CY",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 64045,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001698728/",
+        "title": "ASUS DUAL-RTX5050-O8G [PCIExp 8GB]"
+      }
+    },
+    "rtx-2070-super": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1080-ti": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-6650-xt": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 71205,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001440128/",
+        "title": "MSI Radeon RX 6650 XT GAMING X 8G [PCIExp 8GB]"
+      }
+    },
+    "rx-6600-xt": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 60257,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001374716/",
+        "title": "GIGABYTE GV-R66XTGAMING OC-8GD [PCIExp 8GB]"
+      }
+    },
+    "rx-5700-xt": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-2070": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "vii": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-3060-12gb": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "RTX 3060 Battle AX DUO 12GB-V",
+          "priceYen": 69800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://shop.tsukumo.co.jp/goods/4988755078283/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "カラフル COLORFUL GeForce RTX 3060搭載 グラフィックボード RTX 3060 Battle AX DUO 12GB-V",
+          "priceYen": 76780,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001010260520/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "Colorful RTX 3060 グラフィックボード GDDR6 【国内正規代理店品】 RTX 3060 Battle AX DUO 12GB-V",
+          "priceYen": 69800,
+          "originalPriceYen": null,
+          "explicitPointYen": 698,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0HSC2V7W1",
+          "source": "direct"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "Palit  NE63060U19K9-PG190L (RTX 3060 Infinity 2 OC 12GB)",
+          "priceYen": 68981,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1487/IC648159.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 68981,
+        "lowestShop": "ドスパラ",
+        "itemUrl": "https://kakaku.com/item/K0001795496/",
+        "title": "Palit Microsystems NE63060U19K9-PG190L (GeForce RTX 3060 Infinity 2 OC 12GB) [PCIExp 12GB] ドスパラ限定モデル"
+      }
+    },
+    "rx-9050-8gb": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "Radeon RX 9050 GAMING OC 8G　GV-R9050GAMING OC-8GD",
+          "priceYen": 47971,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://shop.tsukumo.co.jp/goods/4988755076364/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "エイスース ASUS グラフィックボード DUAL-RX9050-O8G",
+          "priceYen": 61080,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": true,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001010009520/",
+          "source": "direct"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "GIGABYTE  GV-R9050GAMING OC-8GD (Radeon RX 9050 8GB)",
+          "priceYen": 47800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1891/IC656966.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 47800,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001795765/",
+        "title": "GIGABYTE GV-R9050GAMING OC-8GD [PCIExp 8GB]"
+      }
+    },
+    "rtx-2060-super": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-5700": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-6600": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 65048,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001394958/",
+        "title": "MSI Radeon RX 6600 MECH 2X 8G [PCIExp 8GB]"
+      }
+    },
+    "rtx-2060-12gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "arc-pro-b50": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-2060-6gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1080": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-5600-xt-14gbps": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-3060-8gb": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 66411,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001496138/",
+        "title": "MSI GeForce RTX 3060 VENTUS 2X 8G OC [PCIExp 8GB]"
+      }
+    },
+    "rx-vega-64": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-5600-xt-12gbps": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-5600": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1070-ti": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-vega-56": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1660-ti": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-3050-8gb": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 65705,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001419393/",
+        "title": "MSI GeForce RTX 3050 AERO ITX 8G OC [PCIExp 8GB]"
+      }
+    },
+    "gtx-1660-super": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1070": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-titan-x": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1660": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-6500-xt-4gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rtx-3050-6gb": {
+      "offers": {
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "GeForce RTX 3050 WINDFORCE OC V2 6G　GV-N3050WF2OCV2-6GD",
+          "priceYen": 39800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://shop.tsukumo.co.jp/goods/4988755075435/",
+          "source": "direct"
+        },
+        "yodobashi": {
+          "shopId": "yodobashi",
+          "title": "MSI エムエスアイ GeForce RTX 3050搭載 グラフィックボード GeForce RTX 3050 VENTUS 2X E 6G OC",
+          "priceYen": 49170,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫残少",
+          "url": "https://www.yodobashi.com/product/100000001008811009/",
+          "source": "direct"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "GIGABYTE NVIDIA RTX3050 搭載 グラフィックボード GDDR6 6GB【国内正規代理店品】 GV-N3050WF2OCV2-6GD",
+          "priceYen": 42200,
+          "originalPriceYen": null,
+          "explicitPointYen": 1266,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0GLNZRTQV",
+          "source": "direct"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "GIGABYTE  GV-N3050WF2OCV2-6GD (GeForce RTX 3050 6GB)",
+          "priceYen": 39800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1487/IC589522.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 39800,
+        "lowestShop": "ドスパラ",
+        "itemUrl": "https://kakaku.com/item/K0001766244/",
+        "title": "Palit Microsystems NE63050018JE-1072F (GeForce RTX 3050 StormX 6GB) [PCIExp 6GB] ドスパラ限定モデル"
+      }
+    },
+    "rx-5500-xt-8gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-5500-xt-4gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-590": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1650-super": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-titan-z": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "arc-a380": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "Sparkle Intel Arc A380搭載グラフィックカード シングルファン「ELF」シリーズ [ SA380E-6G ]",
+          "priceYen": 54800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0C74RQV9K",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 42577,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001474582/",
+        "title": "ASRock Intel Arc A380 Challenger ITX 6GB OC [PCIExp 6GB]"
+      }
+    },
+    "rx-580": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "Vbestlife RX580 ゲーミング グラフィックス カード、8GB 256bit GDDR5、PCI Express 3.0 x16、HDMI/DVI/DP、デュアル冷却ファン、60Hz 4K デスクトップ コンピューター ビデオ カード",
+          "priceYen": 23982,
+          "originalPriceYen": null,
+          "explicitPointYen": 480,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0BL8LN93C",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": null
+    },
+    "gtx-1060-6gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-480": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1060-3gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-570-8gb": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1650-gddr6": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-470": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-6400": {
+      "offers": {},
+      "kakakuLowest": {
+        "lowestPrice": 23500,
+        "lowestShop": "TSUKUMO",
+        "itemUrl": "https://kakaku.com/item/K0001436882/",
+        "title": "玄人志向 RD-RX6400-E4GB/LP [PCIExp 4GB]"
+      }
+    },
+    "gtx-1650-gddr5": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "arc-a310": {
+      "offers": {
+        "amazon": {
+          "shopId": "amazon",
+          "title": "玄人志向 Intel ARC A310 搭載 グラフィックボード GDDR6 4GB 搭載モデル 【国内正規品】 AR-A310-E4GB/4HDMI",
+          "priceYen": 21780,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.amazon.co.jp/dp/B0DPNP1KX6",
+          "source": "direct"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "玄人志向  AR-A310-E4GB/4HDMI (Intel Arc A310 4G)",
+          "priceYen": 32800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1750/IC578057.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": {
+        "lowestPrice": 21790,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001664264/",
+        "title": "玄人志向 AR-A310-E4GB/4HDMI [PCIExp 4GB]"
+      }
+    },
+    "gtx-titan": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1050-ti": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gtx-1630": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-560": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-460": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "rx-550": {
+      "offers": {},
+      "kakakuLowest": null
+    },
+    "gt-1030": {
+      "offers": {
+        "dospara": {
+          "shopId": "dospara",
+          "title": "GIGABYTE  GT 1030 Low Profile D4 2G GV-N1030D4-2GL (GeForce GT 1030 2GB)",
+          "priceYen": 14190,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1200/IC643355.html",
+          "source": "direct"
+        }
+      },
+      "kakakuLowest": null
+    },
+    "gt-1030-ddr4": {
+      "offers": {},
+      "kakakuLowest": null
+    }
+  }
+}

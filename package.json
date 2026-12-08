@@ -1,0 +1,10 @@
+{
+  "name": "gpu-price-bench-tracker",
+  "version": "1.0.0",
+  "description": "日本主要11ショップのGPU実売最安値・ポイント実質価格・価格履歴と3DMarkベンチマークを比較するWebアプリ",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "update-prices": "node scripts/update-prices.mjs"
+  }
+}

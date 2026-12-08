@@ -1,0 +1,2495 @@
+{
+  "updatedCatalogAt": "2026-12-08",
+  "count": 126,
+  "gpus": [
+    {
+      "id": "rtx-5090",
+      "name": "GeForce RTX 5090",
+      "vendor": "nvidia",
+      "series": "rtx50",
+      "tier": "main",
+      "vramGb": 32,
+      "bandwidthGbs": 1792,
+      "tdpW": 575,
+      "bench": {
+        "ts": 47487,
+        "sn": 14471,
+        "pr": 37715
+      },
+      "refPriceYen": 1139800,
+      "searchQuery": "RTX 5090",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "500"
+      }
+    },
+    {
+      "id": "rtx-pro-6000-blackwell",
+      "name": "NVIDIA RTX PRO 6000 Blackwell",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 96,
+      "bandwidthGbs": 1792,
+      "tdpW": 600,
+      "bench": {
+        "ts": 43013,
+        "sn": 15831,
+        "pr": 39938
+      },
+      "refPriceYen": 3025000,
+      "searchQuery": "RTX PRO 6000 Blackwell",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-4090",
+      "name": "GeForce RTX 4090",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 24,
+      "bandwidthGbs": 1008,
+      "tdpW": 450,
+      "bench": {
+        "ts": 36340,
+        "sn": 9218,
+        "pr": 26095
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4090",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "490"
+      }
+    },
+    {
+      "id": "rtx-pro-5000-blackwell-48gb",
+      "name": "NVIDIA RTX PRO 5000 Blackwell 48GB",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 48,
+      "bandwidthGbs": 1344,
+      "tdpW": 300,
+      "bench": {
+        "ts": 34057,
+        "sn": 9549,
+        "pr": 23140
+      },
+      "refPriceYen": 1388000,
+      "searchQuery": "RTX PRO 5000 Blackwell 48GB",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-5080",
+      "name": "GeForce RTX 5080",
+      "vendor": "nvidia",
+      "series": "rtx50",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 960,
+      "tdpW": 360,
+      "bench": {
+        "ts": 33015,
+        "sn": 8737,
+        "pr": 23136
+      },
+      "refPriceYen": 319800,
+      "searchQuery": "RTX 5080",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "499"
+      }
+    },
+    {
+      "id": "rtx-pro-6000-blackwell-max-q",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 96,
+      "bandwidthGbs": 1792,
+      "tdpW": 300,
+      "bench": {
+        "ts": 30985,
+        "sn": 11022,
+        "pr": 28098
+      },
+      "refPriceYen": 2550000,
+      "searchQuery": "RTX PRO 6000 Blackwell Max-Q",
+      "kakaku": null
+    },
+    {
+      "id": "rx-7900-xtx",
+      "name": "Radeon RX 7900 XTX",
+      "vendor": "amd",
+      "series": "rx7000",
+      "tier": "main",
+      "vramGb": 24,
+      "bandwidthGbs": 960,
+      "tdpW": 355,
+      "bench": {
+        "ts": 30652,
+        "sn": 6832,
+        "pr": 16641
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 7900 XTX",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "97"
+      }
+    },
+    {
+      "id": "rx-9070-xt",
+      "name": "Radeon RX 9070 XT",
+      "vendor": "amd",
+      "series": "rx9000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 640,
+      "tdpW": 304,
+      "bench": {
+        "ts": 30070,
+        "sn": 7265,
+        "pr": 18711
+      },
+      "refPriceYen": 145900,
+      "searchQuery": "RX 9070 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "106"
+      }
+    },
+    {
+      "id": "rtx-4080-super",
+      "name": "GeForce RTX 4080 SUPER",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 736,
+      "tdpW": 320,
+      "bench": {
+        "ts": 28531,
+        "sn": 6596,
+        "pr": 18332
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4080 SUPER",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "497"
+      }
+    },
+    {
+      "id": "ai-pro-r9700",
+      "name": "Radeon AI PRO R9700",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 32,
+      "bandwidthGbs": 640,
+      "tdpW": 300,
+      "bench": {
+        "ts": 28168,
+        "sn": 7021,
+        "pr": 17583
+      },
+      "refPriceYen": 339800,
+      "searchQuery": "AI PRO R9700",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-4080",
+      "name": "GeForce RTX 4080",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 716.8,
+      "tdpW": 320,
+      "bench": {
+        "ts": 28127,
+        "sn": 6556,
+        "pr": 17951
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4080",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "491"
+      }
+    },
+    {
+      "id": "rtx-5070-ti",
+      "name": "GeForce RTX 5070 Ti",
+      "vendor": "nvidia",
+      "series": "rtx50",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 896,
+      "tdpW": 300,
+      "bench": {
+        "ts": 27792,
+        "sn": 6785,
+        "pr": 19311
+      },
+      "refPriceYen": 234800,
+      "searchQuery": "RTX 5070 Ti",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "501"
+      }
+    },
+    {
+      "id": "rx-9070",
+      "name": "Radeon RX 9070",
+      "vendor": "amd",
+      "series": "rx9000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 640,
+      "tdpW": 220,
+      "bench": {
+        "ts": 27025,
+        "sn": 6288,
+        "pr": 16145
+      },
+      "refPriceYen": 125800,
+      "searchQuery": "RX 9070",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "107"
+      }
+    },
+    {
+      "id": "rx-7900-xt",
+      "name": "Radeon RX 7900 XT",
+      "vendor": "amd",
+      "series": "rx7000",
+      "tier": "main",
+      "vramGb": 20,
+      "bandwidthGbs": 800,
+      "tdpW": 315,
+      "bench": {
+        "ts": 26974,
+        "sn": 5620,
+        "pr": 14283
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 7900 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "98"
+      }
+    },
+    {
+      "id": "rtx-4070-ti-super",
+      "name": "GeForce RTX 4070 Ti SUPER",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 672,
+      "tdpW": 285,
+      "bench": {
+        "ts": 24454,
+        "sn": 5562,
+        "pr": 15440
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4070 Ti SUPER",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "498"
+      }
+    },
+    {
+      "id": "rtx-4070-ti",
+      "name": "GeForce RTX 4070 Ti",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 504,
+      "tdpW": 285,
+      "bench": {
+        "ts": 22779,
+        "sn": 5022,
+        "pr": 13962
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4070 Ti",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "492"
+      }
+    },
+    {
+      "id": "rtx-5070",
+      "name": "GeForce RTX 5070",
+      "vendor": "nvidia",
+      "series": "rtx50",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 672,
+      "tdpW": 250,
+      "bench": {
+        "ts": 22689,
+        "sn": 5233,
+        "pr": 14272
+      },
+      "refPriceYen": 148500,
+      "searchQuery": "RTX 5070",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "502"
+      }
+    },
+    {
+      "id": "rx-7900-gre",
+      "name": "Radeon RX 7900 GRE",
+      "vendor": "amd",
+      "series": "rx7000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 576,
+      "tdpW": 260,
+      "bench": {
+        "ts": 22363,
+        "sn": 4811,
+        "pr": 12366
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 7900 GRE",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "105"
+      }
+    },
+    {
+      "id": "rx-9070-gre-12gb",
+      "name": "Radeon RX 9070 GRE 12GB",
+      "vendor": "amd",
+      "series": "rx9000",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 432,
+      "tdpW": 220,
+      "bench": {
+        "ts": 22071,
+        "sn": 5195,
+        "pr": 13516
+      },
+      "refPriceYen": 90710,
+      "searchQuery": "RX 9070 GRE 12GB",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "110"
+      }
+    },
+    {
+      "id": "rtx-3090-ti",
+      "name": "GeForce RTX 3090 Ti",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 24,
+      "bandwidthGbs": 1008,
+      "tdpW": 450,
+      "bench": {
+        "ts": 21791,
+        "sn": 5736,
+        "pr": 14844
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3090 Ti",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "488"
+      }
+    },
+    {
+      "id": "rx-6950-xt",
+      "name": "Radeon RX 6950 XT",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 576,
+      "tdpW": 335,
+      "bench": {
+        "ts": 21768,
+        "sn": 4233,
+        "pr": 11055
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6950 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "96"
+      }
+    },
+    {
+      "id": "rtx-4070-super",
+      "name": "GeForce RTX 4070 SUPER",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 504,
+      "tdpW": 220,
+      "bench": {
+        "ts": 21130,
+        "sn": 4622,
+        "pr": 13155
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4070 SUPER",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "496"
+      }
+    },
+    {
+      "id": "rx-6900-xt",
+      "name": "Radeon RX 6900 XT",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 512,
+      "tdpW": 300,
+      "bench": {
+        "ts": 20710,
+        "sn": 4080,
+        "pr": 10443
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6900 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "88"
+      }
+    },
+    {
+      "id": "rx-7800-xt",
+      "name": "Radeon RX 7800 XT",
+      "vendor": "amd",
+      "series": "rx7000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 624,
+      "tdpW": 263,
+      "bench": {
+        "ts": 20096,
+        "sn": 4155,
+        "pr": 10878
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 7800 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "101"
+      }
+    },
+    {
+      "id": "rtx-3090",
+      "name": "GeForce RTX 3090",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 24,
+      "bandwidthGbs": 936,
+      "tdpW": 350,
+      "bench": {
+        "ts": 19932,
+        "sn": 5115,
+        "pr": 13641
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3090",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "481"
+      }
+    },
+    {
+      "id": "rtx-pro-4500-blackwell",
+      "name": "NVIDIA RTX PRO 4500 Blackwell",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 32,
+      "bandwidthGbs": 896,
+      "tdpW": 200,
+      "bench": {
+        "ts": 19760,
+        "sn": 7016,
+        "pr": 18187
+      },
+      "refPriceYen": 898000,
+      "searchQuery": "RTX PRO 4500 Blackwell",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-pro-4000-blackwell",
+      "name": "NVIDIA RTX PRO 4000 Blackwell",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 672,
+      "tdpW": 145,
+      "bench": {
+        "ts": 19739,
+        "sn": 4635,
+        "pr": 13469
+      },
+      "refPriceYen": 489800,
+      "searchQuery": "RTX PRO 4000 Blackwell",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-3080-ti",
+      "name": "GeForce RTX 3080 Ti",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 912,
+      "tdpW": 350,
+      "bench": {
+        "ts": 19608,
+        "sn": 5073,
+        "pr": 13297
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3080 Ti",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "485"
+      }
+    },
+    {
+      "id": "rx-6800-xt",
+      "name": "Radeon RX 6800 XT",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 512,
+      "tdpW": 300,
+      "bench": {
+        "ts": 19271,
+        "sn": 3693,
+        "pr": 9601
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6800 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "86"
+      }
+    },
+    {
+      "id": "rtx-3080-12gb",
+      "name": "GeForce RTX 3080 12GB",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 912,
+      "tdpW": 350,
+      "bench": {
+        "ts": 18855,
+        "sn": 4787,
+        "pr": 12450
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3080 12GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "480",
+        "vramGb": 12
+      }
+    },
+    {
+      "id": "arc-pro-b70",
+      "name": "Arc PRO B70",
+      "vendor": "intel",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 32,
+      "bandwidthGbs": 608,
+      "tdpW": 230,
+      "bench": {
+        "ts": 18504,
+        "sn": 4104,
+        "pr": 10608
+      },
+      "refPriceYen": 359800,
+      "searchQuery": "Arc PRO B70",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-4070",
+      "name": "GeForce RTX 4070",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 504,
+      "tdpW": 200,
+      "bench": {
+        "ts": 17944,
+        "sn": 3852,
+        "pr": 11142
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4070",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "493"
+      }
+    },
+    {
+      "id": "rtx-3080-10gb",
+      "name": "GeForce RTX 3080 10GB",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 10,
+      "bandwidthGbs": 760,
+      "tdpW": 320,
+      "bench": {
+        "ts": 17692,
+        "sn": 4417,
+        "pr": 11564
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3080 10GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "480",
+        "vramGb": 10
+      }
+    },
+    {
+      "id": "rx-7700-xt",
+      "name": "Radeon RX 7700 XT",
+      "vendor": "amd",
+      "series": "rx7000",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 432,
+      "tdpW": 245,
+      "bench": {
+        "ts": 17006,
+        "sn": 3312,
+        "pr": 9059
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 7700 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "102"
+      }
+    },
+    {
+      "id": "rx-9060-xt-16gb",
+      "name": "Radeon RX 9060 XT 16GB",
+      "vendor": "amd",
+      "series": "rx9000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 322,
+      "tdpW": 160,
+      "bench": {
+        "ts": 16550,
+        "sn": 3792,
+        "pr": 9721
+      },
+      "refPriceYen": 95800,
+      "searchQuery": "RX 9060 XT 16GB",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "108",
+        "vramGb": 16
+      }
+    },
+    {
+      "id": "rx-9060-xt-8gb",
+      "name": "Radeon RX 9060 XT 8GB",
+      "vendor": "amd",
+      "series": "rx9000",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 322,
+      "tdpW": 150,
+      "bench": {
+        "ts": 16316,
+        "sn": 3709,
+        "pr": 9498
+      },
+      "refPriceYen": 74800,
+      "searchQuery": "RX 9060 XT 8GB",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "108",
+        "vramGb": 8
+      }
+    },
+    {
+      "id": "rx-6800",
+      "name": "Radeon RX 6800",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 512,
+      "tdpW": 250,
+      "bench": {
+        "ts": 16154,
+        "sn": 3185,
+        "pr": 7931
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6800",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "87"
+      }
+    },
+    {
+      "id": "rtx-5060-ti-16gb",
+      "name": "GeForce RTX 5060 Ti 16GB",
+      "vendor": "nvidia",
+      "series": "rtx50",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 448,
+      "tdpW": 180,
+      "bench": {
+        "ts": 15992,
+        "sn": 3576,
+        "pr": 10141
+      },
+      "refPriceYen": 143980,
+      "searchQuery": "RTX 5060 Ti 16GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "503",
+        "vramGb": 16
+      }
+    },
+    {
+      "id": "rtx-5060-ti-8gb",
+      "name": "GeForce RTX 5060 Ti 8GB",
+      "vendor": "nvidia",
+      "series": "rtx50",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 180,
+      "bench": {
+        "ts": 15560,
+        "sn": 3498,
+        "pr": 9925
+      },
+      "refPriceYen": 94800,
+      "searchQuery": "RTX 5060 Ti 8GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "503",
+        "vramGb": 8
+      }
+    },
+    {
+      "id": "titan-rtx",
+      "name": "NVIDIA TITAN RTX",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 672,
+      "tdpW": 280,
+      "bench": {
+        "ts": 15301,
+        "sn": 3807,
+        "pr": 9888
+      },
+      "refPriceYen": null,
+      "searchQuery": "TITAN RTX",
+      "kakaku": null
+    },
+    {
+      "id": "arc-pro-b65",
+      "name": "Arc PRO B65",
+      "vendor": "intel",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 32,
+      "bandwidthGbs": 608,
+      "tdpW": 200,
+      "bench": {
+        "ts": 14960,
+        "sn": 2701,
+        "pr": null
+      },
+      "refPriceYen": 321000,
+      "searchQuery": "Arc PRO B65",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-3070-ti",
+      "name": "GeForce RTX 3070 Ti",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 608,
+      "tdpW": 290,
+      "bench": {
+        "ts": 14825,
+        "sn": 3475,
+        "pr": 8871
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3070 Ti",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "486"
+      }
+    },
+    {
+      "id": "arc-b580",
+      "name": "Arc B580",
+      "vendor": "intel",
+      "series": "arc",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 456,
+      "tdpW": 190,
+      "bench": {
+        "ts": 14650,
+        "sn": 3083,
+        "pr": 7906
+      },
+      "refPriceYen": 59980,
+      "searchQuery": "Arc B580",
+      "kakaku": {
+        "param": "pdf_Spec116",
+        "val": "6"
+      }
+    },
+    {
+      "id": "rtx-2080-ti",
+      "name": "GeForce RTX 2080 Ti",
+      "vendor": "nvidia",
+      "series": "rtx20",
+      "tier": "legacy",
+      "vramGb": 11,
+      "bandwidthGbs": 616,
+      "tdpW": 250,
+      "bench": {
+        "ts": 14650,
+        "sn": 3544,
+        "pr": 9107
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 2080 Ti",
+      "kakaku": null
+    },
+    {
+      "id": "rx-9060",
+      "name": "Radeon RX 9060",
+      "vendor": "amd",
+      "series": "rx9000",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 288,
+      "tdpW": 132,
+      "bench": {
+        "ts": 14221,
+        "sn": 3266,
+        "pr": 8320
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 9060",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-pro-4000-blackwell-sff",
+      "name": "NVIDIA RTX PRO 4000 Blackwell SFF",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 432,
+      "tdpW": 70,
+      "bench": {
+        "ts": 13890,
+        "sn": 2855,
+        "pr": 8059
+      },
+      "refPriceYen": 429800,
+      "searchQuery": "RTX PRO 4000 Blackwell SFF",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-3070",
+      "name": "GeForce RTX 3070",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 220,
+      "bench": {
+        "ts": 13789,
+        "sn": 3161,
+        "pr": 8302
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3070",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "479"
+      }
+    },
+    {
+      "id": "rtx-5060",
+      "name": "GeForce RTX 5060",
+      "vendor": "nvidia",
+      "series": "rtx50",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 145,
+      "bench": {
+        "ts": 13617,
+        "sn": 3140,
+        "pr": 8535
+      },
+      "refPriceYen": 79800,
+      "searchQuery": "RTX 5060",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "504"
+      }
+    },
+    {
+      "id": "arc-a770-8gb",
+      "name": "Arc A770 8GB",
+      "vendor": "intel",
+      "series": "arc",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 512,
+      "tdpW": 225,
+      "bench": {
+        "ts": 13608,
+        "sn": 2952,
+        "pr": 7273
+      },
+      "refPriceYen": null,
+      "searchQuery": "Arc A770 8GB",
+      "kakaku": {
+        "param": "pdf_Spec116",
+        "val": "3",
+        "vramGb": 8
+      }
+    },
+    {
+      "id": "rx-6750-xt",
+      "name": "Radeon RX 6750 XT",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 432,
+      "tdpW": 250,
+      "bench": {
+        "ts": 13532,
+        "sn": 2551,
+        "pr": 6406
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6750 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "95"
+      }
+    },
+    {
+      "id": "rtx-4060-ti-8gb",
+      "name": "GeForce RTX 4060 Ti 8GB",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 288,
+      "tdpW": 160,
+      "bench": {
+        "ts": 13473,
+        "sn": 2911,
+        "pr": 8046
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4060 Ti 8GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "494",
+        "vramGb": 8
+      }
+    },
+    {
+      "id": "arc-a770-16gb",
+      "name": "Arc A770 16GB",
+      "vendor": "intel",
+      "series": "arc",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 560,
+      "tdpW": 225,
+      "bench": {
+        "ts": 13472,
+        "sn": 2987,
+        "pr": 7108
+      },
+      "refPriceYen": null,
+      "searchQuery": "Arc A770 16GB",
+      "kakaku": {
+        "param": "pdf_Spec116",
+        "val": "3",
+        "vramGb": 16
+      }
+    },
+    {
+      "id": "rtx-4060-ti-16gb",
+      "name": "GeForce RTX 4060 Ti 16GB",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 288,
+      "tdpW": 165,
+      "bench": {
+        "ts": 13356,
+        "sn": 2903,
+        "pr": 8013
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4060 Ti 16GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "494",
+        "vramGb": 16
+      }
+    },
+    {
+      "id": "titan-v",
+      "name": "NVIDIA TITAN V",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 12,
+      "bandwidthGbs": 653,
+      "tdpW": 250,
+      "bench": {
+        "ts": 13195,
+        "sn": 3584,
+        "pr": 3764
+      },
+      "refPriceYen": null,
+      "searchQuery": "TITAN V",
+      "kakaku": null
+    },
+    {
+      "id": "arc-pro-b60",
+      "name": "Arc PRO B60",
+      "vendor": "intel",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 456,
+      "tdpW": 200,
+      "bench": {
+        "ts": 13100,
+        "sn": 2636,
+        "pr": 6879
+      },
+      "refPriceYen": 212800,
+      "searchQuery": "Arc PRO B60",
+      "kakaku": null
+    },
+    {
+      "id": "rx-6700-xt",
+      "name": "Radeon RX 6700 XT",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 384,
+      "tdpW": 230,
+      "bench": {
+        "ts": 12757,
+        "sn": 2438,
+        "pr": 6032
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6700 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "89"
+      }
+    },
+    {
+      "id": "arc-b570",
+      "name": "Arc B570",
+      "vendor": "intel",
+      "series": "arc",
+      "tier": "main",
+      "vramGb": 10,
+      "bandwidthGbs": 380,
+      "tdpW": 150,
+      "bench": {
+        "ts": 12627,
+        "sn": 2675,
+        "pr": 6735
+      },
+      "refPriceYen": 42800,
+      "searchQuery": "Arc B570",
+      "kakaku": {
+        "param": "pdf_Spec116",
+        "val": "7"
+      }
+    },
+    {
+      "id": "arc-a750",
+      "name": "Arc A750",
+      "vendor": "intel",
+      "series": "arc",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 512,
+      "tdpW": 225,
+      "bench": {
+        "ts": 12476,
+        "sn": 2611,
+        "pr": 6681
+      },
+      "refPriceYen": null,
+      "searchQuery": "Arc A750",
+      "kakaku": {
+        "param": "pdf_Spec116",
+        "val": "2"
+      }
+    },
+    {
+      "id": "rtx-3060-ti-gddr6x",
+      "name": "GeForce RTX 3060 Ti GDDR6X",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 608,
+      "tdpW": 225,
+      "bench": {
+        "ts": 12210,
+        "sn": 2793,
+        "pr": 7172
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3060 Ti GDDR6X",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "482"
+      }
+    },
+    {
+      "id": "rtx-3060-ti",
+      "name": "GeForce RTX 3060 Ti",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 200,
+      "bench": {
+        "ts": 11893,
+        "sn": 2668,
+        "pr": 6978
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3060 Ti",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "482"
+      }
+    },
+    {
+      "id": "rtx-2080-super",
+      "name": "GeForce RTX 2080 SUPER",
+      "vendor": "nvidia",
+      "series": "rtx20",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 496,
+      "tdpW": 250,
+      "bench": {
+        "ts": 11642,
+        "sn": 2760,
+        "pr": 7008
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 2080 SUPER",
+      "kakaku": null
+    },
+    {
+      "id": "rx-6700",
+      "name": "Radeon RX 6700",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 10,
+      "bandwidthGbs": 320,
+      "tdpW": 220,
+      "bench": {
+        "ts": 11381,
+        "sn": 2018,
+        "pr": 5269
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6700",
+      "kakaku": null
+    },
+    {
+      "id": "rx-7600-xt",
+      "name": "Radeon RX 7600 XT",
+      "vendor": "amd",
+      "series": "rx7000",
+      "tier": "main",
+      "vramGb": 16,
+      "bandwidthGbs": 288,
+      "tdpW": 190,
+      "bench": {
+        "ts": 11270,
+        "sn": 2347,
+        "pr": 5872
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 7600 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "104"
+      }
+    },
+    {
+      "id": "rtx-2080",
+      "name": "GeForce RTX 2080",
+      "vendor": "nvidia",
+      "series": "rtx20",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 215,
+      "bench": {
+        "ts": 11118,
+        "sn": 2605,
+        "pr": 6423
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 2080",
+      "kakaku": null
+    },
+    {
+      "id": "titan-xp",
+      "name": "NVIDIA TITAN Xp",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 12,
+      "bandwidthGbs": 548,
+      "tdpW": 250,
+      "bench": {
+        "ts": 10849,
+        "sn": 2375,
+        "pr": 2344
+      },
+      "refPriceYen": null,
+      "searchQuery": "TITAN Xp",
+      "kakaku": null
+    },
+    {
+      "id": "rx-7600",
+      "name": "Radeon RX 7600",
+      "vendor": "amd",
+      "series": "rx7000",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 288,
+      "tdpW": 165,
+      "bench": {
+        "ts": 10836,
+        "sn": 2309,
+        "pr": 5399
+      },
+      "refPriceYen": 46800,
+      "searchQuery": "RX 7600",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "100"
+      }
+    },
+    {
+      "id": "rtx-pro-2000-blackwell",
+      "name": "NVIDIA RTX PRO 2000 Blackwell",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 16,
+      "bandwidthGbs": 288,
+      "tdpW": 70,
+      "bench": {
+        "ts": 10727,
+        "sn": 2360,
+        "pr": 6833
+      },
+      "refPriceYen": 219780,
+      "searchQuery": "RTX PRO 2000 Blackwell",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-4060",
+      "name": "GeForce RTX 4060",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 272,
+      "tdpW": 115,
+      "bench": {
+        "ts": 10665,
+        "sn": 2299,
+        "pr": 6045
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 4060",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "495"
+      }
+    },
+    {
+      "id": "arc-a580",
+      "name": "Arc A580",
+      "vendor": "intel",
+      "series": "arc",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 512,
+      "tdpW": 185,
+      "bench": {
+        "ts": 10656,
+        "sn": 2221,
+        "pr": 5281
+      },
+      "refPriceYen": null,
+      "searchQuery": "Arc A580",
+      "kakaku": {
+        "param": "pdf_Spec116",
+        "val": "4"
+      }
+    },
+    {
+      "id": "titan-x",
+      "name": "NVIDIA TITAN X",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 12,
+      "bandwidthGbs": 480,
+      "tdpW": 250,
+      "bench": {
+        "ts": 10376,
+        "sn": 2224,
+        "pr": 2241
+      },
+      "refPriceYen": null,
+      "searchQuery": "TITAN X",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-5050",
+      "name": "GeForce RTX 5050",
+      "vendor": "nvidia",
+      "series": "rtx50",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 320,
+      "tdpW": 130,
+      "bench": {
+        "ts": 10253,
+        "sn": 2301,
+        "pr": 6118
+      },
+      "refPriceYen": 59800,
+      "searchQuery": "RTX 5050",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "505"
+      }
+    },
+    {
+      "id": "rtx-2070-super",
+      "name": "GeForce RTX 2070 SUPER",
+      "vendor": "nvidia",
+      "series": "rtx20",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 215,
+      "bench": {
+        "ts": 10204,
+        "sn": 2420,
+        "pr": 6043
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 2070 SUPER",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-1080-ti",
+      "name": "GeForce GTX 1080 Ti",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 11,
+      "bandwidthGbs": 484,
+      "tdpW": 250,
+      "bench": {
+        "ts": 10012,
+        "sn": 2228,
+        "pr": 2178
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1080 Ti",
+      "kakaku": null
+    },
+    {
+      "id": "rx-6650-xt",
+      "name": "Radeon RX 6650 XT",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 280.3,
+      "tdpW": 180,
+      "bench": {
+        "ts": 9987,
+        "sn": 1861,
+        "pr": 4688
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6650 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "94"
+      }
+    },
+    {
+      "id": "rx-6600-xt",
+      "name": "Radeon RX 6600 XT",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 256,
+      "tdpW": 160,
+      "bench": {
+        "ts": 9698,
+        "sn": 1807,
+        "pr": 4540
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6600 XT",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "90"
+      }
+    },
+    {
+      "id": "rx-5700-xt",
+      "name": "Radeon RX 5700 XT",
+      "vendor": "amd",
+      "series": "rx5000",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 225,
+      "bench": {
+        "ts": 9335,
+        "sn": 2137,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 5700 XT",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-2070",
+      "name": "GeForce RTX 2070",
+      "vendor": "nvidia",
+      "series": "rtx20",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 175,
+      "bench": {
+        "ts": 9160,
+        "sn": 2107,
+        "pr": 5169
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 2070",
+      "kakaku": null
+    },
+    {
+      "id": "vii",
+      "name": "Radeon VII",
+      "vendor": "amd",
+      "series": "rxvega",
+      "tier": "legacy",
+      "vramGb": 16,
+      "bandwidthGbs": 1024,
+      "tdpW": 300,
+      "bench": {
+        "ts": 8900,
+        "sn": 2307,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "VII",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "81"
+      }
+    },
+    {
+      "id": "rtx-3060-12gb",
+      "name": "GeForce RTX 3060 12GB",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 12,
+      "bandwidthGbs": 360,
+      "tdpW": 170,
+      "bench": {
+        "ts": 8867,
+        "sn": 1960,
+        "pr": 5157
+      },
+      "refPriceYen": 69800,
+      "searchQuery": "RTX 3060 12GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "484",
+        "vramGb": 12
+      }
+    },
+    {
+      "id": "rx-9050-8gb",
+      "name": "Radeon RX 9050 8GB",
+      "vendor": "amd",
+      "series": "rx9000",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 288,
+      "tdpW": 92,
+      "bench": {
+        "ts": 8866,
+        "sn": 1985,
+        "pr": 4531
+      },
+      "refPriceYen": 47800,
+      "searchQuery": "RX 9050 8GB",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "111"
+      }
+    },
+    {
+      "id": "rtx-2060-super",
+      "name": "GeForce RTX 2060 SUPER",
+      "vendor": "nvidia",
+      "series": "rtx20",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 175,
+      "bench": {
+        "ts": 8827,
+        "sn": 2018,
+        "pr": 5079
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 2060 SUPER",
+      "kakaku": null
+    },
+    {
+      "id": "rx-5700",
+      "name": "Radeon RX 5700",
+      "vendor": "amd",
+      "series": "rx5000",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 180,
+      "bench": {
+        "ts": 8248,
+        "sn": 1871,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 5700",
+      "kakaku": null
+    },
+    {
+      "id": "rx-6600",
+      "name": "Radeon RX 6600",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 224,
+      "tdpW": 132,
+      "bench": {
+        "ts": 8149,
+        "sn": 1493,
+        "pr": 3779
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6600",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "91"
+      }
+    },
+    {
+      "id": "rtx-2060-12gb",
+      "name": "GeForce RTX 2060 12GB",
+      "vendor": "nvidia",
+      "series": "rtx20",
+      "tier": "legacy",
+      "vramGb": 12,
+      "bandwidthGbs": 336,
+      "tdpW": 184,
+      "bench": {
+        "ts": 7996,
+        "sn": 1802,
+        "pr": 4443
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 2060 12GB",
+      "kakaku": null
+    },
+    {
+      "id": "arc-pro-b50",
+      "name": "Arc PRO B50",
+      "vendor": "intel",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 16,
+      "bandwidthGbs": 224,
+      "tdpW": 70,
+      "bench": {
+        "ts": 7807,
+        "sn": 1607,
+        "pr": 4096
+      },
+      "refPriceYen": 146800,
+      "searchQuery": "Arc PRO B50",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-2060-6gb",
+      "name": "GeForce RTX 2060 6GB",
+      "vendor": "nvidia",
+      "series": "rtx20",
+      "tier": "legacy",
+      "vramGb": 6,
+      "bandwidthGbs": 336,
+      "tdpW": 160,
+      "bench": {
+        "ts": 7661,
+        "sn": 1728,
+        "pr": 4152
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 2060 6GB",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-1080",
+      "name": "GeForce GTX 1080",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 320,
+      "tdpW": 180,
+      "bench": {
+        "ts": 7605,
+        "sn": 1624,
+        "pr": 1607
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1080",
+      "kakaku": null
+    },
+    {
+      "id": "rx-5600-xt-14gbps",
+      "name": "Radeon RX 5600 XT(14Gbps)",
+      "vendor": "amd",
+      "series": "rx5000",
+      "tier": "legacy",
+      "vramGb": 6,
+      "bandwidthGbs": 336,
+      "tdpW": 150,
+      "bench": {
+        "ts": 7532,
+        "sn": 1727,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 5600 XT(14Gbps)",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-3060-8gb",
+      "name": "GeForce RTX 3060 8GB",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 240,
+      "tdpW": 170,
+      "bench": {
+        "ts": 7343,
+        "sn": 1577,
+        "pr": 4622
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3060 8GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "484",
+        "vramGb": 8
+      }
+    },
+    {
+      "id": "rx-vega-64",
+      "name": "Radeon RX Vega 64",
+      "vendor": "amd",
+      "series": "rxvega",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 484,
+      "tdpW": 295,
+      "bench": {
+        "ts": 7339,
+        "sn": 1671,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX Vega 64",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "76"
+      }
+    },
+    {
+      "id": "rx-5600-xt-12gbps",
+      "name": "Radeon RX 5600 XT(12Gbps)",
+      "vendor": "amd",
+      "series": "rx5000",
+      "tier": "legacy",
+      "vramGb": 6,
+      "bandwidthGbs": 288,
+      "tdpW": 150,
+      "bench": {
+        "ts": 6927,
+        "sn": 1667,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 5600 XT(12Gbps)",
+      "kakaku": null
+    },
+    {
+      "id": "rx-5600",
+      "name": "Radeon RX 5600",
+      "vendor": "amd",
+      "series": "rx5000",
+      "tier": "legacy",
+      "vramGb": 6,
+      "bandwidthGbs": 288,
+      "tdpW": 150,
+      "bench": {
+        "ts": 6927,
+        "sn": 1470,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 5600",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-1070-ti",
+      "name": "GeForce GTX 1070 Ti",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 256,
+      "tdpW": 180,
+      "bench": {
+        "ts": 6864,
+        "sn": 1470,
+        "pr": 1448
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1070 Ti",
+      "kakaku": null
+    },
+    {
+      "id": "rx-vega-56",
+      "name": "Radeon RX Vega 56",
+      "vendor": "amd",
+      "series": "rxvega",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 410,
+      "tdpW": 210,
+      "bench": {
+        "ts": 6759,
+        "sn": 1497,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX Vega 56",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "77"
+      }
+    },
+    {
+      "id": "gtx-1660-ti",
+      "name": "GeForce GTX 1660 Ti",
+      "vendor": "nvidia",
+      "series": "gtx16",
+      "tier": "legacy",
+      "vramGb": 6,
+      "bandwidthGbs": 288,
+      "tdpW": 120,
+      "bench": {
+        "ts": 6403,
+        "sn": 1310,
+        "pr": 1654
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1660 Ti",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-3050-8gb",
+      "name": "GeForce RTX 3050 8GB",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 224,
+      "tdpW": 130,
+      "bench": {
+        "ts": 6278,
+        "sn": 1328,
+        "pr": 3531
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 3050 8GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "487",
+        "vramGb": 8
+      }
+    },
+    {
+      "id": "gtx-1660-super",
+      "name": "GeForce GTX 1660 SUPER",
+      "vendor": "nvidia",
+      "series": "gtx16",
+      "tier": "legacy",
+      "vramGb": 6,
+      "bandwidthGbs": 336,
+      "tdpW": 125,
+      "bench": {
+        "ts": 6122,
+        "sn": 1283,
+        "pr": 1566
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1660 SUPER",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-1070",
+      "name": "GeForce GTX 1070",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 256,
+      "tdpW": 150,
+      "bench": {
+        "ts": 6100,
+        "sn": 1341,
+        "pr": 1225
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1070",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-titan-x",
+      "name": "GeForce GTX TITAN X",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 12,
+      "bandwidthGbs": 337,
+      "tdpW": 250,
+      "bench": {
+        "ts": 5863,
+        "sn": 1229,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX TITAN X",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-1660",
+      "name": "GeForce GTX 1660",
+      "vendor": "nvidia",
+      "series": "gtx16",
+      "tier": "legacy",
+      "vramGb": 6,
+      "bandwidthGbs": 192,
+      "tdpW": 120,
+      "bench": {
+        "ts": 5473,
+        "sn": 1067,
+        "pr": 1453
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1660",
+      "kakaku": null
+    },
+    {
+      "id": "rx-6500-xt-4gb",
+      "name": "Radeon RX 6500 XT 4GB",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 4,
+      "bandwidthGbs": 144,
+      "tdpW": 107,
+      "bench": {
+        "ts": 4975,
+        "sn": 224,
+        "pr": 483
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6500 XT 4GB",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-3050-6gb",
+      "name": "GeForce RTX 3050 6GB",
+      "vendor": "nvidia",
+      "series": "rtx30",
+      "tier": "main",
+      "vramGb": 6,
+      "bandwidthGbs": 168,
+      "tdpW": 70,
+      "bench": {
+        "ts": 4869,
+        "sn": 1003,
+        "pr": 2830
+      },
+      "refPriceYen": 39800,
+      "searchQuery": "RTX 3050 6GB",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "487",
+        "vramGb": 6
+      }
+    },
+    {
+      "id": "rx-5500-xt-8gb",
+      "name": "Radeon RX 5500 XT 8GB",
+      "vendor": "amd",
+      "series": "rx5000",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 224,
+      "tdpW": 130,
+      "bench": {
+        "ts": 4830,
+        "sn": 1036,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 5500 XT 8GB",
+      "kakaku": null
+    },
+    {
+      "id": "rx-5500-xt-4gb",
+      "name": "Radeon RX 5500 XT 4GB",
+      "vendor": "amd",
+      "series": "rx5000",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 224,
+      "tdpW": 130,
+      "bench": {
+        "ts": 4819,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 5500 XT 4GB",
+      "kakaku": null
+    },
+    {
+      "id": "rx-590",
+      "name": "Radeon RX 590",
+      "vendor": "amd",
+      "series": "rx500",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 256,
+      "tdpW": 225,
+      "bench": {
+        "ts": 4794,
+        "sn": 1079,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 590",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "80"
+      }
+    },
+    {
+      "id": "gtx-1650-super",
+      "name": "GeForce GTX 1650 SUPER",
+      "vendor": "nvidia",
+      "series": "gtx16",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 192,
+      "tdpW": 100,
+      "bench": {
+        "ts": 4707,
+        "sn": 360,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1650 SUPER",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-titan-z",
+      "name": "GeForce GTX TITAN Z",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 12,
+      "bandwidthGbs": 672,
+      "tdpW": 375,
+      "bench": {
+        "ts": 4681,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX TITAN Z",
+      "kakaku": null
+    },
+    {
+      "id": "arc-a380",
+      "name": "Arc A380",
+      "vendor": "intel",
+      "series": "arc",
+      "tier": "main",
+      "vramGb": 6,
+      "bandwidthGbs": 186,
+      "tdpW": 75,
+      "bench": {
+        "ts": 4454,
+        "sn": 797,
+        "pr": 1543
+      },
+      "refPriceYen": 28380,
+      "searchQuery": "Arc A380",
+      "kakaku": {
+        "param": "pdf_Spec116",
+        "val": "1"
+      }
+    },
+    {
+      "id": "rx-580",
+      "name": "Radeon RX 580",
+      "vendor": "amd",
+      "series": "rx500",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 256,
+      "tdpW": 185,
+      "bench": {
+        "ts": 4355,
+        "sn": 1004,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 580",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "69"
+      }
+    },
+    {
+      "id": "gtx-1060-6gb",
+      "name": "GeForce GTX 1060 6GB",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 6,
+      "bandwidthGbs": 192,
+      "tdpW": 120,
+      "bench": {
+        "ts": 4210,
+        "sn": 907,
+        "pr": 802
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1060 6GB",
+      "kakaku": null
+    },
+    {
+      "id": "rx-480",
+      "name": "Radeon RX 480",
+      "vendor": "amd",
+      "series": "rx400",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 256,
+      "tdpW": 150,
+      "bench": {
+        "ts": 4139,
+        "sn": 967,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 480",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-1060-3gb",
+      "name": "GeForce GTX 1060 3GB",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 3,
+      "bandwidthGbs": 192,
+      "tdpW": 120,
+      "bench": {
+        "ts": 3889,
+        "sn": 159,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1060 3GB",
+      "kakaku": null
+    },
+    {
+      "id": "rx-570-8gb",
+      "name": "Radeon RX 570 8GB",
+      "vendor": "amd",
+      "series": "rx500",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 224,
+      "tdpW": 150,
+      "bench": {
+        "ts": 3854,
+        "sn": 877,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 570 8GB",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "70"
+      }
+    },
+    {
+      "id": "gtx-1650-gddr6",
+      "name": "GeForce GTX 1650 GDDR6",
+      "vendor": "nvidia",
+      "series": "gtx16",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 192,
+      "tdpW": 75,
+      "bench": {
+        "ts": 3710,
+        "sn": 329,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1650 GDDR6",
+      "kakaku": null
+    },
+    {
+      "id": "rx-470",
+      "name": "Radeon RX 470",
+      "vendor": "amd",
+      "series": "rx400",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 211,
+      "tdpW": 120,
+      "bench": {
+        "ts": 3684,
+        "sn": 835,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 470",
+      "kakaku": null
+    },
+    {
+      "id": "rx-6400",
+      "name": "Radeon RX 6400",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 4,
+      "bandwidthGbs": 128,
+      "tdpW": 53,
+      "bench": {
+        "ts": 3607,
+        "sn": 176,
+        "pr": 447
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 6400",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "93"
+      }
+    },
+    {
+      "id": "gtx-1650-gddr5",
+      "name": "GeForce GTX 1650 GDDR5",
+      "vendor": "nvidia",
+      "series": "gtx16",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 128,
+      "tdpW": 75,
+      "bench": {
+        "ts": 3428,
+        "sn": 321,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1650 GDDR5",
+      "kakaku": null
+    },
+    {
+      "id": "arc-a310",
+      "name": "Arc A310",
+      "vendor": "intel",
+      "series": "arc",
+      "tier": "main",
+      "vramGb": 4,
+      "bandwidthGbs": 124,
+      "tdpW": 75,
+      "bench": {
+        "ts": 3278,
+        "sn": 391,
+        "pr": 656
+      },
+      "refPriceYen": 21800,
+      "searchQuery": "Arc A310",
+      "kakaku": {
+        "param": "pdf_Spec116",
+        "val": "5"
+      }
+    },
+    {
+      "id": "gtx-titan",
+      "name": "GeForce GTX TITAN",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 6,
+      "bandwidthGbs": 288,
+      "tdpW": 250,
+      "bench": {
+        "ts": 2880,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX TITAN",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-1050-ti",
+      "name": "GeForce GTX 1050 Ti",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 112,
+      "tdpW": 75,
+      "bench": {
+        "ts": 2363,
+        "sn": 307,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1050 Ti",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-1630",
+      "name": "GeForce GTX 1630",
+      "vendor": "nvidia",
+      "series": "gtx16",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 96,
+      "tdpW": 75,
+      "bench": {
+        "ts": 2091,
+        "sn": 262,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1630",
+      "kakaku": null
+    },
+    {
+      "id": "rx-560",
+      "name": "Radeon RX 560",
+      "vendor": "amd",
+      "series": "rx500",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 112,
+      "tdpW": 80,
+      "bench": {
+        "ts": 1866,
+        "sn": 155,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 560",
+      "kakaku": null
+    },
+    {
+      "id": "rx-460",
+      "name": "Radeon RX 460",
+      "vendor": "amd",
+      "series": "rx400",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 112,
+      "tdpW": 75,
+      "bench": {
+        "ts": 1758,
+        "sn": 161,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 460",
+      "kakaku": null
+    },
+    {
+      "id": "rx-550",
+      "name": "Radeon RX 550",
+      "vendor": "amd",
+      "series": "rx500",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 112,
+      "tdpW": 50,
+      "bench": {
+        "ts": 1196,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "RX 550",
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "71"
+      }
+    },
+    {
+      "id": "gt-1030",
+      "name": "GeForce GT 1030",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 48,
+      "tdpW": 30,
+      "bench": {
+        "ts": 1089,
+        "sn": 35,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT 1030",
+      "kakaku": null
+    },
+    {
+      "id": "gt-1030-ddr4",
+      "name": "GeForce GT 1030(DDR4)",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 16.8,
+      "tdpW": 30,
+      "bench": {
+        "ts": 645,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT 1030(DDR4)",
+      "kakaku": null
+    }
+  ]
+}

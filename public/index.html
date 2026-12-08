@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPU PRICE × BENCH | 主要11ショップ最安＆3DMark性能比較</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">GP</div>
+        <div>
+          <h1 class="brand-title">GPU PRICE <span class="accent">×</span> BENCH</h1>
+          <p class="brand-sub">主要11ショップ当日最安（新品・在庫・セール対応）× 3DMark性能比較</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <!-- Tax-incl vs Effective (Point-adjusted) Toggle -->
+        <div class="segmented" role="group" aria-label="価格表示モード">
+          <button id="modeTaxBtn" class="seg-btn active" type="button">税込最安</button>
+          <button id="modeEffBtn" class="seg-btn" type="button">実質最安<span class="seg-hint">pt込</span></button>
+        </div>
+
+        <button id="openPointsBtn" class="btn btn-ghost" type="button" title="各ショップのポイント還元率を設定">
+          <span>⚙ ポイント設定</span>
+        </button>
+
+        <button id="refreshBtn" class="btn btn-primary" type="button" title="11ショップから最新価格を再取得">
+          <span class="refresh-icon">↻</span>
+          <span id="refreshBtnText">最新価格に更新</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Update Banner / Progress Bar -->
+    <div id="statusBar" class="status-bar">
+      <div class="container status-bar-inner">
+        <div class="status-left">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">価格データを読み込み中...</span>
+        </div>
+        <div class="status-right">
+          <span id="lastUpdatedBadge" class="meta-pill">更新日: --</span>
+          <span id="sourceModeBadge" class="meta-pill">ローカル自動更新</span>
+        </div>
+      </div>
+      <div id="progressTrack" class="progress-track hidden">
+        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- KPI Summary Cards -->
+    <section class="kpi-grid" aria-label="サマリー">
+      <div class="kpi-card">
+        <div class="kpi-label">表示中GPU / 価格取得済</div>
+        <div class="kpi-value"><span id="kpiShown">--</span> <span class="kpi-unit">/ <span id="kpiPriced">--</span> 機種</span></div>
+        <div class="kpi-sub" id="kpiConditionNote">新品・在庫あり対象</div>
+      </div>
+      <div class="kpi-card kpi-highlight">
+        <div class="kpi-label">今日のコスパ No.1</div>
+        <div class="kpi-value kpi-value-sm" id="kpiBestValueName">--</div>
+        <div class="kpi-sub" id="kpiBestValueMeta">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">セール / 過去最安</div>
+        <div class="kpi-value"><span id="kpiSaleCount">0</span> <span class="kpi-unit">件セール</span> / <span id="kpiAtlCount">0</span> <span class="kpi-unit">件最安</span></div>
+        <div class="kpi-sub">日次履歴の蓄積で最安更新を自動検知</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">有効ショップ</div>
+        <div class="kpi-value"><span id="kpiActiveShops">11</span> <span class="kpi-unit">/ 11 店舗</span></div>
+        <div class="kpi-sub" id="kpiPriceModeDesc">表示中：税込価格ベース</div>
+      </div>
+    </section>
+
+    <!-- Control & Filter Panel -->
+    <section class="panel filter-panel" aria-label="絞り込みとベンチマーク設定">
+      <!-- Row 1: Benchmark Switcher + Search + Quick Toggles -->
+      <div class="control-row top-controls">
+        <div class="control-block">
+          <div class="control-label">ベンチマーク指標</div>
+          <div class="pill-group" id="benchGroup" role="radiogroup" aria-label="ベンチマーク指標">
+            <button type="button" class="pill pill-bench active" data-bench="ts">Time Spy <small>(1440p)</small></button>
+            <button type="button" class="pill pill-bench" data-bench="sn">Steel Nomad <small>(4K)</small></button>
+            <button type="button" class="pill pill-bench" data-bench="pr">Port Royal <small>(RT)</small></button>
+          </div>
+        </div>
+
+        <div class="control-block search-block">
+          <div class="control-label">キーワード検索（スペース区切りOR対応）</div>
+          <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="例: 5070 9070 B580" autocomplete="off" />
+            <button id="clearFiltersBtn" type="button" class="btn btn-subtle">条件リセット</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Series Filter (Vendor Color Coded) -->
+      <div class="control-block">
+        <div class="control-label-row">
+          <span class="control-label">メーカー・シリーズ絞り込み</span>
+          <div class="inline-checks">
+            <label class="toggle-check">
+              <input type="checkbox" id="inStockOnlyCheck" />
+              <span>新品価格ありのみ表示</span>
+            </label>
+            <label class="toggle-check">
+              <input type="checkbox" id="showLegacyCheck" />
+              <span>過去世代を表示（RTX20/GTX16/GTX10/RX5000/Vega/RX500/400）</span>
+            </label>
+            <label class="toggle-check">
+              <input type="checkbox" id="showProCheck" />
+              <span>PRO向けを表示</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="series-groups">
+          <div class="series-group">
+            <span class="vendor-tag vendor-nvidia">NVIDIA</span>
+            <div class="pill-group" id="nvidiaSeriesGroup">
+              <button type="button" class="pill pill-nvidia" data-series="rtx50">RTX 50</button>
+              <button type="button" class="pill pill-nvidia" data-series="rtx40">RTX 40</button>
+              <button type="button" class="pill pill-nvidia" data-series="rtx30">RTX 30</button>
+              <button type="button" class="pill pill-nvidia legacy-pill hidden" data-series="rtx20">RTX 20</button>
+              <button type="button" class="pill pill-nvidia legacy-pill hidden" data-series="gtx16">GTX 16</button>
+              <button type="button" class="pill pill-nvidia legacy-pill hidden" data-series="gtx10">GTX 10</button>
+            </div>
+          </div>
+
+          <div class="series-group">
+            <span class="vendor-tag vendor-amd">AMD</span>
+            <div class="pill-group" id="amdSeriesGroup">
+              <button type="button" class="pill pill-amd" data-series="rx9000">RX 9000</button>
+              <button type="button" class="pill pill-amd" data-series="rx7000">RX 7000</button>
+              <button type="button" class="pill pill-amd" data-series="rx6000">RX 6000</button>
+              <button type="button" class="pill pill-amd legacy-pill hidden" data-series="rx5000">RX 5000</button>
+              <button type="button" class="pill pill-amd legacy-pill hidden" data-series="rxvega">RX Vega/VII</button>
+              <button type="button" class="pill pill-amd legacy-pill hidden" data-series="rx500">RX 500</button>
+              <button type="button" class="pill pill-amd legacy-pill hidden" data-series="rx400">RX 400</button>
+            </div>
+          </div>
+
+          <div class="series-group">
+            <span class="vendor-tag vendor-intel">Intel / 他</span>
+            <div class="pill-group" id="intelSeriesGroup">
+              <button type="button" class="pill pill-intel" data-series="arc">Intel Arc</button>
+              <button type="button" class="pill pill-pro pro-pill hidden" data-series="pro">PRO向け</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Budget + VRAM Filter -->
+      <div class="control-row dual-controls">
+        <div class="control-block">
+          <div class="control-label-row">
+            <span class="control-label">予算上限（現在の価格モード連動）</span>
+            <span id="budgetReadout" class="budget-readout">上限なし</span>
+          </div>
+          <div class="budget-controls">
+            <div class="pill-group" id="budgetPresetGroup">
+              <button type="button" class="pill pill-sm active" data-budget="0">指定なし</button>
+              <button type="button" class="pill pill-sm" data-budget="50000">〜5万円</button>
+              <button type="button" class="pill pill-sm" data-budget="80000">〜8万円</button>
+              <button type="button" class="pill pill-sm" data-budget="100000">〜10万円</button>
+              <button type="button" class="pill pill-sm" data-budget="150000">〜15万円</button>
+              <button type="button" class="pill pill-sm" data-budget="250000">〜25万円</button>
+            </div>
+            <input id="budgetSlider" type="range" min="0" max="600000" step="5000" value="0" aria-label="予算上限スライダー" />
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="control-label">VRAM容量フィルタ</div>
+          <div class="pill-group" id="vramGroup">
+            <button type="button" class="pill pill-sm active" data-vram="0">すべて</button>
+            <button type="button" class="pill pill-sm" data-vram="8">8GB以上</button>
+            <button type="button" class="pill pill-sm" data-vram="12">12GB以上</button>
+            <button type="button" class="pill pill-sm" data-vram="16">16GB以上</button>
+            <button type="button" class="pill pill-sm" data-vram="24">24GB以上</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Target Shops ON/OFF -->
+      <div class="control-block shop-filter-block">
+        <div class="control-label-row">
+          <span class="control-label">対象ショップ ON/OFF（最安・直リンク・コスパをリアルタイム再計算）</span>
+          <div class="shop-bulk-btns">
+            <button type="button" id="shopsAllOnBtn" class="mini-link">全選択</button>
+            <button type="button" id="shopsPcSpecialtyBtn" class="mini-link">PC専門店のみ</button>
+            <button type="button" id="shopsMassRetailBtn" class="mini-link">家電量販・Amazonのみ</button>
+          </div>
+        </div>
+        <div id="shopFilterGroup" class="pill-group shop-pills"></div>
+      </div>
+    </section>
+
+    <!-- Main GPU Comparison Table -->
+    <section class="panel table-panel" aria-label="GPU性能・価格比較表">
+      <div class="table-toolbar">
+        <div class="table-toolbar-left">
+          <strong id="tableCountText">0 機種表示中</strong>
+          <span id="pinnedStatusWrap" class="pinned-status-wrap hidden">
+            <span id="pinnedCountText" class="meta-pill meta-pill-pin">📌 ピン固定: 0機種</span>
+            <button type="button" id="clearAllPinsBtn" class="mini-link">ピン全解除</button>
+          </span>
+          <span class="hint-text">※ GPU名クリックで当日最安ページへ / 📌で最上位に常時固定</span>
+        </div>
+        <div class="table-toolbar-right">
+          <span class="hint-text">列見出しクリックで昇順/降順ソート</span>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="gpu-table" id="gpuTable">
+          <thead>
+            <tr>
+              <th class="col-pin" title="表の最上位に固定（絞り込み中も常時表示）">固定</th>
+              <th class="col-compare" title="複数機種をチェックして横並び比較（個数上限なし）">比較</th>
+              <th class="col-name sticky-col sortable" data-sort="name">GPU名称 <span class="sort-ind"></span></th>
+              <th class="col-bench sortable sorted-desc" data-sort="bench" id="thBench">
+                3DMark Time Spy <span class="sort-ind">▼</span>
+              </th>
+              <th class="col-price sortable" data-sort="price" id="thPrice">
+                今日の最安値 <span class="sort-ind"></span>
+              </th>
+              <th class="col-cospa sortable" data-sort="cospa" title="ベンチマークスコア ÷ 価格 × 1000">
+                コスパ <span class="sort-ind"></span>
+              </th>
+              <th class="col-vram sortable" data-sort="vram">VRAM <span class="sort-ind"></span></th>
+              <th class="col-bw sortable" data-sort="bw">VRAM帯域 <span class="sort-ind"></span></th>
+              <th class="col-tdp sortable" data-sort="tdp">TDP <span class="sort-ind"></span></th>
+              <th class="col-eff sortable" data-sort="eff" title="ベンチマークスコア ÷ TDP(W)">電力効率 <span class="sort-ind"></span></th>
+              <th class="col-expand">全11店舗</th>
+            </tr>
+          </thead>
+          <tbody id="gpuTableBody">
+            <tr>
+              <td colspan="11" class="empty-cell">データを読み込んでいます...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Collapsible Reference Accordions (PC自由帳継承) -->
+    <section class="accordions" aria-label="用語解説・ガイド">
+      <details class="accordion">
+        <summary>表の各項目の見方・計算式（ベンチマーク・コスパ・実質価格）</summary>
+        <div class="accordion-body">
+          <ul>
+            <li><strong>3DMark Time Spy (1440p)</strong>：WQHD環境でのDirectX 12総合ゲーム性能の目安。</li>
+            <li><strong>3DMark Steel Nomad (4K)</strong>：4K高負荷での最新ラスタライズ性能（非レイトレ）の目安。</li>
+            <li><strong>3DMark Port Royal (RT)</strong>：レイトレーシング有効時の性能の目安。</li>
+            <li><strong>今日の最安値（税込 / 実質）</strong>：ONになっている対象ショップから、新品・在庫あり・セール価格を含めた当日最安値を自動抽出。実質モードではページ表記のポイント還元額（未記載時は「ポイント設定」の還元率）を差し引いた金額で比較します。</li>
+            <li><strong>コスパ</strong>：<code>選択中ベンチマークスコア ÷ 今日の最安値 × 1,000</code>（高いほど1円あたりの性能が優秀）。</li>
+            <li><strong>電力効率</strong>：<code>選択中ベンチマークスコア ÷ TDP(W)</code>（高いほどワットパフォーマンスが優秀）。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>VRAM容量・VRAM帯域の選び方ガイド</summary>
+        <div class="accordion-body">
+          <ul>
+            <li><strong>8GB</strong>：フルHD（1080p）の定番ゲーム・軽量タイトル向け。最新AAAタイトルの高設定では不足する場面が増加中。</li>
+            <li><strong>12GB</strong>：フルHD高設定〜WQHD（1440p）のバランス重視。</li>
+            <li><strong>16GB</strong>：WQHD〜4Kゲーム、動画編集、ローカル生成AIのスタンダード。長く使うなら16GB以上が安心。</li>
+            <li><strong>24GB〜32GB+</strong>：4K最高設定、VR、大規模ローカルLLM・画像/動画生成向け。</li>
+            <li><strong>VRAM帯域（GB/s）</strong>：高いほど高解像度（WQHD/4K）や高テクスチャ設定での性能低下が起きにくくなります。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>11ショップの価格取得ルートと今後の無料公開について</summary>
+        <div class="accordion-body">
+          <ul>
+            <li><strong>直接取得＋価格集約のハイブリッド</strong>：ドスパラ・ヨドバシカメラ・ツクモ・ソフマップ・PCワンズ・アプライド・Amazonは直接クロールと価格.com集約を併用。WAF制限のあるビックカメラ・エディオン・Joshin、およびパソコン工房は価格.com経由で実売価格を取得し、常に「新品・在庫あり検索」直リンクも用意しています。</li>
+            <li><strong>日次自動更新＆履歴蓄積</strong>：ローカルでは毎日最初に開いたタイミングで自動更新され、日別最安値が <code>data/history.json</code> に蓄積されます。</li>
+            <li><strong>将来の無料ネット公開</strong>：同梱の <code>.github/workflows/update-prices.yml</code> を使えば、GitHub Actions（無料枠）＋ GitHub Pages / Cloudflare Pages で月額0円公開が可能です。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Floating Pin Compare Dock -->
+  <div id="compareDock" class="compare-dock hidden" role="region" aria-label="ピン留め比較バー">
+    <div class="compare-dock-inner">
+      <div class="compare-dock-items" id="compareDockItems"></div>
+      <div class="compare-dock-actions">
+        <button id="clearPinsBtn" type="button" class="btn btn-subtle">解除</button>
+        <button id="openCompareModalBtn" type="button" class="btn btn-primary" disabled>並べて比較する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-backdrop" data-close-modal="compareModal"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 id="compareModalTitle">選択GPU 横並び比較</h2>
+        <button type="button" class="modal-close" data-close-modal="compareModal" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Point Rate Customization Modal -->
+  <div id="pointsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pointsModalTitle">
+    <div class="modal-backdrop" data-close-modal="pointsModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="pointsModalTitle">ショップ別ポイント還元率設定</h2>
+        <button type="button" class="modal-close" data-close-modal="pointsModal" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          ページ上にポイント表記が無いショップや、自分の会員ランク・クレジットカード還元率に合わせて実質価格の計算基準を自由にカスタマイズできます（ブラウザに保存されます）。
+        </p>
+        <div id="pointRateList" class="point-rate-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="resetPointRatesBtn" class="btn btn-subtle">初期値に戻す</button>
+        <button type="button" id="savePointRatesBtn" class="btn btn-primary">適用して閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>GPU PRICE × BENCH — 無料・ローカル実行＆静的公開対応GPU価格比較ツール</p>
+      <p class="footer-note">※ 価格・在庫・ポイント還元は取得時点の参考情報です。購入前に必ず各ショップ商品ページで最終価格と在庫をご確認ください。</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
