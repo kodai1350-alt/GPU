@@ -558,11 +558,29 @@ function renderTable() {
       ? `<span class="kpi-vram-badge">VRAM ${bestCospaRow.gpu.vramGb}GB</span>`
       : '';
     $('kpiBestValueName').innerHTML = `<a href="${esc(bestCospaRow.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="kpi-best-link" title="${esc(bestCospaRow.gpu.name)}">${esc(bestCospaRow.gpu.name)} ↗</a>${vramBadge}`;
-    const vramText = bestCospaRow.gpu.vramGb ? `VRAM ${bestCospaRow.gpu.vramGb}GB · ` : '';
-    $('kpiBestValueMeta').textContent = `${vramText}${fmtYen(bestCospaRow.activePrice)} (${SHOP_MAP[bestCospaRow.bestOffer.shopId]?.shortName}) / コスパ ${fmtNum(bestCospaRow.cospa, 1)}`;
+    $('kpiBestValueMeta').textContent = `${fmtYen(bestCospaRow.activePrice)} (${SHOP_MAP[bestCospaRow.bestOffer.shopId]?.shortName}) / コスパ ${fmtNum(bestCospaRow.cospa, 1)}`;
   } else {
     $('kpiBestValueName').textContent = '—';
     $('kpiBestValueMeta').textContent = '価格データ取得待ち';
+  }
+
+  // Update mobile active-filter badge count
+  const activeFilterCount =
+    state.selectedSeries.size +
+    (state.budgetMax > 0 ? 1 : 0) +
+    (state.vramMin > 0 ? 1 : 0) +
+    (state.inStockOnly ? 1 : 0) +
+    (state.showLegacy ? 1 : 0) +
+    (state.showPro ? 1 : 0) +
+    (state.enabledShops.size < SHOPS_META.length ? 1 : 0);
+  const mfBadge = $('mobileActiveFilterBadge');
+  if (mfBadge) {
+    if (activeFilterCount > 0) {
+      mfBadge.textContent = `${activeFilterCount}件適用中`;
+      mfBadge.classList.remove('hidden');
+    } else {
+      mfBadge.classList.add('hidden');
+    }
   }
 
   const pinnedCount = rows.filter((r) => r.isPinned).length;
@@ -994,6 +1012,17 @@ async function loadBootstrap(allowAutoTrigger = true) {
 
 // ==================== EVENT WIRING ====================
 function bindEvents() {
+  // Mobile advanced filter drawer toggle
+  const mobileToggleBtn = $('mobileFilterToggleBtn');
+  if (mobileToggleBtn) {
+    mobileToggleBtn.addEventListener('click', () => {
+      const wrap = $('advancedFiltersWrap');
+      const isOpen = wrap.classList.toggle('open');
+      mobileToggleBtn.setAttribute('aria-expanded', String(isOpen));
+      $('mobileFilterArrow').textContent = isOpen ? '▴' : '▾';
+    });
+  }
+
   // Tax vs Effective price mode toggle
   $('modeTaxBtn').addEventListener('click', () => {
     state.priceMode = 'tax';

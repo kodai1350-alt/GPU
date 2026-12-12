@@ -99,11 +99,21 @@
           <div class="control-label">キーワード検索（スペース区切りOR対応）</div>
           <div class="search-wrap">
             <input id="searchInput" type="search" placeholder="例: 5070 9070 B580" autocomplete="off" />
-            <button id="clearFiltersBtn" type="button" class="btn btn-subtle">条件リセット</button>
+            <button id="clearFiltersBtn" type="button" class="btn btn-subtle">リセット</button>
           </div>
         </div>
       </div>
 
+      <!-- Mobile-only collapsible drawer trigger for detailed filters -->
+      <button type="button" id="mobileFilterToggleBtn" class="mobile-filter-toggle" aria-expanded="false" aria-controls="advancedFiltersWrap">
+        <span class="mobile-filter-toggle-left">
+          <span>🎛 詳細絞り込み（シリーズ・予算・VRAM・11店舗）</span>
+          <span id="mobileActiveFilterBadge" class="mobile-filter-badge hidden">0</span>
+        </span>
+        <span id="mobileFilterArrow" class="mobile-filter-arrow">▾</span>
+      </button>
+
+      <div id="advancedFiltersWrap" class="advanced-filters-wrap">
       <!-- Row 2: Series Filter (Vendor Color Coded) -->
       <div class="control-block">
         <div class="control-label-row">
@@ -203,6 +213,7 @@
           </div>
         </div>
         <div id="shopFilterGroup" class="pill-group shop-pills"></div>
+      </div>
       </div>
     </section>
 
