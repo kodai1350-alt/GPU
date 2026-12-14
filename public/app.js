@@ -19,10 +19,18 @@ const POINT_RATES_KEY = 'gpu_tracker_point_rates_v1';
 const PINNED_GPUS_KEY = 'gpu_tracker_pinned_gpus_v1';
 
 const BENCH_LABELS = {
-  ts: '3DMark Time Spy',
-  sn: '3DMark Steel Nomad',
-  pr: '3DMark Port Royal'
+  ts: 'Time Spy',
+  sn: 'Steel Nomad',
+  pr: 'Port Royal'
 };
+
+// Unified monochrome stroke SVG icons (matching index.html, stroke-width 1.75)
+const ICO_PIN = (active) =>
+  `<svg class="ico ico-sm ico-pin${active ? ' is-active' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
+const ICO_EXT = `<svg class="ico ico-sm ico-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+const ICO_CLOSE = `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+const ICO_CHEVRON = (open) =>
+  `<svg class="ico ico-sm chevron-ico${open ? ' rotated' : ''}" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
 
 // Application state
 const state = {
@@ -33,9 +41,8 @@ const state = {
   history: { byGpu: {} },
   priceMode: 'tax', // 'tax' | 'eff'
   benchKey: 'ts', // 'ts' | 'sn' | 'pr'
+  selectedVendors: new Set(),
   selectedSeries: new Set(),
-  showLegacy: false,
-  showPro: false,
   inStockOnly: false,
   budgetMax: 0,
   vramMin: 0,
@@ -222,14 +229,30 @@ function getFilteredRows() {
 
   const computed = state.catalog.map(computeGpuRow);
 
+  const SERIES_BY_VENDOR = {
+    nvidia: new Set(['rtx50', 'rtx40', 'rtx30', 'rtx20', 'gtx16', 'gtx10']),
+    amd: new Set(['rx9000', 'rx7000', 'rx6000', 'rx5000', 'rxvega', 'rx500', 'rx400']),
+    intel: new Set(['arc'])
+  };
+
   const matchesFilter = (row) => {
     const g = row.gpu;
-    // Tier visibility
-    if (g.tier === 'legacy' && !state.showLegacy) return false;
-    if (g.tier === 'pro' && !state.showPro) return false;
 
-    // Series filter
-    if (state.selectedSeries.size > 0 && !state.selectedSeries.has(g.series)) return false;
+    // Manufacturer & Series filter (supports vendor-only, series-only, or combined)
+    if (state.selectedVendors.size > 0 || state.selectedSeries.size > 0) {
+      const inSeries = state.selectedSeries.has(g.series);
+      const inVendor = state.selectedVendors.has(g.vendor);
+      if (state.selectedVendors.size > 0 && state.selectedSeries.size > 0) {
+        const vendorSeries = SERIES_BY_VENDOR[g.vendor];
+        const vendorHasSeriesPicked = vendorSeries && [...state.selectedSeries].some((s) => vendorSeries.has(s));
+        const matchByVendor = inVendor && (!vendorHasSeriesPicked || inSeries);
+        if (!matchByVendor && !inSeries) return false;
+      } else if (state.selectedVendors.size > 0) {
+        if (!inVendor) return false;
+      } else {
+        if (!inSeries) return false;
+      }
+    }
 
     // In-stock only
     if (state.inStockOnly && row.activePrice === null) return false;
@@ -317,82 +340,120 @@ function getFilteredRows() {
   return filtered;
 }
 
-// ==================== SVG HISTORY CHART ====================
+// ==================== SVG HISTORY CHART (Flat, Clear Axes, Units & Dates) ====================
 function buildHistorySvg(histList, mode = 'tax') {
   const field = mode === 'eff' ? 'minEffPrice' : 'minTaxPrice';
+  const modeLabel = mode === 'eff' ? '実質最安' : '税込最安';
   const pts = (histList || [])
     .map((h) => ({ date: h.date, val: h[field] }))
     .filter((p) => Number.isFinite(p.val));
 
   if (pts.length === 0) {
-    return `<div class="empty-cell" style="padding:26px 8px;">価格履歴データはまだありません（更新すると日別に記録されます）</div>`;
+    return `<div class="empty-cell" style="padding:24px 8px;">価格履歴データはまだありません。更新ごとに日別最安値が記録されます。</div>`;
   }
 
-  const w = 440;
-  const h = 165;
-  const padL = 62;
-  const padR = 16;
-  const padT = 18;
-  const padB = 26;
+  const w = 460;
+  const h = 192;
+  const padL = 72;
+  const padR = 24;
+  const padT = 28;
+  const padB = 32;
   const plotW = w - padL - padR;
   const plotH = h - padT - padB;
 
   const vals = pts.map((p) => p.val);
-  let minV = Math.min(...vals);
-  let maxV = Math.max(...vals);
+  const rawMin = Math.min(...vals);
+  const rawMax = Math.max(...vals);
+  let minV = rawMin;
+  let maxV = rawMax;
   if (minV === maxV) {
-    minV = Math.max(0, Math.round(minV * 0.92));
-    maxV = Math.round(maxV * 1.08);
+    minV = Math.max(0, Math.round((minV * 0.94) / 1000) * 1000);
+    maxV = Math.round((maxV * 1.06) / 1000) * 1000;
   } else {
-    const pad = Math.round((maxV - minV) * 0.12);
+    const pad = Math.max(1000, Math.round((maxV - minV) * 0.15));
     minV = Math.max(0, minV - pad);
     maxV = maxV + pad;
   }
 
   const xOf = (i) => (pts.length === 1 ? padL + plotW / 2 : padL + (i / (pts.length - 1)) * plotW);
   const yOf = (v) => padT + plotH - ((v - minV) / (maxV - minV || 1)) * plotH;
+  const shortDate = (d) => (d && d.length >= 10 ? d.slice(5).replace('-', '/') : d || '');
 
   const coords = pts.map((p, i) => ({ x: xOf(i), y: yOf(p.val), ...p }));
   const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-  const areaPath =
-    coords.length > 1
-      ? `${linePath} L${coords[coords.length - 1].x.toFixed(1)},${padT + plotH} L${coords[0].x.toFixed(1)},${padT + plotH} Z`
-      : '';
 
   const midV = Math.round((minV + maxV) / 2);
   const yTicks = [maxV, midV, minV];
 
+  // X-axis date ticks (start, middle if >=3 points, end)
+  const xTickIndices =
+    pts.length === 1
+      ? [0]
+      : pts.length === 2
+      ? [0, 1]
+      : [0, Math.floor((pts.length - 1) / 2), pts.length - 1];
+
+  const last = coords[coords.length - 1];
+  const minIdx = vals.indexOf(rawMin);
+  const minCoord = coords[minIdx];
+
   return `
-    <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="日別最安値推移グラフ">
-      <defs>
-        <linearGradient id="priceAreaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
-        </linearGradient>
-      </defs>
+    <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${modeLabel}の日別推移グラフ（単位：円）">
+      <!-- Axis unit & series label -->
+      <text x="${padL - 8}" y="14" text-anchor="end" fill="#768194" font-size="10">単位: 円</text>
+      <text x="${w - padR}" y="14" text-anchor="end" fill="#4b5565" font-size="10">${modeLabel}（${esc(pts[0].date)} 〜 ${esc(pts[pts.length - 1].date)}）</text>
+
+      <!-- Y-axis gridlines & labels -->
       ${yTicks
         .map((tv) => {
           const y = yOf(tv).toFixed(1);
           return `
-            <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#1e2c45" stroke-dasharray="3 3"/>
-            <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#64748b" font-size="10">${fmtYen(tv)}</text>
+            <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e6ed" stroke-width="1"/>
+            <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="#768194" font-size="10">${fmtYen(tv)}</text>
           `;
         })
         .join('')}
-      ${areaPath ? `<path d="${areaPath}" fill="url(#priceAreaGrad)"/>` : ''}
-      ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+
+      <!-- Y & X axis baselines -->
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#cbd2de" stroke-width="1"/>
+      <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#cbd2de" stroke-width="1"/>
+
+      <!-- Solid single-color polyline (no gradient fill) -->
+      ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+
+      <!-- Data points -->
       ${coords
         .map((c, idx) => {
           const isLast = idx === coords.length - 1;
+          const isMin = idx === minIdx && pts.length > 1;
+          const fill = isMin ? '#15803d' : '#2563eb';
           return `
-            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 4.5 : 3}" fill="${isLast ? '#4ade80' : '#38bdf8'}" stroke="#0b111d" stroke-width="1.5">
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast || isMin ? 4 : 2.5}" fill="${fill}" stroke="#ffffff" stroke-width="1.5">
               <title>${c.date}: ${fmtYen(c.val)}</title>
             </circle>
           `;
         })
         .join('')}
-      <text x="${padL}" y="${h - 6}" fill="#64748b" font-size="10">${esc(pts[0].date)}</text>
-      ${pts.length > 1 ? `<text x="${w - padR}" y="${h - 6}" text-anchor="end" fill="#94a3b8" font-size="10">${esc(pts[pts.length - 1].date)}</text>` : ''}
+
+      <!-- Explicit callout for latest point -->
+      <text x="${Math.min(w - padR, last.x).toFixed(1)}" y="${Math.max(padT + 10, last.y - 9).toFixed(1)}" text-anchor="${pts.length === 1 ? 'middle' : 'end'}" fill="#1a1f2b" font-size="10.5" font-weight="600">${fmtYen(last.val)}</text>
+      ${
+        pts.length > 1 && minIdx !== coords.length - 1
+          ? `<text x="${Math.max(padL + 4, minCoord.x).toFixed(1)}" y="${Math.min(padT + plotH - 6, minCoord.y + 15).toFixed(1)}" text-anchor="${minIdx === 0 ? 'start' : 'middle'}" fill="#15803d" font-size="10">最安 ${fmtYen(minCoord.val)}</text>`
+          : ''
+      }
+
+      <!-- X-axis date ticks -->
+      ${xTickIndices
+        .map((idx, pos) => {
+          const c = coords[idx];
+          const anchor = pts.length === 1 ? 'middle' : pos === 0 ? 'start' : pos === xTickIndices.length - 1 ? 'end' : 'middle';
+          return `
+            <line x1="${c.x.toFixed(1)}" y1="${padT + plotH}" x2="${c.x.toFixed(1)}" y2="${padT + plotH + 4}" stroke="#cbd2de" stroke-width="1"/>
+            <text x="${c.x.toFixed(1)}" y="${h - 10}" text-anchor="${anchor}" fill="#4b5565" font-size="10">${esc(shortDate(c.date))}</text>
+          `;
+        })
+        .join('')}
     </svg>
   `;
 }
@@ -404,8 +465,7 @@ function renderShopFilters() {
     const active = state.enabledShops.has(s.id);
     const rate = state.pointRates[s.id] ?? s.defaultPointRate;
     return `
-      <button type="button" class="pill shop-pill ${active ? 'active' : ''}" data-shop="${s.id}" style="--shop-color:${s.color}">
-        <span class="shop-dot"></span>
+      <button type="button" class="pill shop-pill ${active ? 'active' : ''}" data-shop="${s.id}">
         <span>${esc(s.shortName)}</span>
         ${rate > 0 ? `<small>${rate}%</small>` : ''}
       </button>
@@ -426,23 +486,23 @@ function renderDetailRowHtml(row) {
             return `
               <tr class="${idx === 0 ? 'best-offer-row' : ''}">
                 <td>
-                  <span class="shop-chip" style="--shop-color:${shop?.color || '#38bdf8'}">${esc(shop?.name || o.shopId)}</span>
-                  ${idx === 0 ? '<span class="badge badge-atl" style="margin-left:4px;">最安</span>' : ''}
-                  ${o.isSale ? '<span class="badge badge-sale" style="margin-left:4px;">SALE</span>' : ''}
+                  <span class="shop-name-plain">${esc(shop?.name || o.shopId)}</span>
+                  ${idx === 0 ? '<span class="tag tag-atl" style="margin-left:6px;">最安</span>' : ''}
+                  ${o.isSale ? '<span class="tag tag-sale" style="margin-left:4px;">SALE</span>' : ''}
                 </td>
                 <td><div class="offer-title" title="${esc(o.title)}">${esc(o.title)}</div></td>
                 <td class="num-cell">${fmtYen(o.priceYen)}</td>
-                <td style="color:#94a3b8;font-size:11.5px;">${esc(o.pointLabel)}</td>
-                <td class="num-cell" style="color:#7dd3fc;">${fmtYen(o.effPriceYen)}</td>
-                <td style="font-size:11px;color:#64748b;">${o.source === 'direct' ? '直接取得' : '価格.com経由'}</td>
+                <td style="color:var(--text-secondary);font-size:11px;">${esc(o.pointLabel)}</td>
+                <td class="num-cell" style="color:var(--text);">${fmtYen(o.effPriceYen)}</td>
+                <td style="font-size:11px;color:var(--text-muted);">${o.source === 'direct' ? '直接取得' : '価格.com経由'}</td>
                 <td>
-                  <a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer" class="offer-btn">商品ページ ↗</a>
+                  <a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer" class="offer-btn">販売ページ ${ICO_EXT}</a>
                 </td>
               </tr>
             `;
           })
           .join('')
-      : `<tr><td colspan="7" style="padding:14px;color:#94a3b8;">選択中のショップで新品在庫の自動マッチがありませんでした。下の各ショップ検索リンクから直接確認できます。</td></tr>`;
+      : `<tr><td colspan="7" style="padding:16px;color:var(--text-secondary);">選択中のショップで新品在庫の一致がありませんでした。下の各ショップ検索リンクから直接確認できます。</td></tr>`;
 
   const field = state.priceMode === 'eff' ? 'minEffPrice' : 'minTaxPrice';
   const histVals = row.histList.map((h) => h[field]).filter((v) => Number.isFinite(v));
@@ -455,10 +515,10 @@ function renderDetailRowHtml(row) {
         <div class="detail-wrap">
           <div>
             <div class="detail-section-title">
-              <span>${esc(g.name)} — ショップ別 新品価格一覧（${state.priceMode === 'eff' ? '実質価格順' : '税込価格順'}）</span>
+              <span>${esc(g.name)} — ショップ別 新品価格（${state.priceMode === 'eff' ? '実質価格順' : '税込価格順'}）</span>
               ${
                 row.kakakuLowest
-                  ? `<a href="${esc(row.kakakuLowest.itemUrl)}" target="_blank" rel="noopener noreferrer" class="mini-link">価格.com最安: ${fmtYen(row.kakakuLowest.lowestPrice)} (${esc(row.kakakuLowest.lowestShop)}) ↗</a>`
+                  ? `<a href="${esc(row.kakakuLowest.itemUrl)}" target="_blank" rel="noopener noreferrer" class="mini-link">価格.com最安: ${fmtYen(row.kakakuLowest.lowestPrice)} (${esc(row.kakakuLowest.lowestShop)})</a>`
                   : ''
               }
             </div>
@@ -467,7 +527,7 @@ function renderDetailRowHtml(row) {
                 <thead>
                   <tr>
                     <th>ショップ</th>
-                    <th>最安マッチ商品名</th>
+                    <th>商品名</th>
                     <th>税込価格</th>
                     <th>ポイント還元</th>
                     <th>実質価格</th>
@@ -483,14 +543,14 @@ function renderDetailRowHtml(row) {
               missingShops.length > 0
                 ? `
                   <div class="fallback-shops">
-                    <div class="fallback-label">その他ショップで新品・在庫ありを直接検索（1クリック）：</div>
+                    <div class="fallback-label">未ヒット店舗で新品・在庫ありを直接検索</div>
                     <div class="fallback-links">
                       ${missingShops
                         .map(
                           (s) => `
-                          <a href="${esc(s.searchUrl(g.searchQuery))}" target="_blank" rel="noopener noreferrer" class="fallback-link" style="--shop-color:${s.color}">
-                            <span class="shop-dot"></span>
-                            <span>${esc(s.name)} ↗</span>
+                          <a href="${esc(s.searchUrl(g.searchQuery))}" target="_blank" rel="noopener noreferrer" class="fallback-link">
+                            <span>${esc(s.name)}</span>
+                            ${ICO_EXT}
                           </a>`
                         )
                         .join('')}
@@ -503,21 +563,21 @@ function renderDetailRowHtml(row) {
 
           <div class="chart-card">
             <div class="detail-section-title" style="margin-bottom:0;">
-              <span>日別最安値推移（${state.priceMode === 'eff' ? '実質' : '税込'}）</span>
-              <span style="font-size:11px;color:#64748b;">記録日数: ${row.histList.length}日</span>
+              <span>日別最安値推移（${state.priceMode === 'eff' ? '実質価格' : '税込価格'}）</span>
+              <span style="font-size:11px;font-weight:400;color:var(--text-muted);">記録 ${row.histList.length}日</span>
             </div>
             <div class="chart-stats">
               <div class="chart-stat">
-                <div class="chart-stat-label">本日最安</div>
-                <div class="chart-stat-val" style="color:#f8fafc;">${fmtYen(row.activePrice)}</div>
+                <div class="chart-stat-label">最新最安</div>
+                <div class="chart-stat-val">${fmtYen(row.activePrice)}</div>
               </div>
               <div class="chart-stat">
-                <div class="chart-stat-label">過去最安</div>
-                <div class="chart-stat-val" style="color:#4ade80;">${fmtYen(minHist)}</div>
+                <div class="chart-stat-label">記録最安</div>
+                <div class="chart-stat-val" style="color:var(--down);">${fmtYen(minHist)}</div>
               </div>
               <div class="chart-stat">
-                <div class="chart-stat-label">過去最高</div>
-                <div class="chart-stat-val" style="color:#f87171;">${fmtYen(maxHist)}</div>
+                <div class="chart-stat-label">記録最高</div>
+                <div class="chart-stat-val" style="color:var(--up);">${fmtYen(maxHist)}</div>
               </div>
             </div>
             ${buildHistorySvg(row.histList, state.priceMode)}
@@ -531,18 +591,18 @@ function renderDetailRowHtml(row) {
 function renderTable() {
   const rows = getFilteredRows();
 
-  // Compute max benchmark score for bar scaling across current filtered set (or full catalog)
+  // Compute max benchmark score for bar scaling across catalog
   const maxBench = Math.max(
     1,
     ...state.catalog.map((g) => g.bench?.[state.benchKey] || 0)
   );
 
-  // Compute top cospa thresholds for highlighting
+  // Compute top cospa thresholds
   const cospaVals = rows.map((r) => r.cospa).filter((v) => Number.isFinite(v)).sort((a, b) => b - a);
   const cospaHighThreshold = cospaVals[Math.min(5, Math.max(0, cospaVals.length - 1))] || Infinity;
   const cospaMidThreshold = cospaVals[Math.min(15, Math.max(0, cospaVals.length - 1))] || Infinity;
 
-  // Update KPI Cards (compute KPI metrics from filter-matched rows; fallback to all visible if only pinned shown)
+  // Update Summary Strip
   const kpiBaseRows = rows.some((r) => r.matchedFilter) ? rows.filter((r) => r.matchedFilter) : rows;
   const pricedRows = kpiBaseRows.filter((r) => r.activePrice !== null);
   $('kpiShown').textContent = kpiBaseRows.length;
@@ -550,33 +610,32 @@ function renderTable() {
   $('kpiSaleCount').textContent = pricedRows.filter((r) => r.hasSale).length;
   $('kpiAtlCount').textContent = pricedRows.filter((r) => r.isAllTimeLow).length;
   $('kpiActiveShops').textContent = state.enabledShops.size;
-  $('kpiPriceModeDesc').textContent = state.priceMode === 'eff' ? '表示中：ポイント実質価格ベース' : '表示中：税込価格ベース';
+  $('kpiPriceModeDesc').textContent = state.priceMode === 'eff' ? '実質価格基準（ポイント込）' : '税込価格基準';
 
   const bestCospaRow = [...pricedRows].filter((r) => r.cospa).sort((a, b) => b.cospa - a.cospa)[0];
   if (bestCospaRow) {
     const vramBadge = bestCospaRow.gpu.vramGb
-      ? `<span class="kpi-vram-badge">VRAM ${bestCospaRow.gpu.vramGb}GB</span>`
+      ? `<span class="summary-vram-tag">VRAM ${bestCospaRow.gpu.vramGb}GB</span>`
       : '';
-    $('kpiBestValueName').innerHTML = `<a href="${esc(bestCospaRow.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="kpi-best-link" title="${esc(bestCospaRow.gpu.name)}">${esc(bestCospaRow.gpu.name)} ↗</a>${vramBadge}`;
-    $('kpiBestValueMeta').textContent = `${fmtYen(bestCospaRow.activePrice)} (${SHOP_MAP[bestCospaRow.bestOffer.shopId]?.shortName}) / コスパ ${fmtNum(bestCospaRow.cospa, 1)}`;
+    $('kpiBestValueName').innerHTML = `<a href="${esc(bestCospaRow.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="summary-best-link" title="${esc(bestCospaRow.gpu.name)}">${esc(bestCospaRow.gpu.name)}</a>${vramBadge}`;
+    $('kpiBestValueMeta').textContent = `${fmtYen(bestCospaRow.activePrice)}（${SHOP_MAP[bestCospaRow.bestOffer.shopId]?.name || bestCospaRow.bestOffer.shopId}） / コスパ ${fmtNum(bestCospaRow.cospa, 1)}`;
   } else {
     $('kpiBestValueName').textContent = '—';
-    $('kpiBestValueMeta').textContent = '価格データ取得待ち';
+    $('kpiBestValueMeta').textContent = '在庫ありデータなし';
   }
 
-  // Update mobile active-filter badge count
+  // Mobile active-filter badge count
   const activeFilterCount =
+    state.selectedVendors.size +
     state.selectedSeries.size +
     (state.budgetMax > 0 ? 1 : 0) +
     (state.vramMin > 0 ? 1 : 0) +
     (state.inStockOnly ? 1 : 0) +
-    (state.showLegacy ? 1 : 0) +
-    (state.showPro ? 1 : 0) +
     (state.enabledShops.size < SHOPS_META.length ? 1 : 0);
   const mfBadge = $('mobileActiveFilterBadge');
   if (mfBadge) {
     if (activeFilterCount > 0) {
-      mfBadge.textContent = `${activeFilterCount}件適用中`;
+      mfBadge.textContent = `${activeFilterCount}`;
       mfBadge.classList.remove('hidden');
     } else {
       mfBadge.classList.add('hidden');
@@ -587,14 +646,14 @@ function renderTable() {
   const pinnedStatusWrap = $('pinnedStatusWrap');
   if (pinnedCount > 0) {
     pinnedStatusWrap.classList.remove('hidden');
-    $('pinnedCountText').textContent = `📌 ピン固定: ${pinnedCount}機種`;
+    $('pinnedCountText').textContent = `固定中: ${pinnedCount}機種`;
   } else {
     pinnedStatusWrap.classList.add('hidden');
   }
 
-  $('tableCountText').textContent = `${rows.length} 機種表示中（新品価格あり ${rows.filter((r) => r.activePrice !== null).length} 機種）`;
+  $('tableCountText').textContent = `${rows.length} 機種（在庫あり ${rows.filter((r) => r.activePrice !== null).length}）`;
   $('thBench').innerHTML = `${BENCH_LABELS[state.benchKey]} <span class="sort-ind">${state.sortBy === 'bench' ? (state.sortDir === 'desc' ? '▼' : '▲') : ''}</span>`;
-  $('thPrice').innerHTML = `${state.priceMode === 'eff' ? '今日の実質最安' : '今日の税込最安'} <span class="sort-ind">${state.sortBy === 'price' ? (state.sortDir === 'desc' ? '▼' : '▲') : ''}</span>`;
+  $('thPrice').innerHTML = `${state.priceMode === 'eff' ? '実質最安' : '税込最安'} <span class="sort-ind">${state.sortBy === 'price' ? (state.sortDir === 'desc' ? '▼' : '▲') : ''}</span>`;
 
   // Update sort header classes
   document.querySelectorAll('#gpuTable thead th.sortable').forEach((th) => {
@@ -611,7 +670,7 @@ function renderTable() {
 
   const tbody = $('gpuTableBody');
   if (rows.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="11" class="empty-cell">条件に一致するGPUがありません。絞り込み条件を緩めるか「条件リセット」を押してください。</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="11" class="empty-cell">該当するGPUがありません。絞り込み条件を変更するか「リセット」を押してください。</td></tr>`;
     return;
   }
 
@@ -623,9 +682,9 @@ function renderTable() {
     const isLastPinned = isPinned && (i === rows.length - 1 || !rows[i + 1].isPinned);
     const isCompared = state.compareGpuIds.includes(g.id);
     const isExpanded = state.expandedGpuIds.has(g.id);
-    const barPct = r.benchScore ? Math.max(4, Math.min(100, (r.benchScore / maxBench) * 100)) : 0;
+    const barPct = r.benchScore ? Math.max(3, Math.min(100, (r.benchScore / maxBench) * 100)) : 0;
 
-    // Diff badge
+    // Diff indicator
     let diffHtml = '';
     if (r.prevDayDiff !== null && r.prevDayDiff !== 0) {
       const cls = r.prevDayDiff < 0 ? 'down' : 'up';
@@ -649,31 +708,31 @@ function renderTable() {
           ${diffHtml}
         </div>
         <div class="price-meta-row">
-          <span class="shop-chip" style="--shop-color:${shop?.color || '#38bdf8'}">${esc(shop?.shortName || r.bestOffer.shopId)}</span>
-          ${r.bestOffer.isSale ? '<span class="badge badge-sale">SALE</span>' : ''}
-          ${r.isAllTimeLow ? '<span class="badge badge-atl">過去最安</span>' : ''}
+          <span class="shop-name-plain">${esc(shop?.shortName || r.bestOffer.shopId)}</span>
+          ${r.bestOffer.isSale ? '<span class="tag tag-sale">SALE</span>' : ''}
+          ${r.isAllTimeLow ? '<span class="tag tag-atl">過去最安</span>' : ''}
         </div>
         ${altText ? `<div class="price-alt-note">${esc(altText)}</div>` : ''}
       `;
     } else if (r.kakakuLowest) {
       priceHtml = `
         <div class="price-main-row">
-          <span class="price-amount no-stock">11店外最安 ${fmtYen(r.kakakuLowest.lowestPrice)}</span>
+          <span class="price-amount no-stock">11店外 ${fmtYen(r.kakakuLowest.lowestPrice)}</span>
         </div>
         <div class="price-alt-note">${esc(r.kakakuLowest.lowestShop)}（参考）</div>
       `;
     } else {
       priceHtml = `
         <div class="price-main-row"><span class="price-amount no-stock">新品在庫なし</span></div>
-        ${g.refPriceYen ? `<div class="price-alt-note">参考: ${fmtYen(g.refPriceYen)}</div>` : ''}
+        ${g.refPriceYen ? `<div class="price-alt-note">参考 ${fmtYen(g.refPriceYen)}</div>` : ''}
       `;
     }
 
     // Cospa cell
-    let cospaHtml = '<span style="color:#64748b;">—</span>';
+    let cospaHtml = '<span style="color:var(--text-muted);">—</span>';
     if (r.cospa !== null) {
       const cls = r.cospa >= cospaHighThreshold ? 'tier-high' : r.cospa >= cospaMidThreshold ? 'tier-mid' : '';
-      cospaHtml = `<span class="cospa-pill ${cls}">${fmtNum(r.cospa, 1)}</span>`;
+      cospaHtml = `<span class="cospa-val ${cls}">${fmtNum(r.cospa, 1)}</span>`;
     }
 
     const rowClasses = [
@@ -688,7 +747,7 @@ function renderTable() {
     htmlParts.push(`
       <tr class="${rowClasses}" data-gpu-id="${esc(g.id)}">
         <td class="col-pin">
-          <button type="button" class="row-pin-btn ${isPinned ? 'active' : ''}" data-row-pin="${esc(g.id)}" title="${isPinned ? 'ピン固定を解除' : '最上位にピン固定（絞り込み中も常時表示）'}" aria-label="${esc(g.name)}をピン留め">📌</button>
+          <button type="button" class="row-pin-btn ${isPinned ? 'active' : ''}" data-row-pin="${esc(g.id)}" title="${isPinned ? 'ピン固定を解除' : '最上位に固定（絞り込み中も常時表示）'}" aria-label="${esc(g.name)}を最上位に固定">${ICO_PIN(isPinned)}</button>
         </td>
         <td class="col-compare">
           <input type="checkbox" class="pin-checkbox" data-compare="${esc(g.id)}" ${isCompared ? 'checked' : ''} aria-label="${esc(g.name)}を比較に追加" />
@@ -697,12 +756,12 @@ function renderTable() {
           <div class="gpu-name-cell">
             <span class="vendor-bar ${g.vendor}"></span>
             <div class="gpu-link-wrap">
-              <div style="display:flex;align-items:center;gap:4px;">
+              <div class="gpu-name-line">
                 <a href="${esc(r.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="gpu-name-link" title="${esc(r.bestOffer ? `${r.bestOffer.title} (${r.primaryUrlLabel})` : r.primaryUrlLabel)}">
                   <span>${esc(g.name)}</span>
-                  <span class="ext-arrow">↗</span>
+                  ${ICO_EXT}
                 </a>
-                ${isPinned ? `<span class="badge badge-pin">${r.matchedFilter ? '固定' : '固定・絞り込み外'}</span>` : ''}
+                ${isPinned ? `<span class="tag tag-pin">${r.matchedFilter ? '固定' : '固定・条件外'}</span>` : ''}
               </div>
               <span class="gpu-link-sub">${esc(r.primaryUrlLabel)}</span>
             </div>
@@ -712,12 +771,14 @@ function renderTable() {
           ${
             r.benchScore
               ? `
-              <div class="bench-bar-track">
-                <div class="bench-bar-fill ${g.vendor}" style="width:${barPct.toFixed(1)}%"></div>
-                <span class="bench-score-label">${fmtNum(r.benchScore)}</span>
+              <div class="bench-inline">
+                <span class="bench-score-num">${fmtNum(r.benchScore)}</span>
+                <div class="bench-bar-track">
+                  <div class="bench-bar-fill ${g.vendor}" style="width:${barPct.toFixed(1)}%"></div>
+                </div>
               </div>
               `
-              : '<span style="color:#64748b;">—</span>'
+              : '<span style="color:var(--text-muted);">—</span>'
           }
         </td>
         <td class="price-cell">${priceHtml}</td>
@@ -728,7 +789,8 @@ function renderTable() {
         <td class="num-cell">${r.eff ? fmtNum(r.eff, 1) : '—'}</td>
         <td>
           <button type="button" class="expand-btn ${isExpanded ? 'open' : ''}" data-expand="${esc(g.id)}">
-            ${r.allShopOffersCount > 0 ? `${r.allShopOffersCount}店比較` : '検索'} ${isExpanded ? '▴' : '▾'}
+            <span>${r.allShopOffersCount > 0 ? `${r.allShopOffersCount}店` : '検索'}</span>
+            ${ICO_CHEVRON(isExpanded)}
           </button>
         </td>
       </tr>
@@ -756,7 +818,7 @@ function renderCompareDock() {
       return `
         <span class="dock-chip">
           <span>${esc(g.name)}</span>
-          <button type="button" data-uncompare="${esc(id)}" aria-label="${esc(g.name)}を比較から解除">✕</button>
+          <button type="button" data-uncompare="${esc(id)}" aria-label="${esc(g.name)}を比較から解除">${ICO_CLOSE}</button>
         </span>
       `;
     })
@@ -764,7 +826,7 @@ function renderCompareDock() {
 
   const btn = $('openCompareModalBtn');
   btn.disabled = state.compareGpuIds.length < 2;
-  btn.textContent = `並べて比較する (${state.compareGpuIds.length}機種)`;
+  btn.textContent = `並べて比較 (${state.compareGpuIds.length}機種)`;
 }
 
 function openCompareModal() {
@@ -794,10 +856,21 @@ function openCompareModal() {
           const pct = val && maxVal ? Math.round((val / maxVal) * 100) : 0;
           return `
             <td class="${val === maxVal && maxVal > 0 ? 'compare-best' : ''}">
-              <div class="bench-bar-track" style="height:22px;">
-                <div class="bench-bar-fill ${r.gpu.vendor}" style="width:${pct}%"></div>
-                <span class="bench-score-label">${val ? `${fmtNum(val)} (${pct}%)` : '—'}</span>
-              </div>
+              ${
+                val
+                  ? `
+                  <div class="compare-bar-wrap">
+                    <div class="compare-bar-meta">
+                      <span>${fmtNum(val)}</span>
+                      <span style="color:var(--text-muted);">${pct}%</span>
+                    </div>
+                    <div class="bench-bar-track">
+                      <div class="bench-bar-fill ${r.gpu.vendor}" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                  `
+                  : '—'
+              }
             </td>
           `;
         })
@@ -815,8 +888,9 @@ function openCompareModal() {
               .map(
                 (r) => `
                 <th>
-                  <a href="${esc(r.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="gpu-name-link" style="font-size:14px;">
-                    ${esc(r.gpu.name)} ↗
+                  <a href="${esc(r.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="gpu-name-link">
+                    <span>${esc(r.gpu.name)}</span>
+                    ${ICO_EXT}
                   </a>
                 </th>
               `
@@ -826,13 +900,13 @@ function openCompareModal() {
         </thead>
         <tbody>
           <tr>
-            <th>${state.priceMode === 'eff' ? '今日の実質最安' : '今日の税込最安'}</th>
+            <th>${state.priceMode === 'eff' ? '実質最安' : '税込最安'}</th>
             ${rows
               .map(
                 (r) => `
                 <td class="${r.activePrice === bestPrice ? 'compare-best' : ''}">
-                  <div style="font-size:16px;font-weight:800;">${fmtYen(r.activePrice)}</div>
-                  <div style="font-size:11px;color:#94a3b8;">${r.bestOffer ? esc(SHOP_MAP[r.bestOffer.shopId]?.name) : '在庫なし'}</div>
+                  <div style="font-size:15px;font-weight:600;">${fmtYen(r.activePrice)}</div>
+                  <div style="font-size:11px;color:var(--text-muted);">${r.bestOffer ? esc(SHOP_MAP[r.bestOffer.shopId]?.name) : '在庫なし'}</div>
                 </td>
               `
               )
@@ -854,7 +928,7 @@ function openCompareModal() {
             ${rows.map((r) => `<td class="${r.gpu.bandwidthGbs === bestBw ? 'compare-best' : ''}">${r.gpu.bandwidthGbs ? `${r.gpu.bandwidthGbs} GB/s` : '—'}</td>`).join('')}
           </tr>
           <tr>
-            <th>TDP (消費電力)</th>
+            <th>TDP</th>
             ${rows.map((r) => `<td class="${r.gpu.tdpW === minTdp ? 'compare-best' : ''}">${r.gpu.tdpW ? `${r.gpu.tdpW}W` : '—'}</td>`).join('')}
           </tr>
           <tr>
@@ -874,10 +948,7 @@ function openPointsModal() {
     const val = state.pointRates[s.id] ?? s.defaultPointRate;
     return `
       <div class="point-rate-row">
-        <div class="point-rate-name">
-          <span class="shop-dot" style="background:${s.color}"></span>
-          <span>${esc(s.name)}</span>
-        </div>
+        <div class="point-rate-name">${esc(s.name)}</div>
         <div class="point-rate-input-wrap">
           <input type="number" class="point-rate-input" data-rate-shop="${s.id}" min="0" max="50" step="0.5" value="${val}" />
           <span>%</span>
@@ -901,10 +972,10 @@ function updateStatusUI({ isUpdating = false, progress = null, error = null }) {
   dot.classList.remove('updating', 'error');
 
   if (state.mode === 'static') {
-    $('sourceModeBadge').textContent = 'オンライン公開（毎日自動更新）';
+    $('sourceModeBadge').textContent = '1日2回自動更新';
     btn.classList.add('hidden');
   } else {
-    $('sourceModeBadge').textContent = 'ローカル自動更新';
+    $('sourceModeBadge').textContent = 'ローカル実行';
     btn.classList.remove('hidden');
   }
 
@@ -912,16 +983,16 @@ function updateStatusUI({ isUpdating = false, progress = null, error = null }) {
     const tStr = state.latest.updatedAt
       ? new Date(state.latest.updatedAt).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
       : '';
-    $('lastUpdatedBadge').textContent = `価格更新: ${state.latest.date} ${tStr}`;
+    $('lastUpdatedBadge').textContent = `${state.latest.date} ${tStr} 更新`;
   } else {
-    $('lastUpdatedBadge').textContent = '価格データ未取得';
+    $('lastUpdatedBadge').textContent = '未取得';
   }
 
   if (isUpdating) {
     dot.classList.add('updating');
     track.classList.remove('hidden');
     fill.style.width = `${Math.max(8, progress?.percent || 10)}%`;
-    txt.textContent = progress?.message || '11ショップから本日の最新価格を取得中...';
+    txt.textContent = progress?.message || '11ショップから価格を取得中...';
     btn.disabled = true;
     btnIcon.classList.add('spinning');
     btnText.textContent = '取得中...';
@@ -937,11 +1008,11 @@ function updateStatusUI({ isUpdating = false, progress = null, error = null }) {
     const matched = state.latest?.totalOffersMatched || 0;
     const gpuCnt = state.latest?.gpusWithPrices || 0;
     txt.textContent = state.latest
-      ? `最新価格反映済（${gpuCnt}機種・延べ${matched}件の新品在庫を取得）`
-      : '「最新価格に更新」を押すと11ショップから本日の価格を取得します';
+      ? `${gpuCnt}機種 / ${matched}件の新品在庫を集計済`
+      : '「価格を更新」で11ショップから当日価格を取得できます';
     btn.disabled = false;
     btnIcon.classList.remove('spinning');
-    btnText.textContent = '最新価格に更新';
+    btnText.textContent = '価格を更新';
   }
 }
 
@@ -1019,7 +1090,7 @@ function bindEvents() {
       const wrap = $('advancedFiltersWrap');
       const isOpen = wrap.classList.toggle('open');
       mobileToggleBtn.setAttribute('aria-expanded', String(isOpen));
-      $('mobileFilterArrow').textContent = isOpen ? '▴' : '▾';
+      $('mobileFilterArrow').classList.toggle('rotated', isOpen);
     });
   }
 
@@ -1058,8 +1129,22 @@ function bindEvents() {
     renderTable();
   });
 
-  // Series multi-select pills
+  // Manufacturer & Series multi-select buttons
   document.querySelector('.series-groups').addEventListener('click', (e) => {
+    const vBtn = e.target.closest('button[data-vendor]');
+    if (vBtn) {
+      const v = vBtn.dataset.vendor;
+      if (state.selectedVendors.has(v)) {
+        state.selectedVendors.delete(v);
+        vBtn.classList.remove('active');
+      } else {
+        state.selectedVendors.add(v);
+        vBtn.classList.add('active');
+      }
+      renderTable();
+      return;
+    }
+
     const btn = e.target.closest('button[data-series]');
     if (!btn) return;
     const s = btn.dataset.series;
@@ -1073,29 +1158,9 @@ function bindEvents() {
     renderTable();
   });
 
-  // Legacy / Pro / In-stock toggles
+  // In-stock toggle
   $('inStockOnlyCheck').addEventListener('change', (e) => {
     state.inStockOnly = e.target.checked;
-    renderTable();
-  });
-
-  $('showLegacyCheck').addEventListener('change', (e) => {
-    state.showLegacy = e.target.checked;
-    document.querySelectorAll('.legacy-pill').forEach((el) => el.classList.toggle('hidden', !state.showLegacy));
-    if (!state.showLegacy) {
-      ['rtx20', 'gtx16', 'gtx10', 'rx5000', 'rxvega', 'rx500', 'rx400'].forEach((s) => state.selectedSeries.delete(s));
-      document.querySelectorAll('.legacy-pill').forEach((el) => el.classList.remove('active'));
-    }
-    renderTable();
-  });
-
-  $('showProCheck').addEventListener('change', (e) => {
-    state.showPro = e.target.checked;
-    document.querySelectorAll('.pro-pill').forEach((el) => el.classList.toggle('hidden', !state.showPro));
-    if (!state.showPro) {
-      state.selectedSeries.delete('pro');
-      document.querySelectorAll('.pro-pill').forEach((el) => el.classList.remove('active'));
-    }
     renderTable();
   });
 
@@ -1169,6 +1234,7 @@ function bindEvents() {
   });
 
   $('clearFiltersBtn').addEventListener('click', () => {
+    state.selectedVendors.clear();
     state.selectedSeries.clear();
     state.searchQuery = '';
     state.budgetMax = 0;
@@ -1177,6 +1243,7 @@ function bindEvents() {
     state.enabledShops = new Set(SHOPS_META.map((s) => s.id));
     $('searchInput').value = '';
     $('inStockOnlyCheck').checked = false;
+    document.querySelectorAll('.series-groups button[data-vendor]').forEach((b) => b.classList.remove('active'));
     document.querySelectorAll('.series-groups button[data-series]').forEach((b) => b.classList.remove('active'));
     $('vramGroup').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.vram === '0'));
     syncBudgetUI(0);
@@ -1198,6 +1265,21 @@ function bindEvents() {
     renderTable();
   });
 
+  // Suppress stale hover highlight & stray focus ring when rows shift under a stationary cursor
+  const clearPostClickArtifacts = (targetEl) => {
+    if (targetEl && typeof targetEl.blur === 'function') targetEl.blur();
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    const tbl = $('gpuTable');
+    if (tbl) {
+      tbl.classList.add('suppress-hover');
+      window.addEventListener(
+        'pointermove',
+        () => tbl.classList.remove('suppress-hover'),
+        { once: true, passive: true }
+      );
+    }
+  };
+
   // Table row expand, top-pin button & unlimited compare checkbox delegation
   $('gpuTableBody').addEventListener('click', (e) => {
     const pinBtn = e.target.closest('button[data-row-pin]');
@@ -1207,6 +1289,7 @@ function bindEvents() {
       else state.pinnedGpuIds.add(id);
       savePins();
       renderTable();
+      clearPostClickArtifacts(pinBtn);
       return;
     }
 
@@ -1216,6 +1299,7 @@ function bindEvents() {
       if (state.expandedGpuIds.has(id)) state.expandedGpuIds.delete(id);
       else state.expandedGpuIds.add(id);
       renderTable();
+      if (e.detail > 0) clearPostClickArtifacts(expBtn);
       return;
     }
 
@@ -1229,14 +1313,16 @@ function bindEvents() {
       }
       renderTable();
       renderCompareDock();
+      if (e.detail > 0) clearPostClickArtifacts(cmpBox);
     }
   });
 
   // Clear all top pins button
-  $('clearAllPinsBtn').addEventListener('click', () => {
+  $('clearAllPinsBtn').addEventListener('click', (e) => {
     state.pinnedGpuIds.clear();
     savePins();
     renderTable();
+    clearPostClickArtifacts(e.currentTarget);
   });
 
   // Compare Dock actions

@@ -68,12 +68,11 @@ async function mapPool(items, concurrency, fn) {
 }
 
 // ============================================================
-// 1. 価格.com (Chip lists + top item shop tables)
-//    Covers all 11 shops (incl. BicCamera, Edion, Joshin, PC Koubou, etc.)
+// 1. 価格.com (Chip lists + round-robin verified in-stock shop tables)
+//    Covers all 11 shops (incl. Amazon, BicCamera, Edion, Joshin, PC Koubou, etc.)
 // ============================================================
 function parseKakakuItemShopTable(html, itemUrl, itemTitle) {
   const offers = [];
-  // New Kakaku layout: <li class="p-priceList_item ...">
   const items = html.split('p-priceList_item ').slice(1);
   for (const block of items) {
     // 1. Price
@@ -81,15 +80,22 @@ function parseKakakuItemShopTable(html, itemUrl, itemTitle) {
     const priceYen = priceM ? parsePrice(stripTags(priceM[1])) : null;
     if (!priceYen) continue;
 
-    // 2. Stock status — STRICT positive in-stock check!
-    const stockM = block.match(/p-priceList_data-promptDelivery[^>]*>([\s\S]*?)<\/div>/i);
+    // 2. Stock status — Kakaku-aligned in-stock verification
+    const stockM = block.match(/p-priceList_data-(?:promptDelivery|stock)[^>]*>([\s\S]*?)<\/div>/i);
     const stockTxt = stockM ? stripTags(stockM[1]) : '';
-    if (!stockTxt) continue;
-    if (/問合せ|確認|取り寄せ|在庫なし|品切|売切|注文後|予約|入荷/.test(stockTxt)) continue;
-    if (!/在庫あり|あり|有|即納|○|出荷|発送|当日|翌日/.test(stockTxt)) continue;
+    const btnAreaTxt = stripTags(block.match(/p-priceList_data-shopBtn[^>]*>([\s\S]*?)<\/div>/i)?.[1] || '');
+    if (/問合せ|在庫なし|品切|売切|取り寄せ|予約|確認/.test(stockTxt)) continue;
+    if (/問い合わせる/.test(btnAreaTxt)) continue;
+    const isPositiveStock =
+      /在庫あり|あり|有|即納|○|〇|出荷|発送|当日|翌日|[1-7]営業日以内|[1-7]日以内/.test(stockTxt);
+    if (!isPositiveStock) continue;
 
-    // 3. Shop name (<h3>TSUKUMO</h3> etc.)
-    const shopM = block.match(/class="p-priceList_shopName[^"]*"[^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/i);
+    // 3. Shop name — handle both <h3>TSUKUMO</h3> and Amazon/other shopName structures
+    const shopM =
+      block.match(/class="p-priceList_shopName[^"]*"[^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/i) ||
+      block.match(/class="p-priceList_shopName[^"]*"[^>]*>([\s\S]*?)<\/a>/i) ||
+      block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) ||
+      block.match(/p-priceList_data-shop[^>]*>([\s\S]{0,400})<\/div>/i);
     const rawShopName = shopM ? stripTags(shopM[1]) : '';
     const shopId = mapRawShopNameToId(rawShopName);
     if (!shopId) continue;
@@ -122,25 +128,26 @@ export async function fetchKakaku(gpus, matchGpu, onLog = () => {}) {
   const offers = [];
   const kakakuMeta = {}; // gpuId -> { lowestPrice, lowestShop, itemUrl, productTitle }
 
-  // Deduplicate unique Kakaku spec queries for main tier GPUs
+  // Deduplicate unique Kakaku spec queries across ALL GPUs (main + legacy)
   const specGroups = new Map();
   for (const g of gpus) {
-    if (g.tier !== 'main' || !g.kakaku) continue;
+    if (!g.kakaku) continue;
     const key = `${g.kakaku.param}=${g.kakaku.val}`;
-    if (!specGroups.has(key)) specGroups.set(key, { key, ...g.kakaku, gpus: [] });
+    if (!specGroups.has(key)) specGroups.set(key, { key, ...g.kakaku, gpus: [], isMain: g.tier === 'main' });
     specGroups.get(key).gpus.push(g);
+    if (g.tier === 'main') specGroups.get(key).isMain = true;
   }
 
   const groupList = [...specGroups.values()];
   onLog(`価格.com: ${groupList.length} チップの新品最安一覧を取得中...`);
 
-  const topItemsToInspect = [];
+  // Store per-GPU ranked cheapest items so we inspect round-robin (rank 1 of EVERY GPU first!)
+  const itemsByRank = [[], [], []];
 
-  await mapPool(groupList, 4, async (grp) => {
+  await mapPool(groupList, 5, async (grp) => {
     const url = `https://kakaku.com/pc/videocard/itemlist.aspx?${grp.param}=${grp.val}&pdf_se=2&pdf_so=p1`;
     const html = await fetchHtml(url, { charset: 'shift_jis', timeoutMs: 12000 });
 
-    // Split by item title blocks (ckitemLink)
     const chunks = html.split('<td class="ckitemLink">').slice(1);
     const seenPerGpu = new Map();
 
@@ -158,12 +165,10 @@ export async function fetchKakaku(gpus, matchGpu, onLog = () => {}) {
 
       if (!isNewInStockDiscreteGpu(title)) continue;
 
-      // Determine exact GPU (handles shared spec IDs like 5060 Ti 16GB vs 8GB)
       const hintId = grp.gpus.length === 1 ? grp.gpus[0].id : null;
       const matched = matchGpu(title, priceYen, hintId);
       if (!matched) continue;
 
-      // Record overall Kakaku lowest reference
       if (!kakakuMeta[matched.id] || priceYen < kakakuMeta[matched.id].lowestPrice) {
         kakakuMeta[matched.id] = {
           lowestPrice: priceYen,
@@ -173,27 +178,31 @@ export async function fetchKakaku(gpus, matchGpu, onLog = () => {}) {
         };
       }
 
-      // Queue cheapest 3 items per GPU for STRICT verified in-stock shop breakdown!
-      const cnt = seenPerGpu.get(matched.id) || 0;
-      if (cnt < 3) {
-        seenPerGpu.set(matched.id, cnt + 1);
-        topItemsToInspect.push({ gpuId: matched.id, itemUrl, title });
+      // Queue up to 3 cheapest items for main GPUs, 2 for legacy GPUs
+      const maxPerGpu = matched.tier === 'main' ? 3 : 2;
+      const rank = seenPerGpu.get(matched.id) || 0;
+      if (rank < maxPerGpu) {
+        seenPerGpu.set(matched.id, rank + 1);
+        itemsByRank[rank].push({ gpuId: matched.id, itemUrl, title, priceYen });
       }
     }
   });
 
-  // Deduplicate item URLs and inspect top items (strictly verifying stock on each shop row)
+  // Round-robin merge: EVERY GPU's #1 cheapest item first, then #2, then #3 (cap at 180)
   const uniqueItems = [];
   const seenUrl = new Set();
-  for (const it of topItemsToInspect) {
-    if (seenUrl.has(it.itemUrl)) continue;
-    seenUrl.add(it.itemUrl);
-    uniqueItems.push(it);
-    if (uniqueItems.length >= 90) break;
+  for (const bucket of itemsByRank) {
+    for (const it of bucket) {
+      if (seenUrl.has(it.itemUrl)) continue;
+      seenUrl.add(it.itemUrl);
+      uniqueItems.push(it);
+      if (uniqueItems.length >= 180) break;
+    }
+    if (uniqueItems.length >= 180) break;
   }
 
   onLog(`価格.com: 上位 ${uniqueItems.length} 商品のショップ別在庫・価格表を検証中...`);
-  await mapPool(uniqueItems, 6, async (it) => {
+  await mapPool(uniqueItems, 8, async (it) => {
     const html = await fetchHtml(it.itemUrl, { charset: 'shift_jis', timeoutMs: 10000 });
     const shopOffers = parseKakakuItemShopTable(html, it.itemUrl, it.title);
     for (const o of shopOffers) {
@@ -505,17 +514,28 @@ export async function fetchAmazon(matchGpu, onLog = () => {}) {
   const offers = [];
   onLog('Amazon: 主要GPUシリーズの新品実売価格・セールを取得中...');
   const queries = [
+    'RTX 5090 グラフィックボード',
     'RTX 5080 グラフィックボード',
     'RTX 5070 Ti グラフィックボード',
     'RTX 5070 グラフィックボード',
     'RTX 5060 Ti グラフィックボード',
     'RTX 5060 グラフィックボード',
+    'RTX 5050 グラフィックボード',
+    'RTX 4070 グラフィックボード',
+    'RTX 4060 グラフィックボード',
+    'RTX 3060 グラフィックボード',
+    'RTX 3050 グラフィックボード',
     'RX 9070 XT グラフィックボード',
+    'RX 9070 グラフィックボード',
     'RX 9060 XT グラフィックボード',
-    'Intel Arc B580 グラフィックボード'
+    'RX 7800 XT グラフィックボード',
+    'RX 7600 グラフィックボード',
+    'RX 6600 グラフィックボード',
+    'Intel Arc B580 グラフィックボード',
+    'Intel Arc A750 グラフィックボード'
   ];
 
-  await mapPool(queries, 2, async (q) => {
+  await mapPool(queries, 3, async (q) => {
     const url = `https://www.amazon.co.jp/s?k=${encodeURIComponent(q)}`;
     const html = await fetchHtml(url, { timeoutMs: 12000 });
     const cards = html.split('data-component-type="s-search-result"').slice(1);
@@ -532,13 +552,13 @@ export async function fetchAmazon(matchGpu, onLog = () => {}) {
       const text = stripTags(cleaned);
 
       if (!title || !isNewInStockDiscreteGpu(title, '')) continue;
-      if (/現在在庫切れ|一時的に在庫切れ|通常.*週間|出品者から購入|在庫状況について/.test(text)) continue;
-      if (!/お届け|配送/.test(text)) continue;
+      if (/現在在庫切れ|一時的に在庫切れ|通常.*週間|在庫状況について/.test(text)) continue;
 
       // Primary offscreen price
       const priceM = cleaned.match(/class="a-offscreen">([￥¥][\d,]+)<\/span>/i);
       const priceYen = priceM ? parsePrice(priceM[1]) : null;
       if (!priceYen) continue;
+      if (!/お届け|配送|プライム|無料|ポイント|カート/.test(text)) continue;
 
       // Sale check ("参考: ￥xxx,xxx" or "タイムセール" or "スマイルSALE")
       const refM = text.match(/参考\s*:\s*[￥¥]\s*([\d,]+)/);

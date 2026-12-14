@@ -900,7 +900,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "RTX 2080 Ti",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "465"
+      }
     },
     {
       "id": "rx-9060",
@@ -1246,7 +1249,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "RTX 2080 SUPER",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "476"
+      }
     },
     {
       "id": "rx-6700",
@@ -1303,7 +1309,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "RTX 2080",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "466"
+      }
     },
     {
       "id": "titan-xp",
@@ -1459,7 +1468,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "RTX 2070 SUPER",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "474"
+      }
     },
     {
       "id": "gtx-1080-ti",
@@ -1477,7 +1489,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1080 Ti",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "450"
+      }
     },
     {
       "id": "rx-6650-xt",
@@ -1537,7 +1552,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "RX 5700 XT",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec112",
+        "val": "82"
+      }
     },
     {
       "id": "rtx-2070",
@@ -1555,7 +1573,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "RTX 2070",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "467"
+      }
     },
     {
       "id": "vii",
@@ -1637,7 +1658,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "RTX 2060 SUPER",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "475"
+      }
     },
     {
       "id": "rx-5700",
@@ -1748,7 +1772,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1080",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "420"
+      }
     },
     {
       "id": "rx-5600-xt-14gbps",
@@ -1863,7 +1890,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1070 Ti",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "462"
+      }
     },
     {
       "id": "rx-vega-56",
@@ -1902,7 +1932,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1660 Ti",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "471"
+      }
     },
     {
       "id": "rtx-3050-8gb",
@@ -1942,7 +1975,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1660 SUPER",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "477"
+      }
     },
     {
       "id": "gtx-1070",
@@ -1960,7 +1996,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1070",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "421"
+      }
     },
     {
       "id": "gtx-titan-x",
@@ -1996,7 +2035,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1660",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "472"
+      }
     },
     {
       "id": "rx-6500-xt-4gb",
@@ -2189,7 +2231,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1060 6GB",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "424"
+      }
     },
     {
       "id": "rx-480",
@@ -2378,7 +2423,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1050 Ti",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "427"
+      }
     },
     {
       "id": "gtx-1630",
@@ -2471,7 +2519,10 @@
       },
       "refPriceYen": null,
       "searchQuery": "GT 1030",
-      "kakaku": null
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "458"
+      }
     },
     {
       "id": "gt-1030-ddr4",
