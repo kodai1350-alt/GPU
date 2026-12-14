@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-13",
-  "updatedAt": "2026-12-13T12:01:02.248Z",
-  "durationMs": 24053,
-  "totalOffersMatched": 156,
+  "date": "2026-12-14",
+  "updatedAt": "2026-12-14T12:52:14.895Z",
+  "durationMs": 24125,
+  "totalOffersMatched": 136,
   "gpusWithPrices": 19,
   "shops": [
     {
@@ -95,80 +95,58 @@
     }
   ],
   "shopStats": {
-    "pcones": {
-      "label": "PCワンズ",
-      "ok": true,
-      "count": 0,
-      "ms": 2671
-    },
     "amazon": {
       "label": "Amazon",
       "ok": true,
       "count": 0,
-      "ms": 2701
+      "ms": 2663
+    },
+    "pcones": {
+      "label": "PCワンズ",
+      "ok": true,
+      "count": 0,
+      "ms": 2764
     },
     "applied": {
       "label": "アプライド",
       "ok": true,
       "count": 0,
-      "ms": 3127
+      "ms": 2968
     },
     "sofmap": {
       "label": "ソフマップ",
       "ok": true,
       "count": 0,
-      "ms": 3263
+      "ms": 3262
     },
     "tsukumo": {
       "label": "ツクモ",
       "ok": true,
       "count": 0,
-      "ms": 3730
+      "ms": 4104
     },
     "kakaku": {
       "label": "価格.com（11ショップ集約）",
       "ok": true,
-      "count": 67,
-      "ms": 5035
+      "count": 46,
+      "ms": 5065
     },
     "dospara": {
       "label": "ドスパラ",
       "ok": true,
-      "count": 89,
-      "ms": 8817
+      "count": 90,
+      "ms": 7596
     },
     "yodobashi": {
       "label": "ヨドバシカメラ",
       "ok": true,
       "count": 0,
-      "ms": 24003
+      "ms": 24002
     }
   },
   "byGpu": {
     "rtx-5090": {
       "offers": {
-        "dospara": {
-          "shopId": "dospara",
-          "title": "GIGABYTE  GV-N5090AORUSX WB-32GD (GeForce RTX 5090 32GB)",
-          "priceYen": 1299980,
-          "originalPriceYen": null,
-          "explicitPointYen": null,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://www.dospara.co.jp/SBR1892/IC521967.html",
-          "source": "direct"
-        },
-        "tsukumo": {
-          "shopId": "tsukumo",
-          "title": "MSI GeForce RTX 5090 32G VENTUS 3X OC [PCIExp 32GB]",
-          "priceYen": 1298000,
-          "originalPriceYen": null,
-          "explicitPointYen": null,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001673984&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F4711377301633%252F%253Fcid%253Dkakakukcom&Hash=ba5ea43ed3d8d4c628069917ba2d25c5",
-          "source": "kakaku"
-        },
         "joshin": {
           "shopId": "joshin",
           "title": "MSI GeForce RTX 5090 32G VENTUS 3X OC [PCIExp 32GB]",
@@ -188,7 +166,7 @@
           "explicitPointYen": 13010,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001673984&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DT6S77JK%252fref%253dasc_df_B0DT6S77JK1797138000000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DT6S77JK_K0001673984_241%2526me%253dAN1VRQENFRJN5&Hash=b632b555553eb2672486316c924b0273",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001673984&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DT6S77JK%252fref%253dasc_df_B0DT6S77JK1797202800000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DT6S77JK_K0001673984_241%2526me%253dAN1VRQENFRJN5&Hash=637a751cdd119621035885c6141d0fd4",
           "source": "kakaku"
         },
         "sofmap": {
@@ -201,6 +179,28 @@
           "stockText": "在庫あり",
           "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001673984&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d101441978%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=7175b6925b17546795a6b26ce5e28d1d",
           "source": "kakaku"
+        },
+        "tsukumo": {
+          "shopId": "tsukumo",
+          "title": "MSI GeForce RTX 5090 32G VENTUS 3X OC [PCIExp 32GB]",
+          "priceYen": 1298000,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001673984&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F4711377301633%252F%253Fcid%253Dkakakukcom&Hash=ba5ea43ed3d8d4c628069917ba2d25c5",
+          "source": "kakaku"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "GIGABYTE  GV-N5090AORUSX WB-32GD (GeForce RTX 5090 32GB)",
+          "priceYen": 1299980,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1892/IC521967.html",
+          "source": "direct"
         },
         "biccamera": {
           "shopId": "biccamera",
@@ -235,17 +235,6 @@
     },
     "rtx-5080": {
       "offers": {
-        "dospara": {
-          "shopId": "dospara",
-          "title": "Palit  NE75080019T2-GB2035S (GeForce RTX 5080 Infinity 3 16GB)",
-          "priceYen": 309800,
-          "originalPriceYen": null,
-          "explicitPointYen": null,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://www.dospara.co.jp/SBR1892/IC663515.html",
-          "source": "direct"
-        },
         "amazon": {
           "shopId": "amazon",
           "title": "GAINWARD GeForce RTX 5080 Phoenix NE75080019T2-GB2031X [PCIExp 16GB]",
@@ -254,15 +243,26 @@
           "explicitPointYen": 3600,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001678650&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DTSJKGVP%252fref%253dasc_df_B0DTSJKGVP1797127200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DTSJKGVP_K0001678650_da9%2526me%253dA1V23VTXWR3MDK&Hash=f1267cfe12a9529ba0836f51a6f713da",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001678650&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DTSJKGVP%252fref%253dasc_df_B0DTSJKGVP1797181200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DTSJKGVP_K0001678650_da9%2526me%253dA1V23VTXWR3MDK&Hash=04d7f0afc96609bd39d2af3d9ac444f5",
           "source": "kakaku"
+        },
+        "dospara": {
+          "shopId": "dospara",
+          "title": "Palit  NE75080019T2-GB2035S (GeForce RTX 5080 Infinity 3 16GB)",
+          "priceYen": 319800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://www.dospara.co.jp/SBR1892/IC663515.html",
+          "source": "direct"
         }
       },
       "kakakuLowest": {
-        "lowestPrice": 309800,
-        "lowestShop": "ドスパラ",
-        "itemUrl": "https://kakaku.com/item/K0001805458/",
-        "title": "Palit Microsystems NE75080019T2-GB2035S (GeForce RTX 5080 Infinity 3 16GB) [PCIExp 16GB] ドスパラ限定モデル"
+        "lowestPrice": 314950,
+        "lowestShop": "ディーライズ",
+        "itemUrl": "https://kakaku.com/item/K0001678650/",
+        "title": "GAINWARD GeForce RTX 5080 Phoenix NE75080019T2-GB2031X [PCIExp 16GB]"
       }
     },
     "rtx-pro-6000-blackwell-max-q": {
@@ -275,72 +275,6 @@
     },
     "rx-9070-xt": {
       "offers": {
-        "sofmap": {
-          "shopId": "sofmap",
-          "title": "ASUS PRIME-RX9070XT-O16G [PCIExp 16GB]",
-          "priceYen": 161980,
-          "originalPriceYen": null,
-          "explicitPointYen": null,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001679962&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d101490213%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=866c42c182403cc7aa5ac1f8bb431177",
-          "source": "kakaku"
-        },
-        "amazon": {
-          "shopId": "amazon",
-          "title": "ASUS PRIME-RX9070XT-O16G [PCIExp 16GB]",
-          "priceYen": 163616,
-          "originalPriceYen": null,
-          "explicitPointYen": 1636,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001679962&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DZBXKDJV%252fref%253dasc_df_B0DZBXKDJV1797138000000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DZBXKDJV_K0001679962_38a%2526me%253dAN1VRQENFRJN5&Hash=22a29df629de17bdc426c3f186358994",
-          "source": "kakaku"
-        },
-        "tsukumo": {
-          "shopId": "tsukumo",
-          "title": "ASUS PRIME-RX9070XT-O16G-WHITE [PCIExp 16GB]",
-          "priceYen": 171501,
-          "originalPriceYen": null,
-          "explicitPointYen": null,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001711303&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F0199291234246%252F%253Fcid%253Dkakakukcom&Hash=4deb0df0b2a34926dc92f5d5be48ef45",
-          "source": "kakaku"
-        },
-        "pckoubou": {
-          "shopId": "pckoubou",
-          "title": "ASUS PRIME-RX9070XT-O16G [PCIExp 16GB]",
-          "priceYen": 161980,
-          "originalPriceYen": null,
-          "explicitPointYen": null,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=3909&PrdKey=K0001679962&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%253D%252FVv6e0WKODg%2526subid%253D1%2526offerid%253D81293%252E1%2526type%253D10%2526tmpid%253D1863%2526RD%255FPARM1%253Dhttp%25253A%25252F%25252Fwww%252Epc%252Dkoubou%252Ejp%25252Fproducts%25252Fdetail%252Ephp%253Fproduct%255Fid%253D1137081&Hash=37c7dc4fe73a20053caf3be7b085b6e1",
-          "source": "kakaku"
-        },
-        "joshin": {
-          "shopId": "joshin",
-          "title": "ASUS PRIME-RX9070XT-O16G [PCIExp 16GB]",
-          "priceYen": 161980,
-          "originalPriceYen": null,
-          "explicitPointYen": null,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1877&PrdKey=K0001679962&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d3343316%26pid%3d884622237%26vc_url%3dhttps%253A%252F%252Fjoshinweb%252ejp%252Fperipheral%252F48275%252F0197105829589%252ehtml%253FACK%253DADKC%2526utm_source%253Dkakaku%2526utm_medium%253Daffiliate&Hash=273a7ebbfd09fa5b436637d2cb4ae7e5",
-          "source": "kakaku"
-        },
-        "biccamera": {
-          "shopId": "biccamera",
-          "title": "ASUS PRIME-RX9070XT-O16G-WHITE [PCIExp 16GB]",
-          "priceYen": 173600,
-          "originalPriceYen": null,
-          "explicitPointYen": 1736,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1925&PrdKey=K0001711303&Url=https%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d0%26offerid%3d139701.1%26type%3d10%26tmpid%3d2284%26RD_PARM1%3dhttps%25253A%25252F%25252Fwww.kojima.net%25252Fec%25252Fprod_detail.html%25253Fprod%25253D0199291234246%252526sku%25253D0199291234246%252526utm_source%25253Daffiliate%252526utm_medium%25253Dcpa%252526utm_campaign%25253Daff_01_kakaku%252526argument%25253DHk5pL55q%252526dmai%25253Daf_01_kakaku&Hash=6e71dbfb6eb45a283929cb9f2f70238b",
-          "source": "kakaku"
-        },
         "dospara": {
           "shopId": "dospara",
           "title": "ASRock  AMD Radeon RX 9070 XT Challenger 16GB (RX9070XT CL 16G)",
@@ -353,12 +287,7 @@
           "source": "direct"
         }
       },
-      "kakakuLowest": {
-        "lowestPrice": 161980,
-        "lowestShop": "Joshin",
-        "itemUrl": "https://kakaku.com/item/K0001679962/",
-        "title": "ASUS PRIME-RX9070XT-O16G [PCIExp 16GB]"
-      }
+      "kakakuLowest": null
     },
     "rtx-4080-super": {
       "offers": {
@@ -370,7 +299,7 @@
           "explicitPointYen": null,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001603033&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0CSZBB691%252fref%253dasc_df_B0CSZBB6911797148800000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0CSZBB691_K0001603033_3ed%2526me%253dA17MDEBLR1WREM&Hash=c8858553dfc0b95eb4629d7b12533fde",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001603033&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0CSZBB691%252fref%253dasc_df_B0CSZBB6911797181200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0CSZBB691_K0001603033_3ed%2526me%253dA17MDEBLR1WREM&Hash=d01e737de6c384a1e97e705da23a03c2",
           "source": "kakaku"
         }
       },
@@ -399,7 +328,7 @@
         "dospara": {
           "shopId": "dospara",
           "title": "Palit  NE7507T019T2-GB2031U (GeForce RTX 5070 Ti GamingPro-S 16GB)",
-          "priceYen": 235800,
+          "priceYen": 239800,
           "originalPriceYen": null,
           "explicitPointYen": null,
           "isSale": false,
@@ -415,23 +344,12 @@
           "explicitPointYen": null,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001696164&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DXL8NFLF%252fref%253dasc_df_B0DXL8NFLF1797148800000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DXL8NFLF_K0001696164_8a3%2526me%253dA1KH53FKHXE5KM&Hash=18daca8a7ca2ff9fd595826f4608ccd6",
-          "source": "kakaku"
-        },
-        "joshin": {
-          "shopId": "joshin",
-          "title": "Colorful GeForce RTX 5070 Ti Battle AX SFF 16GB-V [PCIExp 16GB]",
-          "priceYen": 248800,
-          "originalPriceYen": null,
-          "explicitPointYen": 2488,
-          "isSale": false,
-          "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1877&PrdKey=K0001809621&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d3343316%26pid%3d884622237%26vc_url%3dhttps%253A%252F%252Fjoshinweb%252ejp%252Fperipheral%252F73248%252F4988755078405%252ehtml%253FACK%253DADKC%2526utm_source%253Dkakaku%2526utm_medium%253Daffiliate&Hash=dd691fa14ce49bd5d0cdbf2f887db0f4",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001696164&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DXL8NFLF%252fref%253dasc_df_B0DXL8NFLF1797192000000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DXL8NFLF_K0001696164_8a3%2526me%253dA1KH53FKHXE5KM&Hash=a4c4f3383bc3242a43bdfaf428b9265c",
           "source": "kakaku"
         }
       },
       "kakakuLowest": {
-        "lowestPrice": 235800,
+        "lowestPrice": 239800,
         "lowestShop": "ドスパラ",
         "itemUrl": "https://kakaku.com/item/K0001692367/",
         "title": "Palit Microsystems NE7507T019T2-GB2031U (GeForce RTX 5070 Ti GamingPro-S 16GB) [PCIExp 16GB] ドスパラ限定モデル"
@@ -458,7 +376,7 @@
           "explicitPointYen": null,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001680011&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DTTKCTRD%252fref%253dasc_df_B0DTTKCTRD1797138000000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DTTKCTRD_K0001680011_b66%2526me%253dA1THGIAAGS7094&Hash=754c6429e5098ce5b071d0cbd3ec63f8",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001680011&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DTTKCTRD%252fref%253dasc_df_B0DTTKCTRD1797181200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DTTKCTRD_K0001680011_b66%2526me%253dA1THGIAAGS7094&Hash=a8c7c06afb00748f855d3dd593ef778f",
           "source": "kakaku"
         },
         "tsukumo": {
@@ -499,7 +417,7 @@
           "explicitPointYen": 3498,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001601176&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0CQMRVZ3M%252fref%253dasc_df_B0CQMRVZ3M1797138000000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0CQMRVZ3M_K0001601176_98e%2526me%253dA1AHTBIQ6XNC38&Hash=356d9096041cc03be307910052373a7d",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001601176&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0CQMRVZ3M%252fref%253dasc_df_B0CQMRVZ3M1797202800000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0CQMRVZ3M_K0001601176_98e%2526me%253dA1AHTBIQ6XNC38&Hash=dc0a962310f332a484b7ac522f6c21e5",
           "source": "kakaku"
         }
       },
@@ -512,7 +430,12 @@
     },
     "rtx-4070-ti": {
       "offers": {},
-      "kakakuLowest": null
+      "kakakuLowest": {
+        "lowestPrice": 279000,
+        "lowestShop": "Amazon.co.jp",
+        "itemUrl": "https://kakaku.com/item/K0001507103/",
+        "title": "ASUS TUF-RTX4070TI-12G-GAMING [PCIExp 12GB]"
+      }
     },
     "rtx-5070": {
       "offers": {
@@ -568,7 +491,18 @@
           "explicitPointYen": 1513,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001692991&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0FB8W92JZ%252fref%253dasc_df_B0FB8W92JZ1797138000000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0FB8W92JZ_K0001692991_f64%2526me%253dAN1VRQENFRJN5&Hash=cf1311f3e08054c196e1ef2890de7308",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001692991&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0FB8W92JZ%252fref%253dasc_df_B0FB8W92JZ1797181200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0FB8W92JZ_K0001692991_f64%2526me%253dAN1VRQENFRJN5&Hash=fc49a90e1de7000ed2a7b8d80ea53430",
+          "source": "kakaku"
+        },
+        "sofmap": {
+          "shopId": "sofmap",
+          "title": "ASUS DUAL-RTX5070-O12G [PCIExp 12GB]",
+          "priceYen": 149990,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001692991&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d101574599%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=5f3857e6d74033bdfc1f8d357a17491a",
           "source": "kakaku"
         },
         "biccamera": {
@@ -582,15 +516,15 @@
           "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1925&PrdKey=K0001692991&Url=https%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d0%26offerid%3d139701.1%26type%3d10%26tmpid%3d2284%26RD_PARM1%3dhttps%25253A%25252F%25252Fwww.kojima.net%25252Fec%25252Fprod_detail.html%25253Fprod%25253D0199291046214%252526sku%25253D0199291046214%252526utm_source%25253Daffiliate%252526utm_medium%25253Dcpa%252526utm_campaign%25253Daff_01_kakaku%252526argument%25253DHk5pL55q%252526dmai%25253Daf_01_kakaku&Hash=00b763647295e24bb664a64eca511861",
           "source": "kakaku"
         },
-        "sofmap": {
-          "shopId": "sofmap",
-          "title": "ASUS DUAL-RTX5070-O12G [PCIExp 12GB]",
-          "priceYen": 167800,
+        "joshin": {
+          "shopId": "joshin",
+          "title": "MSI GeForce RTX 5070 12G VENTUS 2X OC [PCIExp 12GB]",
+          "priceYen": 159980,
           "originalPriceYen": null,
           "explicitPointYen": null,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1824&PrdKey=K0001692991&Url=http%3a%2f%2fclick.linksynergy.com%2ffs-bin%2fclick%3fid%3d%2fVv6e0WKODg%26subid%3d%26offerid%3d260508.1%26type%3d10%26tmpid%3d10378%26RD_PARM1%3dhttps%25253a%25252f%25252fwww%25252esofmap%25252ecom%25252fproduct_detail%25252fexec%25252f%25253fsku%25253d101574599%252526gid%25253d%252526utm_source%25253daff%252526utm_medium%25253dkkc&Hash=5f3857e6d74033bdfc1f8d357a17491a",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1877&PrdKey=K0001679747&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d3343316%26pid%3d884622237%26vc_url%3dhttps%253A%252F%252Fjoshinweb%252ejp%252Fperipheral%252F73259%252F4711377308229%252ehtml%253FACK%253DADKC%2526utm_source%253Dkakaku%2526utm_medium%253Daffiliate&Hash=b4517b735bafd883ebeadd0271abf9b0",
           "source": "kakaku"
         }
       },

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T12:01:02.248Z",
+  "updatedAt": "2026-12-14T12:52:14.895Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -38,6 +38,14 @@
         "date": "2026-12-13",
         "minTaxPrice": 1298000,
         "minTaxShop": "tsukumo",
+        "minEffPrice": 1168200,
+        "minEffShop": "sofmap",
+        "shopCount": 6
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 1298000,
+        "minTaxShop": "joshin",
         "minEffPrice": 1168200,
         "minEffShop": "sofmap",
         "shopCount": 6
@@ -83,6 +91,14 @@
         "minEffPrice": 308251,
         "minEffShop": "dospara",
         "shopCount": 2
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 319800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 318201,
+        "minEffShop": "dospara",
+        "shopCount": 2
       }
     ],
     "rx-9070-xt": [
@@ -125,6 +141,14 @@
         "minEffPrice": 145782,
         "minEffShop": "sofmap",
         "shopCount": 7
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 159800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 159001,
+        "minEffShop": "dospara",
+        "shopCount": 1
       }
     ],
     "rtx-4080-super": [
@@ -162,6 +186,14 @@
       },
       {
         "date": "2026-12-13",
+        "minTaxPrice": 333000,
+        "minTaxShop": "amazon",
+        "minEffPrice": 329670,
+        "minEffShop": "amazon",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
         "minTaxPrice": 333000,
         "minTaxShop": "amazon",
         "minEffPrice": 329670,
@@ -209,6 +241,14 @@
         "minEffPrice": 234621,
         "minEffShop": "dospara",
         "shopCount": 3
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 239800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 238601,
+        "minEffShop": "dospara",
+        "shopCount": 2
       }
     ],
     "rx-9070": [
@@ -246,6 +286,14 @@
       },
       {
         "date": "2026-12-13",
+        "minTaxPrice": 125800,
+        "minTaxShop": "joshin",
+        "minEffPrice": 124542,
+        "minEffShop": "joshin",
+        "shopCount": 3
+      },
+      {
+        "date": "2026-12-14",
         "minTaxPrice": 125800,
         "minTaxShop": "joshin",
         "minEffPrice": 124542,
@@ -303,6 +351,14 @@
         "minEffPrice": 346302,
         "minEffShop": "amazon",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 349800,
+        "minTaxShop": "amazon",
+        "minEffPrice": 346302,
+        "minEffShop": "amazon",
+        "shopCount": 1
       }
     ],
     "rtx-5070": [
@@ -345,6 +401,14 @@
         "minEffPrice": 148480,
         "minEffShop": "tsukumo",
         "shopCount": 7
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 149980,
+        "minTaxShop": "pckoubou",
+        "minEffPrice": 134991,
+        "minEffShop": "sofmap",
+        "shopCount": 8
       }
     ],
     "rx-9070-gre-12gb": [
@@ -382,6 +446,14 @@
       },
       {
         "date": "2026-12-13",
+        "minTaxPrice": 99800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 99301,
+        "minEffShop": "dospara",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
         "minTaxPrice": 99800,
         "minTaxShop": "dospara",
         "minEffPrice": 99301,
@@ -509,6 +581,14 @@
         "minEffPrice": 96316,
         "minEffShop": "dospara",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 96800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 96316,
+        "minEffShop": "dospara",
+        "shopCount": 1
       }
     ],
     "rx-9060-xt-8gb": [
@@ -546,6 +626,14 @@
       },
       {
         "date": "2026-12-13",
+        "minTaxPrice": 74800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 74426,
+        "minEffShop": "dospara",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
         "minTaxPrice": 74800,
         "minTaxShop": "dospara",
         "minEffPrice": 74426,
@@ -593,6 +681,14 @@
         "minEffPrice": 143081,
         "minEffShop": "dospara",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 143800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 143081,
+        "minEffShop": "dospara",
+        "shopCount": 1
       }
     ],
     "rtx-5060-ti-8gb": [
@@ -630,6 +726,14 @@
       },
       {
         "date": "2026-12-13",
+        "minTaxPrice": 92800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 92336,
+        "minEffShop": "dospara",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
         "minTaxPrice": 92800,
         "minTaxShop": "dospara",
         "minEffPrice": 92336,
@@ -692,6 +796,14 @@
       },
       {
         "date": "2026-12-13",
+        "minTaxPrice": 79800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 79401,
+        "minEffShop": "dospara",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
         "minTaxPrice": 79800,
         "minTaxShop": "dospara",
         "minEffPrice": 79401,
@@ -809,6 +921,14 @@
         "minEffPrice": 68635,
         "minEffShop": "dospara",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 68980,
+        "minTaxShop": "dospara",
+        "minEffPrice": 68635,
+        "minEffShop": "dospara",
+        "shopCount": 1
       }
     ],
     "rx-9050-8gb": [
@@ -851,6 +971,14 @@
         "minEffPrice": 47561,
         "minEffShop": "dospara",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 47800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 47561,
+        "minEffShop": "dospara",
+        "shopCount": 1
       }
     ],
     "rtx-3050-6gb": [
@@ -888,6 +1016,14 @@
       },
       {
         "date": "2026-12-13",
+        "minTaxPrice": 39800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 39601,
+        "minEffShop": "dospara",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
         "minTaxPrice": 39800,
         "minTaxShop": "dospara",
         "minEffPrice": 39601,
@@ -955,6 +1091,14 @@
         "minEffPrice": 32636,
         "minEffShop": "dospara",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
+        "minTaxPrice": 32800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 32636,
+        "minEffShop": "dospara",
+        "shopCount": 1
       }
     ],
     "gt-1030": [
@@ -992,6 +1136,14 @@
       },
       {
         "date": "2026-12-13",
+        "minTaxPrice": 14190,
+        "minTaxShop": "dospara",
+        "minEffPrice": 14119,
+        "minEffShop": "dospara",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-14",
         "minTaxPrice": 14190,
         "minTaxShop": "dospara",
         "minEffPrice": 14119,
