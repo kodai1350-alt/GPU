@@ -96,7 +96,7 @@
         <div class="control-block search-block">
           <div class="control-label">キーワード検索（スペースでOR検索）</div>
           <div class="search-wrap">
-            <input id="searchInput" type="search" placeholder="5070 9070 B580 など" autocomplete="off" />
+            <input id="searchInput" type="search" autocomplete="off" aria-label="キーワード検索" />
             <button id="clearFiltersBtn" type="button" class="btn btn-subtle">リセット</button>
           </div>
         </div>
@@ -126,70 +126,79 @@
           </div>
 
           <div class="series-groups">
-            <div class="series-group">
+            <div class="series-group series-group-nvidia">
               <button type="button" class="vendor-btn vendor-nvidia" data-vendor="nvidia" title="NVIDIAのみで絞り込み">NVIDIA</button>
               <div class="pill-group" id="nvidiaSeriesGroup">
-                <button type="button" class="pill" data-series="rtx50">RTX 50</button>
-                <button type="button" class="pill" data-series="rtx40">RTX 40</button>
-                <button type="button" class="pill" data-series="rtx30">RTX 30</button>
-                <button type="button" class="pill" data-series="rtx20">RTX 20</button>
-                <button type="button" class="pill" data-series="gtx16">GTX 16</button>
-                <button type="button" class="pill" data-series="gtx10">GTX 10</button>
+                <button type="button" class="pill pill-nvidia" data-series="rtx50">RTX 50</button>
+                <button type="button" class="pill pill-nvidia" data-series="rtx40">RTX 40</button>
+                <button type="button" class="pill pill-nvidia" data-series="rtx30">RTX 30</button>
+                <button type="button" class="pill pill-nvidia" data-series="rtx20">RTX 20</button>
+                <button type="button" class="pill pill-nvidia" data-series="gtx16">GTX 16</button>
+                <button type="button" class="pill pill-nvidia" data-series="gtx10">GTX 10</button>
+                <button type="button" class="pill pill-nvidia" data-series="gtx900">GTX 900</button>
+                <button type="button" class="pill pill-nvidia" data-series="gtx700">GTX 700 / GT</button>
+                <button type="button" class="pill pill-nvidia" data-series="nv_old">GTX 600以前</button>
               </div>
             </div>
 
-            <div class="series-group">
+            <div class="series-group series-group-amd">
               <button type="button" class="vendor-btn vendor-amd" data-vendor="amd" title="AMDのみで絞り込み">AMD</button>
               <div class="pill-group" id="amdSeriesGroup">
-                <button type="button" class="pill" data-series="rx9000">RX 9000</button>
-                <button type="button" class="pill" data-series="rx7000">RX 7000</button>
-                <button type="button" class="pill" data-series="rx6000">RX 6000</button>
-                <button type="button" class="pill" data-series="rx5000">RX 5000</button>
-                <button type="button" class="pill" data-series="rxvega">RX Vega/VII</button>
-                <button type="button" class="pill" data-series="rx500">RX 500</button>
-                <button type="button" class="pill" data-series="rx400">RX 400</button>
+                <button type="button" class="pill pill-amd" data-series="rx9000">RX 9000</button>
+                <button type="button" class="pill pill-amd" data-series="rx7000">RX 7000</button>
+                <button type="button" class="pill pill-amd" data-series="rx6000">RX 6000</button>
+                <button type="button" class="pill pill-amd" data-series="rx5000">RX 5000</button>
+                <button type="button" class="pill pill-amd" data-series="rxvega">RX Vega/VII</button>
+                <button type="button" class="pill pill-amd" data-series="rx500">RX 500</button>
+                <button type="button" class="pill pill-amd" data-series="rx400">RX 400</button>
+                <button type="button" class="pill pill-amd" data-series="r9_r7">R9 / R7 / R5</button>
+                <button type="button" class="pill pill-amd" data-series="hd_old">Radeon HD</button>
               </div>
             </div>
 
-            <div class="series-group">
+            <div class="series-group series-group-intel">
               <button type="button" class="vendor-btn vendor-intel" data-vendor="intel" title="Intelのみで絞り込み">Intel</button>
               <div class="pill-group" id="intelSeriesGroup">
-                <button type="button" class="pill" data-series="arc">Intel Arc</button>
-                <button type="button" class="pill" data-series="pro">PRO向け</button>
+                <button type="button" class="pill pill-intel" data-series="arc">Intel Arc</button>
+                <button type="button" class="pill pill-pro" data-series="pro">PRO向け</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Budget + VRAM -->
+        <!-- Budget (Min ~ Max) + VRAM (Multi-select all sizes) -->
         <div class="control-row dual-controls">
           <div class="control-block">
             <div class="control-label-row">
-              <span class="control-label">予算上限</span>
-              <span id="budgetReadout" class="budget-readout">上限なし</span>
+              <span class="control-label">予算（円以上 〜 円以下）</span>
+              <span id="budgetReadout" class="budget-readout">指定なし</span>
             </div>
             <div class="budget-controls">
-              <div class="pill-group" id="budgetPresetGroup">
-                <button type="button" class="pill pill-sm active" data-budget="0">指定なし</button>
-                <button type="button" class="pill pill-sm" data-budget="50000">5万円以下</button>
-                <button type="button" class="pill pill-sm" data-budget="80000">8万円以下</button>
-                <button type="button" class="pill pill-sm" data-budget="100000">10万円以下</button>
-                <button type="button" class="pill pill-sm" data-budget="150000">15万円以下</button>
-                <button type="button" class="pill pill-sm" data-budget="250000">25万円以下</button>
+              <div class="budget-range-inputs">
+                <label class="budget-input-box">
+                  <input id="budgetMinInput" class="budget-input" type="number" inputmode="numeric" min="0" step="1000" aria-label="予算下限（円以上）" />
+                  <span>円以上</span>
+                </label>
+                <span class="budget-tilde" aria-hidden="true">〜</span>
+                <label class="budget-input-box">
+                  <input id="budgetMaxInput" class="budget-input" type="number" inputmode="numeric" min="0" step="1000" aria-label="予算上限（円以下）" />
+                  <span>円以下</span>
+                </label>
               </div>
-              <input id="budgetSlider" type="range" min="0" max="600000" step="5000" value="0" aria-label="予算上限スライダー" />
+              <div class="pill-group" id="budgetPresetGroup">
+                <button type="button" class="pill pill-sm active" data-min="0" data-max="0">指定なし</button>
+                <button type="button" class="pill pill-sm" data-min="0" data-max="50000">〜5万円</button>
+                <button type="button" class="pill pill-sm" data-min="50000" data-max="100000">5〜10万円</button>
+                <button type="button" class="pill pill-sm" data-min="100000" data-max="150000">10〜15万円</button>
+                <button type="button" class="pill pill-sm" data-min="150000" data-max="250000">15〜25万円</button>
+                <button type="button" class="pill pill-sm" data-min="250000" data-max="0">25万円以上</button>
+              </div>
             </div>
           </div>
 
           <div class="control-block">
-            <div class="control-label">VRAM容量</div>
-            <div class="pill-group" id="vramGroup">
-              <button type="button" class="pill pill-sm active" data-vram="0">すべて</button>
-              <button type="button" class="pill pill-sm" data-vram="8">8GB以上</button>
-              <button type="button" class="pill pill-sm" data-vram="12">12GB以上</button>
-              <button type="button" class="pill pill-sm" data-vram="16">16GB以上</button>
-              <button type="button" class="pill pill-sm" data-vram="24">24GB以上</button>
-            </div>
+            <div class="control-label">VRAM容量（複数選択可）</div>
+            <div class="pill-group" id="vramGroup"></div>
           </div>
         </div>
 
@@ -214,36 +223,30 @@
         <div class="table-toolbar-left">
           <span id="tableCountText" class="table-count">0 機種</span>
           <span id="pinnedStatusWrap" class="pinned-status-wrap hidden">
-            <span id="pinnedCountText" class="pinned-count-tag">固定中: 0機種</span>
-            <button type="button" id="clearAllPinsBtn" class="mini-link">固定を全解除</button>
+            <span id="pinnedCountText" class="pinned-count-tag">行固定: 0機種</span>
+            <button type="button" id="clearAllPinsBtn" class="mini-link">行固定を解除</button>
           </span>
-          <span class="hint-text">GPU名から最安ページへ移動 / ピンで最上位に固定</span>
-        </div>
-        <div class="table-toolbar-right">
-          <span class="hint-text">見出しクリックで並び替え</span>
+          <span id="pinnedColsStatusWrap" class="pinned-status-wrap hidden">
+            <span id="pinnedColsCountText" class="pinned-col-tag">列固定: 0列</span>
+            <button type="button" id="clearAllColPinsBtn" class="mini-link">列固定を解除</button>
+          </span>
         </div>
       </div>
 
       <div class="table-scroll">
         <table class="gpu-table" id="gpuTable">
-          <thead>
+          <thead id="gpuTableHead">
             <tr>
               <th class="col-pin" title="最上位に固定（絞り込み中も常時表示）">固定</th>
               <th class="col-compare" title="チェックした機種を並べて比較">比較</th>
               <th class="col-name sticky-col sortable" data-sort="name">GPU名称 <span class="sort-ind"></span></th>
-              <th class="col-bench sortable sorted-desc" data-sort="bench" id="thBench">
-                Time Spy <span class="sort-ind">▼</span>
-              </th>
-              <th class="col-price sortable" data-sort="price" id="thPrice">
-                税込最安 <span class="sort-ind"></span>
-              </th>
-              <th class="col-cospa sortable" data-sort="cospa" title="スコア ÷ 価格 × 1000">
-                コスパ <span class="sort-ind"></span>
-              </th>
+              <th class="col-bench sortable sorted-desc" data-sort="bench">Time Spy <span class="sort-ind">▼</span></th>
+              <th class="col-price sortable" data-sort="price">税込最安 <span class="sort-ind"></span></th>
+              <th class="col-cospa sortable" data-sort="cospa">コスパ <span class="sort-ind"></span></th>
               <th class="col-vram sortable" data-sort="vram">VRAM <span class="sort-ind"></span></th>
               <th class="col-bw sortable" data-sort="bw">帯域 <span class="sort-ind"></span></th>
               <th class="col-tdp sortable" data-sort="tdp">TDP <span class="sort-ind"></span></th>
-              <th class="col-eff sortable" data-sort="eff" title="スコア ÷ TDP(W)">電力効率 <span class="sort-ind"></span></th>
+              <th class="col-eff sortable" data-sort="eff">電力効率 <span class="sort-ind"></span></th>
               <th class="col-expand">店舗一覧</th>
             </tr>
           </thead>

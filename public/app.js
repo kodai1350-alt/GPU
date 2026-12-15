@@ -17,6 +17,18 @@ const SHOPS_META = [
 const SHOP_MAP = Object.fromEntries(SHOPS_META.map((s) => [s.id, s]));
 const POINT_RATES_KEY = 'gpu_tracker_point_rates_v1';
 const PINNED_GPUS_KEY = 'gpu_tracker_pinned_gpus_v1';
+const PINNED_COLS_KEY = 'gpu_tracker_pinned_cols_v1';
+
+const DATA_COLUMNS = [
+  { key: 'bench', thClass: 'col-bench', title: '' },
+  { key: 'price', thClass: 'col-price', title: '' },
+  { key: 'cospa', thClass: 'col-cospa', title: 'スコア ÷ 価格 × 1000' },
+  { key: 'vram', thClass: 'col-vram', title: '' },
+  { key: 'bw', thClass: 'col-bw', title: '' },
+  { key: 'tdp', thClass: 'col-tdp', title: '' },
+  { key: 'eff', thClass: 'col-eff', title: 'スコア ÷ TDP(W)' }
+];
+const VALID_COL_KEYS = new Set(DATA_COLUMNS.map((c) => c.key));
 
 const BENCH_LABELS = {
   ts: 'Time Spy',
@@ -44,8 +56,9 @@ const state = {
   selectedVendors: new Set(),
   selectedSeries: new Set(),
   inStockOnly: false,
+  budgetMin: 0,
   budgetMax: 0,
-  vramMin: 0,
+  selectedVrams: new Set(),
   enabledShops: new Set(SHOPS_META.map((s) => s.id)),
   pointRates: loadSavedPointRates(),
   searchQuery: '',
@@ -53,6 +66,7 @@ const state = {
   sortDir: 'desc',
   expandedGpuIds: new Set(),
   pinnedGpuIds: new Set(loadSavedPins()),
+  pinnedCols: loadSavedPinnedCols(),
   compareGpuIds: [],
   pollTimer: null
 };
@@ -74,6 +88,25 @@ function loadSavedPins() {
 function savePins() {
   try {
     localStorage.setItem(PINNED_GPUS_KEY, JSON.stringify([...state.pinnedGpuIds]));
+  } catch {
+    // ignore
+  }
+}
+
+function loadSavedPinnedCols() {
+  try {
+    const raw = localStorage.getItem(PINNED_COLS_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr.filter((x) => VALID_COL_KEYS.has(x)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePinnedCols() {
+  try {
+    localStorage.setItem(PINNED_COLS_KEY, JSON.stringify(state.pinnedCols));
   } catch {
     // ignore
   }
@@ -230,8 +263,8 @@ function getFilteredRows() {
   const computed = state.catalog.map(computeGpuRow);
 
   const SERIES_BY_VENDOR = {
-    nvidia: new Set(['rtx50', 'rtx40', 'rtx30', 'rtx20', 'gtx16', 'gtx10']),
-    amd: new Set(['rx9000', 'rx7000', 'rx6000', 'rx5000', 'rxvega', 'rx500', 'rx400']),
+    nvidia: new Set(['rtx50', 'rtx40', 'rtx30', 'rtx20', 'gtx16', 'gtx10', 'gtx900', 'gtx700', 'nv_old']),
+    amd: new Set(['rx9000', 'rx7000', 'rx6000', 'rx5000', 'rxvega', 'rx500', 'rx400', 'r9_r7', 'hd_old']),
     intel: new Set(['arc'])
   };
 
@@ -257,14 +290,17 @@ function getFilteredRows() {
     // In-stock only
     if (state.inStockOnly && row.activePrice === null) return false;
 
-    // Budget filter
+    // Budget range filter (min ~ max)
+    if (state.budgetMin > 0) {
+      if (row.activePrice === null || row.activePrice < state.budgetMin) return false;
+    }
     if (state.budgetMax > 0) {
       if (row.activePrice === null || row.activePrice > state.budgetMax) return false;
     }
 
-    // VRAM filter
-    if (state.vramMin > 0) {
-      if (!g.vramGb || g.vramGb < state.vramMin) return false;
+    // VRAM multi-select exact filter
+    if (state.selectedVrams.size > 0) {
+      if (!g.vramGb || !state.selectedVrams.has(g.vramGb)) return false;
     }
 
     // Keyword OR search
@@ -459,6 +495,22 @@ function buildHistorySvg(histList, mode = 'tax') {
 }
 
 // ==================== RENDERING ====================
+function renderVramFilters() {
+  const wrap = $('vramGroup');
+  if (!wrap) return;
+  const distinctVrams = [...new Set(state.catalog.map((g) => g.vramGb).filter((v) => Number.isFinite(v)))].sort(
+    (a, b) => a - b
+  );
+  const allActive = state.selectedVrams.size === 0;
+  wrap.innerHTML = [
+    `<button type="button" class="pill pill-sm ${allActive ? 'active' : ''}" data-vram="all">すべて</button>`,
+    ...distinctVrams.map(
+      (v) =>
+        `<button type="button" class="pill pill-sm ${state.selectedVrams.has(v) ? 'active' : ''}" data-vram="${v}">${v}GB</button>`
+    )
+  ].join('');
+}
+
 function renderShopFilters() {
   const wrap = $('shopFilterGroup');
   wrap.innerHTML = SHOPS_META.map((s) => {
@@ -628,8 +680,8 @@ function renderTable() {
   const activeFilterCount =
     state.selectedVendors.size +
     state.selectedSeries.size +
-    (state.budgetMax > 0 ? 1 : 0) +
-    (state.vramMin > 0 ? 1 : 0) +
+    (state.budgetMin > 0 || state.budgetMax > 0 ? 1 : 0) +
+    state.selectedVrams.size +
     (state.inStockOnly ? 1 : 0) +
     (state.enabledShops.size < SHOPS_META.length ? 1 : 0);
   const mfBadge = $('mobileActiveFilterBadge');
@@ -646,31 +698,79 @@ function renderTable() {
   const pinnedStatusWrap = $('pinnedStatusWrap');
   if (pinnedCount > 0) {
     pinnedStatusWrap.classList.remove('hidden');
-    $('pinnedCountText').textContent = `固定中: ${pinnedCount}機種`;
+    $('pinnedCountText').textContent = `行固定: ${pinnedCount}機種`;
   } else {
     pinnedStatusWrap.classList.add('hidden');
   }
 
-  $('tableCountText').textContent = `${rows.length} 機種（在庫あり ${rows.filter((r) => r.activePrice !== null).length}）`;
-  $('thBench').innerHTML = `${BENCH_LABELS[state.benchKey]} <span class="sort-ind">${state.sortBy === 'bench' ? (state.sortDir === 'desc' ? '▼' : '▲') : ''}</span>`;
-  $('thPrice').innerHTML = `${state.priceMode === 'eff' ? '実質最安' : '税込最安'} <span class="sort-ind">${state.sortBy === 'price' ? (state.sortDir === 'desc' ? '▼' : '▲') : ''}</span>`;
-
-  // Update sort header classes
-  document.querySelectorAll('#gpuTable thead th.sortable').forEach((th) => {
-    const key = th.dataset.sort;
-    th.classList.remove('sorted-asc', 'sorted-desc');
-    const ind = th.querySelector('.sort-ind');
-    if (key === state.sortBy) {
-      th.classList.add(state.sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
-      if (ind) ind.textContent = state.sortDir === 'asc' ? '▲' : '▼';
-    } else if (ind) {
-      ind.textContent = '';
+  const pinnedColsStatusWrap = $('pinnedColsStatusWrap');
+  if (pinnedColsStatusWrap) {
+    if (state.pinnedCols.length > 0) {
+      pinnedColsStatusWrap.classList.remove('hidden');
+      $('pinnedColsCountText').textContent = `列固定: ${state.pinnedCols.length}列`;
+    } else {
+      pinnedColsStatusWrap.classList.add('hidden');
     }
-  });
+  }
+
+  $('tableCountText').textContent = `${rows.length} 機種（在庫あり ${rows.filter((r) => r.activePrice !== null).length}）`;
+
+  // Compute ordered data columns: pinned horizontal columns first (right after GPU名称), then unpinned
+  const pinnedColSet = new Set(state.pinnedCols);
+  const orderedCols = [
+    ...state.pinnedCols.map((k) => DATA_COLUMNS.find((c) => c.key === k)).filter(Boolean),
+    ...DATA_COLUMNS.filter((c) => !pinnedColSet.has(c.key))
+  ];
+  const lastPinnedColKey = state.pinnedCols.length > 0 ? state.pinnedCols[state.pinnedCols.length - 1] : null;
+
+  const colLabel = (key) => {
+    switch (key) {
+      case 'bench': return BENCH_LABELS[state.benchKey];
+      case 'price': return state.priceMode === 'eff' ? '実質最安' : '税込最安';
+      case 'cospa': return 'コスパ';
+      case 'vram': return 'VRAM';
+      case 'bw': return '帯域';
+      case 'tdp': return 'TDP';
+      case 'eff': return '電力効率';
+      default: return key;
+    }
+  };
+
+  // Render dynamic table header with horizontal column pin buttons
+  const thead = $('gpuTableHead');
+  if (thead) {
+    const sortClass = (key) => (state.sortBy === key ? (state.sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc') : '');
+    const sortInd = (key) => (state.sortBy === key ? (state.sortDir === 'asc' ? '▲' : '▼') : '');
+    const nameEdgeClass = state.pinnedCols.length === 0 ? 'sticky-edge' : '';
+    thead.innerHTML = `
+      <tr>
+        <th class="col-pin" title="最上位に行固定（絞り込み中も常時表示）">固定</th>
+        <th class="col-compare" title="チェックした機種を並べて比較">比較</th>
+        <th class="col-name sticky-col ${nameEdgeClass} sortable ${sortClass('name')}" data-sort="name">GPU名称 <span class="sort-ind">${sortInd('name')}</span></th>
+        ${orderedCols
+          .map((col) => {
+            const isColPinned = pinnedColSet.has(col.key);
+            const edgeCls = col.key === lastPinnedColKey ? 'sticky-edge' : '';
+            return `
+              <th class="${col.thClass} ${isColPinned ? 'sticky-data-col col-pinned' : ''} ${edgeCls} sortable ${sortClass(col.key)}" data-sort="${col.key}" data-col-key="${col.key}" ${col.title ? `title="${esc(col.title)}"` : ''}>
+                <span class="th-inner">
+                  <span>${esc(colLabel(col.key))}</span>
+                  <span class="sort-ind">${sortInd(col.key)}</span>
+                  <button type="button" class="col-pin-btn ${isColPinned ? 'active' : ''}" data-col-pin="${col.key}" title="${isColPinned ? 'この列の固定を解除' : 'この列をGPU名の右に固定（横スクロール時に便利）'}" aria-label="${esc(colLabel(col.key))}列を固定">${ICO_PIN(isColPinned)}</button>
+                </span>
+              </th>
+            `;
+          })
+          .join('')}
+        <th class="col-expand">店舗一覧</th>
+      </tr>
+    `;
+  }
 
   const tbody = $('gpuTableBody');
   if (rows.length === 0) {
     tbody.innerHTML = `<tr><td colspan="11" class="empty-cell">該当するGPUがありません。絞り込み条件を変更するか「リセット」を押してください。</td></tr>`;
+    syncStickyColumnOffsets();
     return;
   }
 
@@ -735,6 +835,34 @@ function renderTable() {
       cospaHtml = `<span class="cospa-val ${cls}">${fmtNum(r.cospa, 1)}</span>`;
     }
 
+    const renderDataCell = (colKey) => {
+      const isColPinned = pinnedColSet.has(colKey);
+      const pinClasses = `${isColPinned ? 'sticky-data-col col-pinned' : ''} ${colKey === lastPinnedColKey ? 'sticky-edge' : ''}`.trim();
+      const attr = `data-col-key="${colKey}"`;
+      switch (colKey) {
+        case 'bench':
+          return `<td class="bench-cell ${pinClasses}" ${attr}>${
+            r.benchScore
+              ? `<div class="bench-inline"><span class="bench-score-num">${fmtNum(r.benchScore)}</span><div class="bench-bar-track"><div class="bench-bar-fill ${g.vendor}" style="width:${barPct.toFixed(1)}%"></div></div></div>`
+              : '<span style="color:var(--text-muted);">—</span>'
+          }</td>`;
+        case 'price':
+          return `<td class="price-cell ${pinClasses}" ${attr}>${priceHtml}</td>`;
+        case 'cospa':
+          return `<td class="${pinClasses}" ${attr}>${cospaHtml}</td>`;
+        case 'vram':
+          return `<td class="num-cell ${pinClasses}" ${attr}>${g.vramGb ? `${g.vramGb}GB` : '—'}</td>`;
+        case 'bw':
+          return `<td class="num-cell ${pinClasses}" ${attr}>${g.bandwidthGbs ? `${g.bandwidthGbs} GB/s` : '—'}</td>`;
+        case 'tdp':
+          return `<td class="num-cell ${pinClasses}" ${attr}>${g.tdpW ? `${g.tdpW}W` : '—'}</td>`;
+        case 'eff':
+          return `<td class="num-cell ${pinClasses}" ${attr}>${r.eff ? fmtNum(r.eff, 1) : '—'}</td>`;
+        default:
+          return '<td>—</td>';
+      }
+    };
+
     const rowClasses = [
       'gpu-row',
       isPinned ? 'is-pinned' : '',
@@ -744,6 +872,8 @@ function renderTable() {
       .filter(Boolean)
       .join(' ');
 
+    const nameEdgeClass = state.pinnedCols.length === 0 ? 'sticky-edge' : '';
+
     htmlParts.push(`
       <tr class="${rowClasses}" data-gpu-id="${esc(g.id)}">
         <td class="col-pin">
@@ -752,7 +882,7 @@ function renderTable() {
         <td class="col-compare">
           <input type="checkbox" class="pin-checkbox" data-compare="${esc(g.id)}" ${isCompared ? 'checked' : ''} aria-label="${esc(g.name)}を比較に追加" />
         </td>
-        <td class="sticky-col">
+        <td class="sticky-col ${nameEdgeClass}">
           <div class="gpu-name-cell">
             <span class="vendor-bar ${g.vendor}"></span>
             <div class="gpu-link-wrap">
@@ -767,26 +897,7 @@ function renderTable() {
             </div>
           </div>
         </td>
-        <td class="bench-cell">
-          ${
-            r.benchScore
-              ? `
-              <div class="bench-inline">
-                <span class="bench-score-num">${fmtNum(r.benchScore)}</span>
-                <div class="bench-bar-track">
-                  <div class="bench-bar-fill ${g.vendor}" style="width:${barPct.toFixed(1)}%"></div>
-                </div>
-              </div>
-              `
-              : '<span style="color:var(--text-muted);">—</span>'
-          }
-        </td>
-        <td class="price-cell">${priceHtml}</td>
-        <td>${cospaHtml}</td>
-        <td class="num-cell">${g.vramGb ? `${g.vramGb}GB` : '—'}</td>
-        <td class="num-cell">${g.bandwidthGbs ? `${g.bandwidthGbs} GB/s` : '—'}</td>
-        <td class="num-cell">${g.tdpW ? `${g.tdpW}W` : '—'}</td>
-        <td class="num-cell">${r.eff ? fmtNum(r.eff, 1) : '—'}</td>
+        ${orderedCols.map((c) => renderDataCell(c.key)).join('')}
         <td>
           <button type="button" class="expand-btn ${isExpanded ? 'open' : ''}" data-expand="${esc(g.id)}">
             <span>${r.allShopOffersCount > 0 ? `${r.allShopOffersCount}店` : '検索'}</span>
@@ -802,6 +913,26 @@ function renderTable() {
   }
 
   tbody.innerHTML = htmlParts.join('');
+  syncStickyColumnOffsets();
+}
+
+// Compute exact left offsets for horizontally pinned columns right beside sticky GPU名称
+function syncStickyColumnOffsets() {
+  const table = $('gpuTable');
+  if (!table) return;
+  const nameTh = table.querySelector('thead th.col-name');
+  if (!nameTh) return;
+  let offset = Math.round(nameTh.getBoundingClientRect().width);
+  for (const key of state.pinnedCols) {
+    const th = table.querySelector(`thead th[data-col-key="${key}"]`);
+    if (!th) continue;
+    const leftVal = `${offset}px`;
+    th.style.left = leftVal;
+    table.querySelectorAll(`tbody td[data-col-key="${key}"]`).forEach((td) => {
+      td.style.left = leftVal;
+    });
+    offset += Math.round(th.getBoundingClientRect().width);
+  }
 }
 
 function renderCompareDock() {
@@ -1050,6 +1181,7 @@ async function loadBootstrap(allowAutoTrigger = true) {
       state.latest = data.latest || null;
       state.history = data.history || { byGpu: {} };
 
+      renderVramFilters();
       renderShopFilters();
       renderTable();
       renderCompareDock();
@@ -1075,6 +1207,7 @@ async function loadBootstrap(allowAutoTrigger = true) {
   state.catalog = cat.gpus || [];
   state.latest = latest;
   state.history = hist || { byGpu: {} };
+  renderVramFilters();
   renderShopFilters();
   renderTable();
   renderCompareDock();
@@ -1164,33 +1297,63 @@ function bindEvents() {
     renderTable();
   });
 
-  // Budget presets & slider
-  const syncBudgetUI = (val) => {
-    state.budgetMax = Number(val) || 0;
-    $('budgetSlider').value = state.budgetMax;
-    $('budgetReadout').textContent = state.budgetMax > 0 ? `〜 ${fmtYen(state.budgetMax)}` : '上限なし';
+  // Budget range (min ~ max) inputs & presets
+  const syncBudgetUI = (minVal, maxVal, updateInputs = true) => {
+    const parsedMin = Math.max(0, parseInt(minVal, 10) || 0);
+    const parsedMax = Math.max(0, parseInt(maxVal, 10) || 0);
+    state.budgetMin = parsedMin;
+    state.budgetMax = parsedMax;
+
+    if (updateInputs) {
+      $('budgetMinInput').value = parsedMin > 0 ? String(parsedMin) : '';
+      $('budgetMaxInput').value = parsedMax > 0 ? String(parsedMax) : '';
+    }
+
+    if (parsedMin > 0 && parsedMax > 0) {
+      $('budgetReadout').textContent = `${fmtYen(parsedMin)} 〜 ${fmtYen(parsedMax)}`;
+    } else if (parsedMin > 0) {
+      $('budgetReadout').textContent = `${fmtYen(parsedMin)} 以上`;
+    } else if (parsedMax > 0) {
+      $('budgetReadout').textContent = `${fmtYen(parsedMax)} 以下`;
+    } else {
+      $('budgetReadout').textContent = '指定なし';
+    }
+
     $('budgetPresetGroup').querySelectorAll('button').forEach((b) => {
-      b.classList.toggle('active', Number(b.dataset.budget) === state.budgetMax);
+      const bm = Number(b.dataset.min) || 0;
+      const bx = Number(b.dataset.max) || 0;
+      b.classList.toggle('active', bm === parsedMin && bx === parsedMax);
     });
     renderTable();
   };
 
   $('budgetPresetGroup').addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-budget]');
+    const btn = e.target.closest('button[data-min]');
     if (!btn) return;
-    syncBudgetUI(btn.dataset.budget);
+    syncBudgetUI(btn.dataset.min, btn.dataset.max, true);
   });
 
-  $('budgetSlider').addEventListener('input', (e) => {
-    syncBudgetUI(e.target.value);
+  $('budgetMinInput').addEventListener('input', (e) => {
+    syncBudgetUI(e.target.value, $('budgetMaxInput').value, false);
   });
 
-  // VRAM filter
+  $('budgetMaxInput').addEventListener('input', (e) => {
+    syncBudgetUI($('budgetMinInput').value, e.target.value, false);
+  });
+
+  // VRAM multi-select filter (all available capacities)
   $('vramGroup').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-vram]');
     if (!btn) return;
-    state.vramMin = Number(btn.dataset.vram) || 0;
-    $('vramGroup').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+    const raw = btn.dataset.vram;
+    if (raw === 'all') {
+      state.selectedVrams.clear();
+    } else {
+      const v = parseFloat(raw);
+      if (state.selectedVrams.has(v)) state.selectedVrams.delete(v);
+      else state.selectedVrams.add(v);
+    }
+    renderVramFilters();
     renderTable();
   });
 
@@ -1237,22 +1400,38 @@ function bindEvents() {
     state.selectedVendors.clear();
     state.selectedSeries.clear();
     state.searchQuery = '';
+    state.budgetMin = 0;
     state.budgetMax = 0;
-    state.vramMin = 0;
+    state.selectedVrams.clear();
     state.inStockOnly = false;
     state.enabledShops = new Set(SHOPS_META.map((s) => s.id));
     $('searchInput').value = '';
     $('inStockOnlyCheck').checked = false;
     document.querySelectorAll('.series-groups button[data-vendor]').forEach((b) => b.classList.remove('active'));
     document.querySelectorAll('.series-groups button[data-series]').forEach((b) => b.classList.remove('active'));
-    $('vramGroup').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.vram === '0'));
-    syncBudgetUI(0);
+    renderVramFilters();
+    syncBudgetUI(0, 0, true);
     renderShopFilters();
     renderTable();
   });
 
-  // Table column sorting
+  // Table column sorting & horizontal column pinning
   document.querySelector('#gpuTable thead').addEventListener('click', (e) => {
+    const colPinBtn = e.target.closest('button[data-col-pin]');
+    if (colPinBtn) {
+      e.stopPropagation();
+      const key = colPinBtn.dataset.colPin;
+      if (state.pinnedCols.includes(key)) {
+        state.pinnedCols = state.pinnedCols.filter((k) => k !== key);
+      } else {
+        state.pinnedCols.push(key);
+      }
+      savePinnedCols();
+      renderTable();
+      clearPostClickArtifacts(colPinBtn);
+      return;
+    }
+
     const th = e.target.closest('th.sortable');
     if (!th) return;
     const key = th.dataset.sort;
@@ -1263,6 +1442,22 @@ function bindEvents() {
       state.sortDir = key === 'price' || key === 'tdp' || key === 'name' ? 'asc' : 'desc';
     }
     renderTable();
+  });
+
+  // Clear all pinned columns button
+  const clearAllColPinsBtn = $('clearAllColPinsBtn');
+  if (clearAllColPinsBtn) {
+    clearAllColPinsBtn.addEventListener('click', (e) => {
+      state.pinnedCols = [];
+      savePinnedCols();
+      renderTable();
+      clearPostClickArtifacts(e.currentTarget);
+    });
+  }
+
+  // Re-sync sticky column left offsets on viewport resize
+  window.addEventListener('resize', () => {
+    if (state.pinnedCols.length > 0) syncStickyColumnOffsets();
   });
 
   // Suppress stale hover highlight & stray focus ring when rows shift under a stationary cursor

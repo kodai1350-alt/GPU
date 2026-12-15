@@ -1,6 +1,6 @@
 {
   "updatedCatalogAt": "2026-12-08",
-  "count": 126,
+  "count": 178,
   "gpus": [
     {
       "id": "rtx-5090",
@@ -2020,6 +2020,24 @@
       "kakaku": null
     },
     {
+      "id": "gtx-980-ti",
+      "name": "GeForce GTX 980 Ti",
+      "vendor": "nvidia",
+      "series": "gtx900",
+      "tier": "legacy",
+      "vramGb": 6,
+      "bandwidthGbs": 337,
+      "tdpW": 250,
+      "bench": {
+        "ts": 5790,
+        "sn": 1320,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 980 Ti",
+      "kakaku": null
+    },
+    {
       "id": "gtx-1660",
       "name": "GeForce GTX 1660",
       "vendor": "nvidia",
@@ -2041,6 +2059,24 @@
       }
     },
     {
+      "id": "r9-fury-x",
+      "name": "Radeon R9 Fury X",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 512,
+      "tdpW": 275,
+      "bench": {
+        "ts": 5300,
+        "sn": 318,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R9 Fury X",
+      "kakaku": null
+    },
+    {
       "id": "rx-6500-xt-4gb",
       "name": "Radeon RX 6500 XT 4GB",
       "vendor": "amd",
@@ -2056,6 +2092,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "RX 6500 XT 4GB",
+      "kakaku": null
+    },
+    {
+      "id": "r9-fury",
+      "name": "Radeon R9 Fury",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 512,
+      "tdpW": 275,
+      "bench": {
+        "ts": 4884,
+        "sn": 265,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R9 Fury",
       "kakaku": null
     },
     {
@@ -2138,6 +2192,24 @@
       }
     },
     {
+      "id": "r9-nano",
+      "name": "Radeon R9 Nano",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 512,
+      "tdpW": 175,
+      "bench": {
+        "ts": 4717,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R9 Nano",
+      "kakaku": null
+    },
+    {
       "id": "gtx-1650-super",
       "name": "GeForce GTX 1650 SUPER",
       "vendor": "nvidia",
@@ -2195,6 +2267,27 @@
       }
     },
     {
+      "id": "gtx-980",
+      "name": "GeForce GTX 980",
+      "vendor": "nvidia",
+      "series": "gtx900",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 224,
+      "tdpW": 165,
+      "bench": {
+        "ts": 4366,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 980",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "403"
+      }
+    },
+    {
       "id": "rx-580",
       "name": "Radeon RX 580",
       "vendor": "amd",
@@ -2214,6 +2307,24 @@
         "param": "pdf_Spec112",
         "val": "69"
       }
+    },
+    {
+      "id": "r9-390x",
+      "name": "Radeon R9 390X",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 320,
+      "tdpW": 275,
+      "bench": {
+        "ts": 4263,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R9 390X",
+      "kakaku": null
     },
     {
       "id": "gtx-1060-6gb",
@@ -2330,6 +2441,27 @@
       "kakaku": null
     },
     {
+      "id": "gtx-970",
+      "name": "GeForce GTX 970",
+      "vendor": "nvidia",
+      "series": "gtx900",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 224,
+      "tdpW": 145,
+      "bench": {
+        "ts": 3647,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 970",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "404"
+      }
+    },
+    {
       "id": "rx-6400",
       "name": "Radeon RX 6400",
       "vendor": "amd",
@@ -2369,6 +2501,24 @@
       "kakaku": null
     },
     {
+      "id": "gtx-780-ti",
+      "name": "GeForce GTX 780 Ti",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 3,
+      "bandwidthGbs": 336,
+      "tdpW": 250,
+      "bench": {
+        "ts": 3374,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 780 Ti",
+      "kakaku": null
+    },
+    {
       "id": "arc-a310",
       "name": "Arc A310",
       "vendor": "intel",
@@ -2390,6 +2540,24 @@
       }
     },
     {
+      "id": "r9-380x",
+      "name": "Radeon R9 380X",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 384,
+      "tdpW": 175,
+      "bench": {
+        "ts": 2999,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R9 380X",
+      "kakaku": null
+    },
+    {
       "id": "gtx-titan",
       "name": "GeForce GTX TITAN",
       "vendor": "nvidia",
@@ -2405,6 +2573,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX TITAN",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-780",
+      "name": "GeForce GTX 780",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 3,
+      "bandwidthGbs": 288,
+      "tdpW": 250,
+      "bench": {
+        "ts": 2863,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 780",
       "kakaku": null
     },
     {
@@ -2429,6 +2615,60 @@
       }
     },
     {
+      "id": "hd-7970",
+      "name": "Radeon HD 7970",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 3,
+      "bandwidthGbs": 288,
+      "tdpW": 250,
+      "bench": {
+        "ts": 2319,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 7970",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-960",
+      "name": "GeForce GTX 960",
+      "vendor": "nvidia",
+      "series": "gtx900",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 112,
+      "tdpW": 120,
+      "bench": {
+        "ts": 2307,
+        "sn": 157,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 960",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-770",
+      "name": "GeForce GTX 770",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 224,
+      "tdpW": 250,
+      "bench": {
+        "ts": 2136,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 770",
+      "kakaku": null
+    },
+    {
       "id": "gtx-1630",
       "name": "GeForce GTX 1630",
       "vendor": "nvidia",
@@ -2444,6 +2684,60 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 1630",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-680",
+      "name": "GeForce GTX 680",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 192,
+      "tdpW": 195,
+      "bench": {
+        "ts": 2026,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 680",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-950",
+      "name": "GeForce GTX 950",
+      "vendor": "nvidia",
+      "series": "gtx900",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 106,
+      "tdpW": 90,
+      "bench": {
+        "ts": 1914,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 950",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-1050",
+      "name": "GeForce GTX 1050",
+      "vendor": "nvidia",
+      "series": "gtx10",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 112,
+      "tdpW": 75,
+      "bench": {
+        "ts": 1884,
+        "sn": 121,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 1050",
       "kakaku": null
     },
     {
@@ -2465,6 +2759,24 @@
       "kakaku": null
     },
     {
+      "id": "gtx-690",
+      "name": "GeForce GTX 690",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 192,
+      "tdpW": 195,
+      "bench": {
+        "ts": 1857,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 690",
+      "kakaku": null
+    },
+    {
       "id": "rx-460",
       "name": "Radeon RX 460",
       "vendor": "amd",
@@ -2480,6 +2792,114 @@
       },
       "refPriceYen": null,
       "searchQuery": "RX 460",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-760",
+      "name": "GeForce GTX 760",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 192,
+      "tdpW": 170,
+      "bench": {
+        "ts": 1665,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 760",
+      "kakaku": null
+    },
+    {
+      "id": "r9-270",
+      "name": "Radeon R9 270",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 179,
+      "tdpW": 175,
+      "bench": {
+        "ts": 1630,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R9 270",
+      "kakaku": null
+    },
+    {
+      "id": "r7-370",
+      "name": "Radeon R7 370",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 179,
+      "tdpW": 110,
+      "bench": {
+        "ts": 1525,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R7 370",
+      "kakaku": null
+    },
+    {
+      "id": "r7-360",
+      "name": "Radeon R7 360",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 104,
+      "tdpW": 100,
+      "bench": {
+        "ts": 1363,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R7 360",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-660",
+      "name": "GeForce GTX 660",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 144,
+      "tdpW": 140,
+      "bench": {
+        "ts": 1315,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 660",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-750-ti",
+      "name": "GeForce GTX 750 Ti",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 86.4,
+      "tdpW": 60,
+      "bench": {
+        "ts": 1279,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 750 Ti",
       "kakaku": null
     },
     {
@@ -2525,6 +2945,78 @@
       }
     },
     {
+      "id": "gtx-650-ti",
+      "name": "GeForce GTX 650 Ti",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 86.4,
+      "tdpW": 110,
+      "bench": {
+        "ts": 903,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 650 Ti",
+      "kakaku": null
+    },
+    {
+      "id": "hd-6850",
+      "name": "Radeon HD 6850",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 128,
+      "tdpW": 127,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 6850",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-480",
+      "name": "GeForce GTX 480",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1.5,
+      "bandwidthGbs": 177,
+      "tdpW": 250,
+      "bench": {
+        "ts": 719,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 480",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-745",
+      "name": "GeForce GTX 745",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 28.8,
+      "tdpW": 55,
+      "bench": {
+        "ts": 654,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 745",
+      "kakaku": null
+    },
+    {
       "id": "gt-1030-ddr4",
       "name": "GeForce GT 1030(DDR4)",
       "vendor": "nvidia",
@@ -2540,6 +3032,465 @@
       },
       "refPriceYen": null,
       "searchQuery": "GT 1030(DDR4)",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-570",
+      "name": "GeForce GTX 570",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1.25,
+      "bandwidthGbs": 152,
+      "tdpW": 219,
+      "bench": {
+        "ts": 577,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 570",
+      "kakaku": null
+    },
+    {
+      "id": "hd-5850",
+      "name": "Radeon HD 5850",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 128,
+      "tdpW": 151,
+      "bench": {
+        "ts": 544,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 5850",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-650",
+      "name": "GeForce GTX 650",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 80,
+      "tdpW": 64,
+      "bench": {
+        "ts": 541,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 650",
+      "kakaku": null
+    },
+    {
+      "id": "hd-7750",
+      "name": "Radeon HD 7750",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 72,
+      "tdpW": 55,
+      "bench": {
+        "ts": 505,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 7750",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-470",
+      "name": "GeForce GTX 470",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1.25,
+      "bandwidthGbs": 144,
+      "tdpW": 215,
+      "bench": {
+        "ts": 438,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 470",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-560-ti",
+      "name": "GeForce GTX 560 Ti",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 128,
+      "tdpW": 170,
+      "bench": {
+        "ts": 398,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 560 Ti",
+      "kakaku": null
+    },
+    {
+      "id": "r7-240",
+      "name": "Radeon R7 240",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 72,
+      "tdpW": 30,
+      "bench": {
+        "ts": 377,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R7 240",
+      "kakaku": null
+    },
+    {
+      "id": "gt730-gddr5",
+      "name": "GeForce GT730(GDDR5)",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 40,
+      "tdpW": 38,
+      "bench": {
+        "ts": 368,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT730(GDDR5)",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "398"
+      }
+    },
+    {
+      "id": "gt730-gddr3",
+      "name": "GeForce GT730(GDDR3)",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 28.8,
+      "tdpW": 49,
+      "bench": {
+        "ts": 310,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT730(GDDR3)",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "398"
+      }
+    },
+    {
+      "id": "gtx-460",
+      "name": "GeForce GTX 460",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 0.75,
+      "bandwidthGbs": 86.4,
+      "tdpW": 160,
+      "bench": {
+        "ts": 278,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTX 460",
+      "kakaku": null
+    },
+    {
+      "id": "hd-5770",
+      "name": "Radeon HD 5770",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 76.8,
+      "tdpW": 108,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 5770",
+      "kakaku": null
+    },
+    {
+      "id": "gts-450",
+      "name": "GeForce GTS 450",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 57.7,
+      "tdpW": 106,
+      "bench": {
+        "ts": 255,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTS 450",
+      "kakaku": null
+    },
+    {
+      "id": "hd-6670",
+      "name": "Radeon HD 6670",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 64,
+      "tdpW": 66,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 6670",
+      "kakaku": null
+    },
+    {
+      "id": "hd-5670",
+      "name": "Radeon HD 5670",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 64,
+      "tdpW": 64,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 5670",
+      "kakaku": null
+    },
+    {
+      "id": "gt-440",
+      "name": "GeForce GT 440",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 65,
+      "bench": {
+        "ts": 154,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT 440",
+      "kakaku": null
+    },
+    {
+      "id": "gts-250",
+      "name": "GeForce GTS 250",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": null,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTS 250",
+      "kakaku": null
+    },
+    {
+      "id": "9800-gt",
+      "name": "GeForce 9800 GT",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 0.5,
+      "bandwidthGbs": null,
+      "tdpW": null,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "9800 GT",
+      "kakaku": null
+    },
+    {
+      "id": "9600-gt",
+      "name": "GeForce 9600 GT",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 0.5,
+      "bandwidthGbs": null,
+      "tdpW": null,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "9600 GT",
+      "kakaku": null
+    },
+    {
+      "id": "gt-710",
+      "name": "GeForce GT 710",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 14.4,
+      "tdpW": 19,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT 710",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "459"
+      }
+    },
+    {
+      "id": "gt-430",
+      "name": "GeForce GT 430",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 49,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT 430",
+      "kakaku": null
+    },
+    {
+      "id": "r5-230",
+      "name": "Radeon R5 230",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 19,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R5 230",
+      "kakaku": null
+    },
+    {
+      "id": "gt-610",
+      "name": "GeForce GT 610",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 29,
+      "bench": {
+        "ts": 87,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT 610",
+      "kakaku": null
+    },
+    {
+      "id": "gt-520",
+      "name": "GeForce GT 520",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 29,
+      "bench": {
+        "ts": 84,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT 520",
+      "kakaku": null
+    },
+    {
+      "id": "hd-6450",
+      "name": "Radeon HD 6450",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 27,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 6450",
+      "kakaku": null
+    },
+    {
+      "id": "hd-5450",
+      "name": "Radeon HD 5450",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 19,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 5450",
       "kakaku": null
     }
   ]
