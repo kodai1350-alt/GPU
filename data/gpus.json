@@ -1,6 +1,6 @@
 {
-  "updatedCatalogAt": "2026-12-08",
-  "count": 178,
+  "updatedCatalogAt": "2026-12-15",
+  "count": 197,
   "gpus": [
     {
       "id": "rtx-5090",
@@ -3491,6 +3491,348 @@
       },
       "refPriceYen": null,
       "searchQuery": "HD 5450",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-b200",
+      "name": "NVIDIA B200",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 192,
+      "bandwidthGbs": 8000,
+      "tdpW": 1000,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA B200",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-b100",
+      "name": "NVIDIA B100",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 192,
+      "bandwidthGbs": 8000,
+      "tdpW": 700,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA B100",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-h200-sxm",
+      "name": "NVIDIA H200 SXM",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 141,
+      "bandwidthGbs": 4800,
+      "tdpW": 700,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA H200",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-h200-nvl",
+      "name": "NVIDIA H200 NVL",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 141,
+      "bandwidthGbs": 4800,
+      "tdpW": 600,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA H200 NVL",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-h100-sxm",
+      "name": "NVIDIA H100 SXM",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 80,
+      "bandwidthGbs": 3350,
+      "tdpW": 700,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA H100",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-h100-pcie",
+      "name": "NVIDIA H100 PCIe",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 80,
+      "bandwidthGbs": 2039,
+      "tdpW": 350,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA H100 PCIe",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-a100-80gb-sxm",
+      "name": "NVIDIA A100 80GB SXM",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 80,
+      "bandwidthGbs": 2039,
+      "tdpW": 400,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA A100 80GB",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-a100-80gb-pcie",
+      "name": "NVIDIA A100 80GB PCIe",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 80,
+      "bandwidthGbs": 1935,
+      "tdpW": 300,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA A100 PCIe",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-a100-40gb",
+      "name": "NVIDIA A100 40GB",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 40,
+      "bandwidthGbs": 1555,
+      "tdpW": 400,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA A100 40GB",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-l40s",
+      "name": "NVIDIA L40S",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 48,
+      "bandwidthGbs": 864,
+      "tdpW": 350,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA L40S",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-l4",
+      "name": "NVIDIA L4",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 300,
+      "tdpW": 72,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA L4",
+      "kakaku": null
+    },
+    {
+      "id": "nvidia-t4",
+      "name": "NVIDIA T4",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 16,
+      "bandwidthGbs": 320,
+      "tdpW": 70,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA T4",
+      "kakaku": null
+    },
+    {
+      "id": "amd-instinct-mi355x",
+      "name": "AMD Instinct MI355X",
+      "vendor": "amd",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 288,
+      "bandwidthGbs": 8000,
+      "tdpW": 1400,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "AMD Instinct MI355X",
+      "kakaku": null
+    },
+    {
+      "id": "amd-instinct-mi325x",
+      "name": "AMD Instinct MI325X",
+      "vendor": "amd",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 256,
+      "bandwidthGbs": 6000,
+      "tdpW": 1000,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "AMD Instinct MI325X",
+      "kakaku": null
+    },
+    {
+      "id": "amd-instinct-mi300x",
+      "name": "AMD Instinct MI300X",
+      "vendor": "amd",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 192,
+      "bandwidthGbs": 5300,
+      "tdpW": 750,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "AMD Instinct MI300X",
+      "kakaku": null
+    },
+    {
+      "id": "amd-instinct-mi250x",
+      "name": "AMD Instinct MI250X",
+      "vendor": "amd",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 128,
+      "bandwidthGbs": 3277,
+      "tdpW": 560,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "AMD Instinct MI250X",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-6000-ada",
+      "name": "NVIDIA RTX 6000 Ada",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 48,
+      "bandwidthGbs": 960,
+      "tdpW": 300,
+      "bench": {
+        "ts": 31500,
+        "sn": 7900,
+        "pr": 22400
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 6000 Ada",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-5000-ada",
+      "name": "NVIDIA RTX 5000 Ada",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 32,
+      "bandwidthGbs": 576,
+      "tdpW": 250,
+      "bench": {
+        "ts": 25600,
+        "sn": 6100,
+        "pr": 16800
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 5000 Ada",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-a6000",
+      "name": "NVIDIA RTX A6000",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 48,
+      "bandwidthGbs": 768,
+      "tdpW": 300,
+      "bench": {
+        "ts": 19400,
+        "sn": 4200,
+        "pr": 12600
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX A6000",
       "kakaku": null
     }
   ]

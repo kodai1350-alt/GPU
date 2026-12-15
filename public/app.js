@@ -263,19 +263,21 @@ function getFilteredRows() {
   const computed = state.catalog.map(computeGpuRow);
 
   const SERIES_BY_VENDOR = {
-    nvidia: new Set(['rtx50', 'rtx40', 'rtx30', 'rtx20', 'gtx16', 'gtx10', 'gtx900', 'gtx700', 'nv_old']),
-    amd: new Set(['rx9000', 'rx7000', 'rx6000', 'rx5000', 'rxvega', 'rx500', 'rx400', 'r9_r7', 'hd_old']),
-    intel: new Set(['arc'])
+    nvidia: new Set(['rtx50', 'rtx40', 'rtx30', 'rtx20', 'gtx16', 'gtx10', 'gtx900', 'gtx700', 'nv_old', 'pro', 'dc']),
+    amd: new Set(['rx9000', 'rx7000', 'rx6000', 'rx5000', 'rxvega', 'rx500', 'rx400', 'r9_r7', 'hd_old', 'pro', 'dc']),
+    intel: new Set(['arc', 'pro'])
   };
+  const SHARED_SERIES = new Set(['pro', 'dc']);
 
   const matchesFilter = (row) => {
     const g = row.gpu;
 
-    // Manufacturer & Series filter (supports vendor-only, series-only, or combined)
+    // Manufacturer & Series filter (supports vendor-only, series-only, or combined; intersects on shared PRO/DC series)
     if (state.selectedVendors.size > 0 || state.selectedSeries.size > 0) {
       const inSeries = state.selectedSeries.has(g.series);
       const inVendor = state.selectedVendors.has(g.vendor);
       if (state.selectedVendors.size > 0 && state.selectedSeries.size > 0) {
+        if (inSeries && SHARED_SERIES.has(g.series) && !inVendor) return false;
         const vendorSeries = SERIES_BY_VENDOR[g.vendor];
         const vendorHasSeriesPicked = vendorSeries && [...state.selectedSeries].some((s) => vendorSeries.has(s));
         const matchByVendor = inVendor && (!vendorHasSeriesPicked || inSeries);
