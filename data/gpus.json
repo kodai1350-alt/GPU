@@ -1,6 +1,6 @@
 {
-  "updatedCatalogAt": "2026-12-15",
-  "count": 197,
+  "updatedCatalogAt": "2026-12-16",
+  "count": 290,
   "gpus": [
     {
       "id": "rtx-5090",
@@ -22,6 +22,24 @@
         "param": "pdf_Spec103",
         "val": "500"
       }
+    },
+    {
+      "id": "rtx-5090-d",
+      "name": "GeForce RTX 5090 D",
+      "vendor": "nvidia",
+      "series": "rtx50",
+      "tier": "main",
+      "vramGb": 32,
+      "bandwidthGbs": 1792,
+      "tdpW": 575,
+      "bench": {
+        "ts": 46500,
+        "sn": 14200,
+        "pr": 35800
+      },
+      "refPriceYen": null,
+      "searchQuery": "GeForce RTX 5090 D",
+      "kakaku": null
     },
     {
       "id": "rtx-pro-6000-blackwell",
@@ -81,6 +99,24 @@
       "kakaku": null
     },
     {
+      "id": "rtx-4090-d",
+      "name": "GeForce RTX 4090 D",
+      "vendor": "nvidia",
+      "series": "rtx40",
+      "tier": "main",
+      "vramGb": 24,
+      "bandwidthGbs": 1008,
+      "tdpW": 425,
+      "bench": {
+        "ts": 33500,
+        "sn": 8900,
+        "pr": 24200
+      },
+      "refPriceYen": null,
+      "searchQuery": "GeForce RTX 4090 D",
+      "kakaku": null
+    },
+    {
       "id": "rtx-5080",
       "name": "GeForce RTX 5080",
       "vendor": "nvidia",
@@ -100,6 +136,24 @@
         "param": "pdf_Spec103",
         "val": "499"
       }
+    },
+    {
+      "id": "rtx-6000-ada",
+      "name": "NVIDIA RTX 6000 Ada",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 48,
+      "bandwidthGbs": 960,
+      "tdpW": 300,
+      "bench": {
+        "ts": 31500,
+        "sn": 7900,
+        "pr": 22400
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 6000 Ada",
+      "kakaku": null
     },
     {
       "id": "rtx-pro-6000-blackwell-max-q",
@@ -285,6 +339,42 @@
       }
     },
     {
+      "id": "pro-w7900",
+      "name": "Radeon PRO W7900",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 48,
+      "bandwidthGbs": 864,
+      "tdpW": 295,
+      "bench": {
+        "ts": 25800,
+        "sn": 6100,
+        "pr": 14200
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W7900",
+      "kakaku": null
+    },
+    {
+      "id": "rtx-5000-ada",
+      "name": "NVIDIA RTX 5000 Ada",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 32,
+      "bandwidthGbs": 576,
+      "tdpW": 250,
+      "bench": {
+        "ts": 25600,
+        "sn": 6100,
+        "pr": 16800
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX 5000 Ada",
+      "kakaku": null
+    },
+    {
       "id": "rtx-4070-ti-super",
       "name": "GeForce RTX 4070 Ti SUPER",
       "vendor": "nvidia",
@@ -432,6 +522,24 @@
       }
     },
     {
+      "id": "pro-w7800",
+      "name": "Radeon PRO W7800",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 32,
+      "bandwidthGbs": 576,
+      "tdpW": 260,
+      "bench": {
+        "ts": 21200,
+        "sn": 4900,
+        "pr": 11200
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W7800",
+      "kakaku": null
+    },
+    {
       "id": "rtx-4070-super",
       "name": "GeForce RTX 4070 SUPER",
       "vendor": "nvidia",
@@ -472,6 +580,24 @@
         "param": "pdf_Spec112",
         "val": "88"
       }
+    },
+    {
+      "id": "nv-rtx-4500-ada",
+      "name": "NVIDIA RTX 4500 Ada",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 432,
+      "tdpW": 210,
+      "bench": {
+        "ts": 20500,
+        "sn": 4900,
+        "pr": 13500
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX 4500 Ada",
+      "kakaku": null
     },
     {
       "id": "rx-7800-xt",
@@ -573,6 +699,24 @@
       }
     },
     {
+      "id": "rtx-a6000",
+      "name": "NVIDIA RTX A6000",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 48,
+      "bandwidthGbs": 768,
+      "tdpW": 300,
+      "bench": {
+        "ts": 19400,
+        "sn": 4200,
+        "pr": 12600
+      },
+      "refPriceYen": null,
+      "searchQuery": "RTX A6000",
+      "kakaku": null
+    },
+    {
       "id": "rx-6800-xt",
       "name": "Radeon RX 6800 XT",
       "vendor": "amd",
@@ -655,6 +799,24 @@
       }
     },
     {
+      "id": "nv-rtx-a5500",
+      "name": "NVIDIA RTX A5500",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 768,
+      "tdpW": 230,
+      "bench": {
+        "ts": 17800,
+        "sn": 3900,
+        "pr": 11500
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX A5500",
+      "kakaku": null
+    },
+    {
       "id": "rtx-3080-10gb",
       "name": "GeForce RTX 3080 10GB",
       "vendor": "nvidia",
@@ -698,6 +860,24 @@
       }
     },
     {
+      "id": "nv-rtx-a5000",
+      "name": "NVIDIA RTX A5000",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 768,
+      "tdpW": 230,
+      "bench": {
+        "ts": 16800,
+        "sn": 3650,
+        "pr": 10900
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX A5000",
+      "kakaku": null
+    },
+    {
       "id": "rx-9060-xt-16gb",
       "name": "Radeon RX 9060 XT 16GB",
       "vendor": "amd",
@@ -718,6 +898,24 @@
         "val": "108",
         "vramGb": 16
       }
+    },
+    {
+      "id": "nv-rtx-4000-ada",
+      "name": "NVIDIA RTX 4000 Ada",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 20,
+      "bandwidthGbs": 360,
+      "tdpW": 130,
+      "bench": {
+        "ts": 16500,
+        "sn": 3800,
+        "pr": 10600
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX 4000 Ada",
+      "kakaku": null
     },
     {
       "id": "rx-9060-xt-8gb",
@@ -785,6 +983,24 @@
       }
     },
     {
+      "id": "pro-w7700",
+      "name": "Radeon PRO W7700",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 16,
+      "bandwidthGbs": 576,
+      "tdpW": 190,
+      "bench": {
+        "ts": 15800,
+        "sn": 3600,
+        "pr": 8100
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W7700",
+      "kakaku": null
+    },
+    {
       "id": "rtx-5060-ti-8gb",
       "name": "GeForce RTX 5060 Ti 8GB",
       "vendor": "nvidia",
@@ -840,6 +1056,24 @@
       },
       "refPriceYen": 321000,
       "searchQuery": "Arc PRO B65",
+      "kakaku": null
+    },
+    {
+      "id": "nv-rtx-a4500",
+      "name": "NVIDIA RTX A4500",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 20,
+      "bandwidthGbs": 640,
+      "tdpW": 200,
+      "bench": {
+        "ts": 14900,
+        "sn": 3200,
+        "pr": 9400
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX A4500",
       "kakaku": null
     },
     {
@@ -906,6 +1140,24 @@
       }
     },
     {
+      "id": "quadro-rtx-8000",
+      "name": "Quadro RTX 8000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 48,
+      "bandwidthGbs": 672,
+      "tdpW": 295,
+      "bench": {
+        "ts": 14300,
+        "sn": 3500,
+        "pr": 9100
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro RTX 8000",
+      "kakaku": null
+    },
+    {
       "id": "rx-9060",
       "name": "Radeon RX 9060",
       "vendor": "amd",
@@ -921,6 +1173,42 @@
       },
       "refPriceYen": null,
       "searchQuery": "RX 9060",
+      "kakaku": null
+    },
+    {
+      "id": "pro-w6800",
+      "name": "Radeon PRO W6800",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 32,
+      "bandwidthGbs": 512,
+      "tdpW": 250,
+      "bench": {
+        "ts": 14200,
+        "sn": 3100,
+        "pr": 7600
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W6800",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-rtx-6000",
+      "name": "Quadro RTX 6000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 672,
+      "tdpW": 295,
+      "bench": {
+        "ts": 14100,
+        "sn": 3450,
+        "pr": 9000
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro RTX 6000",
       "kakaku": null
     },
     {
@@ -1171,6 +1459,24 @@
       }
     },
     {
+      "id": "nv-rtx-4000-sff-ada",
+      "name": "NVIDIA RTX 4000 SFF Ada",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 20,
+      "bandwidthGbs": 280,
+      "tdpW": 70,
+      "bench": {
+        "ts": 12600,
+        "sn": 2900,
+        "pr": 8200
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX 4000 SFF Ada",
+      "kakaku": null
+    },
+    {
       "id": "arc-a750",
       "name": "Arc A750",
       "vendor": "intel",
@@ -1213,6 +1519,24 @@
       }
     },
     {
+      "id": "quadro-gv100",
+      "name": "Quadro GV100",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 32,
+      "bandwidthGbs": 870,
+      "tdpW": 250,
+      "bench": {
+        "ts": 11900,
+        "sn": 3100,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro GV100",
+      "kakaku": null
+    },
+    {
       "id": "rtx-3060-ti",
       "name": "GeForce RTX 3060 Ti",
       "vendor": "nvidia",
@@ -1232,6 +1556,24 @@
         "param": "pdf_Spec103",
         "val": "482"
       }
+    },
+    {
+      "id": "nv-rtx-a4000",
+      "name": "NVIDIA RTX A4000",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 16,
+      "bandwidthGbs": 448,
+      "tdpW": 140,
+      "bench": {
+        "ts": 11800,
+        "sn": 2600,
+        "pr": 7300
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX A4000",
+      "kakaku": null
     },
     {
       "id": "rtx-2080-super",
@@ -1352,6 +1694,24 @@
         "param": "pdf_Spec112",
         "val": "100"
       }
+    },
+    {
+      "id": "quadro-rtx-5000",
+      "name": "Quadro RTX 5000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 16,
+      "bandwidthGbs": 448,
+      "tdpW": 265,
+      "bench": {
+        "ts": 10800,
+        "sn": 2500,
+        "pr": 6500
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro RTX 5000",
+      "kakaku": null
     },
     {
       "id": "rtx-pro-2000-blackwell",
@@ -1537,6 +1897,24 @@
       }
     },
     {
+      "id": "pro-w7600",
+      "name": "Radeon PRO W7600",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 288,
+      "tdpW": 130,
+      "bench": {
+        "ts": 9500,
+        "sn": 2100,
+        "pr": 4700
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W7600",
+      "kakaku": null
+    },
+    {
       "id": "rx-5700-xt",
       "name": "Radeon RX 5700 XT",
       "vendor": "amd",
@@ -1556,6 +1934,24 @@
         "param": "pdf_Spec112",
         "val": "82"
       }
+    },
+    {
+      "id": "quadro-p6000",
+      "name": "Quadro P6000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 432,
+      "tdpW": 250,
+      "bench": {
+        "ts": 9200,
+        "sn": 2050,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro P6000",
+      "kakaku": null
     },
     {
       "id": "rtx-2070",
@@ -1664,6 +2060,24 @@
       }
     },
     {
+      "id": "nv-rtx-2000-ada",
+      "name": "NVIDIA RTX 2000 Ada",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 16,
+      "bandwidthGbs": 224,
+      "tdpW": 70,
+      "bench": {
+        "ts": 8600,
+        "sn": 1950,
+        "pr": 5200
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX 2000 Ada",
+      "kakaku": null
+    },
+    {
       "id": "rx-5700",
       "name": "Radeon RX 5700",
       "vendor": "amd",
@@ -1679,6 +2093,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "RX 5700",
+      "kakaku": null
+    },
+    {
+      "id": "arc-pro-a60",
+      "name": "Arc Pro A60",
+      "vendor": "intel",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 12,
+      "bandwidthGbs": 384,
+      "tdpW": 130,
+      "bench": {
+        "ts": 8200,
+        "sn": 1800,
+        "pr": 4500
+      },
+      "refPriceYen": null,
+      "searchQuery": "Arc Pro A60",
       "kakaku": null
     },
     {
@@ -1701,6 +2133,24 @@
         "param": "pdf_Spec112",
         "val": "91"
       }
+    },
+    {
+      "id": "quadro-rtx-4000",
+      "name": "Quadro RTX 4000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 416,
+      "tdpW": 160,
+      "bench": {
+        "ts": 8000,
+        "sn": 1850,
+        "pr": 4700
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro RTX 4000",
+      "kakaku": null
     },
     {
       "id": "rtx-2060-12gb",
@@ -1736,6 +2186,24 @@
       },
       "refPriceYen": 146800,
       "searchQuery": "Arc PRO B50",
+      "kakaku": null
+    },
+    {
+      "id": "pro-w5700",
+      "name": "Radeon PRO W5700",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 448,
+      "tdpW": 205,
+      "bench": {
+        "ts": 7800,
+        "sn": 1650,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W5700",
       "kakaku": null
     },
     {
@@ -1793,6 +2261,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "RX 5600 XT(14Gbps)",
+      "kakaku": null
+    },
+    {
+      "id": "pro-w6600",
+      "name": "Radeon PRO W6600",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 224,
+      "tdpW": 130,
+      "bench": {
+        "ts": 7400,
+        "sn": 1550,
+        "pr": 3400
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W6600",
       "kakaku": null
     },
     {
@@ -1917,6 +2403,24 @@
       }
     },
     {
+      "id": "quadro-p5000",
+      "name": "Quadro P5000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 16,
+      "bandwidthGbs": 288,
+      "tdpW": 180,
+      "bench": {
+        "ts": 6600,
+        "sn": 1450,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro P5000",
+      "kakaku": null
+    },
+    {
       "id": "gtx-1660-ti",
       "name": "GeForce GTX 1660 Ti",
       "vendor": "nvidia",
@@ -1936,6 +2440,42 @@
         "param": "pdf_Spec103",
         "val": "471"
       }
+    },
+    {
+      "id": "pro-wx-9100",
+      "name": "Radeon PRO WX 9100",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 16,
+      "bandwidthGbs": 484,
+      "tdpW": 230,
+      "bench": {
+        "ts": 6400,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO WX 9100",
+      "kakaku": null
+    },
+    {
+      "id": "pro-w7500",
+      "name": "Radeon PRO W7500",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 173,
+      "tdpW": 70,
+      "bench": {
+        "ts": 6400,
+        "sn": 1400,
+        "pr": 3100
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W7500",
+      "kakaku": null
     },
     {
       "id": "rtx-3050-8gb",
@@ -1981,6 +2521,24 @@
       }
     },
     {
+      "id": "nv-rtx-a2000-12gb",
+      "name": "NVIDIA RTX A2000 12GB",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 12,
+      "bandwidthGbs": 288,
+      "tdpW": 70,
+      "bench": {
+        "ts": 6100,
+        "sn": 1350,
+        "pr": 3700
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX A2000 12GB",
+      "kakaku": null
+    },
+    {
       "id": "gtx-1070",
       "name": "GeForce GTX 1070",
       "vendor": "nvidia",
@@ -2000,6 +2558,42 @@
         "param": "pdf_Spec103",
         "val": "421"
       }
+    },
+    {
+      "id": "nv-rtx-a2000-6gb",
+      "name": "NVIDIA RTX A2000 6GB",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 6,
+      "bandwidthGbs": 288,
+      "tdpW": 70,
+      "bench": {
+        "ts": 5950,
+        "sn": 1300,
+        "pr": 3550
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX A2000 6GB",
+      "kakaku": null
+    },
+    {
+      "id": "pro-wx-8200",
+      "name": "Radeon PRO WX 8200",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 512,
+      "tdpW": 230,
+      "bench": {
+        "ts": 5900,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO WX 8200",
+      "kakaku": null
     },
     {
       "id": "gtx-titan-x",
@@ -2059,6 +2653,24 @@
       }
     },
     {
+      "id": "quadro-m6000-24gb",
+      "name": "Quadro M6000 24GB",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 24,
+      "bandwidthGbs": 317,
+      "tdpW": 250,
+      "bench": {
+        "ts": 5300,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro M6000 24GB",
+      "kakaku": null
+    },
+    {
       "id": "r9-fury-x",
       "name": "Radeon R9 Fury X",
       "vendor": "amd",
@@ -2074,6 +2686,60 @@
       },
       "refPriceYen": null,
       "searchQuery": "R9 Fury X",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-m6000-12gb",
+      "name": "Quadro M6000 12GB",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 12,
+      "bandwidthGbs": 317,
+      "tdpW": 250,
+      "bench": {
+        "ts": 5200,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro M6000 12GB",
+      "kakaku": null
+    },
+    {
+      "id": "rx-6500-xt-8gb",
+      "name": "Radeon RX 6500 XT 8GB",
+      "vendor": "amd",
+      "series": "rx6000",
+      "tier": "main",
+      "vramGb": 8,
+      "bandwidthGbs": 144,
+      "tdpW": 107,
+      "bench": {
+        "ts": 5150,
+        "sn": 1120,
+        "pr": 1200
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon RX 6500 XT 8GB",
+      "kakaku": null
+    },
+    {
+      "id": "pro-w5500",
+      "name": "Radeon PRO W5500",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 224,
+      "tdpW": 125,
+      "bench": {
+        "ts": 5100,
+        "sn": 1050,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W5500",
       "kakaku": null
     },
     {
@@ -2246,6 +2912,24 @@
       "kakaku": null
     },
     {
+      "id": "quadro-p4000",
+      "name": "Quadro P4000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 243,
+      "tdpW": 105,
+      "bench": {
+        "ts": 4600,
+        "sn": 1000,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro P4000",
+      "kakaku": null
+    },
+    {
       "id": "arc-a380",
       "name": "Arc A380",
       "vendor": "intel",
@@ -2348,6 +3032,60 @@
       }
     },
     {
+      "id": "nv-rtx-a1000",
+      "name": "NVIDIA RTX A1000",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 192,
+      "tdpW": 50,
+      "bench": {
+        "ts": 4200,
+        "sn": 900,
+        "pr": 2300
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX A1000",
+      "kakaku": null
+    },
+    {
+      "id": "r9-390",
+      "name": "Radeon R9 390",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 8,
+      "bandwidthGbs": 384,
+      "tdpW": 275,
+      "bench": {
+        "ts": 4200,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon R9 390",
+      "kakaku": null
+    },
+    {
+      "id": "r9-290x",
+      "name": "Radeon R9 290X",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 320,
+      "tdpW": 290,
+      "bench": {
+        "ts": 4150,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon R9 290X",
+      "kakaku": null
+    },
+    {
       "id": "rx-480",
       "name": "Radeon RX 480",
       "vendor": "amd",
@@ -2363,6 +3101,42 @@
       },
       "refPriceYen": null,
       "searchQuery": "RX 480",
+      "kakaku": null
+    },
+    {
+      "id": "arc-pro-a50",
+      "name": "Arc Pro A50",
+      "vendor": "intel",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 6,
+      "bandwidthGbs": 192,
+      "tdpW": 75,
+      "bench": {
+        "ts": 4100,
+        "sn": null,
+        "pr": 1900
+      },
+      "refPriceYen": null,
+      "searchQuery": "Arc Pro A50",
+      "kakaku": null
+    },
+    {
+      "id": "rx-570-4gb",
+      "name": "Radeon RX 570 4GB",
+      "vendor": "amd",
+      "series": "rx500",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 224,
+      "tdpW": 150,
+      "bench": {
+        "ts": 4050,
+        "sn": 860,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon RX 570 4GB",
       "kakaku": null
     },
     {
@@ -2405,6 +3179,42 @@
       }
     },
     {
+      "id": "quadro-m5000",
+      "name": "Quadro M5000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 211,
+      "tdpW": 150,
+      "bench": {
+        "ts": 3800,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro M5000",
+      "kakaku": null
+    },
+    {
+      "id": "r9-290",
+      "name": "Radeon R9 290",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 320,
+      "tdpW": 275,
+      "bench": {
+        "ts": 3800,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon R9 290",
+      "kakaku": null
+    },
+    {
       "id": "gtx-1650-gddr6",
       "name": "GeForce GTX 1650 GDDR6",
       "vendor": "nvidia",
@@ -2423,6 +3233,24 @@
       "kakaku": null
     },
     {
+      "id": "arc-pro-a40",
+      "name": "Arc Pro A40",
+      "vendor": "intel",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 6,
+      "bandwidthGbs": 192,
+      "tdpW": 50,
+      "bench": {
+        "ts": 3700,
+        "sn": null,
+        "pr": 1700
+      },
+      "refPriceYen": null,
+      "searchQuery": "Arc Pro A40",
+      "kakaku": null
+    },
+    {
       "id": "rx-470",
       "name": "Radeon RX 470",
       "vendor": "amd",
@@ -2438,6 +3266,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "RX 470",
+      "kakaku": null
+    },
+    {
+      "id": "pro-wx-7100",
+      "name": "Radeon PRO WX 7100",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 224,
+      "tdpW": 130,
+      "bench": {
+        "ts": 3650,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO WX 7100",
       "kakaku": null
     },
     {
@@ -2483,6 +3329,24 @@
       }
     },
     {
+      "id": "quadro-p2200",
+      "name": "Quadro P2200",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 5,
+      "bandwidthGbs": 200,
+      "tdpW": 75,
+      "bench": {
+        "ts": 3600,
+        "sn": 750,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro P2200",
+      "kakaku": null
+    },
+    {
       "id": "gtx-1650-gddr5",
       "name": "GeForce GTX 1650 GDDR5",
       "vendor": "nvidia",
@@ -2519,6 +3383,24 @@
       "kakaku": null
     },
     {
+      "id": "pro-w6400",
+      "name": "Radeon PRO W6400",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 128,
+      "tdpW": 50,
+      "bench": {
+        "ts": 3300,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO W6400",
+      "kakaku": null
+    },
+    {
       "id": "arc-a310",
       "name": "Arc A310",
       "vendor": "intel",
@@ -2538,6 +3420,60 @@
         "param": "pdf_Spec116",
         "val": "5"
       }
+    },
+    {
+      "id": "quadro-m4000",
+      "name": "Quadro M4000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 192,
+      "tdpW": 120,
+      "bench": {
+        "ts": 3150,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro M4000",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-k6000",
+      "name": "Quadro K6000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 12,
+      "bandwidthGbs": 288,
+      "tdpW": 225,
+      "bench": {
+        "ts": 3100,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K6000",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-p2000",
+      "name": "Quadro P2000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 5,
+      "bandwidthGbs": 140,
+      "tdpW": 75,
+      "bench": {
+        "ts": 3100,
+        "sn": 650,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro P2000",
+      "kakaku": null
     },
     {
       "id": "r9-380x",
@@ -2594,6 +3530,114 @@
       "kakaku": null
     },
     {
+      "id": "nv-t1000-8gb",
+      "name": "NVIDIA T1000 8GB",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 160,
+      "tdpW": 50,
+      "bench": {
+        "ts": 2850,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA T1000 8GB",
+      "kakaku": null
+    },
+    {
+      "id": "pro-wx-5100",
+      "name": "Radeon PRO WX 5100",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 160,
+      "tdpW": 75,
+      "bench": {
+        "ts": 2800,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO WX 5100",
+      "kakaku": null
+    },
+    {
+      "id": "nv-t1000-4gb",
+      "name": "NVIDIA T1000 4GB",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 160,
+      "tdpW": 50,
+      "bench": {
+        "ts": 2800,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA T1000 4GB",
+      "kakaku": null
+    },
+    {
+      "id": "r9-280x",
+      "name": "Radeon R9 280X",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 3,
+      "bandwidthGbs": 288,
+      "tdpW": 250,
+      "bench": {
+        "ts": 2750,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon R9 280X",
+      "kakaku": null
+    },
+    {
+      "id": "r9-380",
+      "name": "Radeon R9 380",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 182,
+      "tdpW": 190,
+      "bench": {
+        "ts": 2700,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon R9 380",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-k5200",
+      "name": "Quadro K5200",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 8,
+      "bandwidthGbs": 192,
+      "tdpW": 150,
+      "bench": {
+        "ts": 2450,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K5200",
+      "kakaku": null
+    },
+    {
       "id": "gtx-1050-ti",
       "name": "GeForce GTX 1050 Ti",
       "vendor": "nvidia",
@@ -2613,6 +3657,24 @@
         "param": "pdf_Spec103",
         "val": "427"
       }
+    },
+    {
+      "id": "hd-7950",
+      "name": "Radeon HD 7950",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 3,
+      "bandwidthGbs": 240,
+      "tdpW": 200,
+      "bench": {
+        "ts": 2350,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon HD 7950",
+      "kakaku": null
     },
     {
       "id": "hd-7970",
@@ -2648,6 +3710,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 960",
+      "kakaku": null
+    },
+    {
+      "id": "nv-t600",
+      "name": "NVIDIA T600",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 160,
+      "tdpW": 40,
+      "bench": {
+        "ts": 2150,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA T600",
       "kakaku": null
     },
     {
@@ -2687,6 +3767,24 @@
       "kakaku": null
     },
     {
+      "id": "r9-270x",
+      "name": "Radeon R9 270X",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 179,
+      "tdpW": 180,
+      "bench": {
+        "ts": 2050,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon R9 270X",
+      "kakaku": null
+    },
+    {
       "id": "gtx-680",
       "name": "GeForce GTX 680",
       "vendor": "nvidia",
@@ -2702,6 +3800,60 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 680",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-p1000",
+      "name": "Quadro P1000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 82,
+      "tdpW": 47,
+      "bench": {
+        "ts": 1950,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro P1000",
+      "kakaku": null
+    },
+    {
+      "id": "nv-rtx-a400",
+      "name": "NVIDIA RTX A400",
+      "vendor": "nvidia",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 96,
+      "tdpW": 50,
+      "bench": {
+        "ts": 1950,
+        "sn": null,
+        "pr": 950
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA RTX A400",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-670",
+      "name": "GeForce GTX 670",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 192,
+      "tdpW": 170,
+      "bench": {
+        "ts": 1950,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GeForce GTX 670",
       "kakaku": null
     },
     {
@@ -2777,6 +3929,24 @@
       "kakaku": null
     },
     {
+      "id": "hd-7870",
+      "name": "Radeon HD 7870",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 154,
+      "tdpW": 175,
+      "bench": {
+        "ts": 1850,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon HD 7870",
+      "kakaku": null
+    },
+    {
       "id": "rx-460",
       "name": "Radeon RX 460",
       "vendor": "amd",
@@ -2792,6 +3962,42 @@
       },
       "refPriceYen": null,
       "searchQuery": "RX 460",
+      "kakaku": null
+    },
+    {
+      "id": "pro-wx-4100",
+      "name": "Radeon PRO WX 4100",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 96,
+      "tdpW": 50,
+      "bench": {
+        "ts": 1750,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO WX 4100",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-660-ti",
+      "name": "GeForce GTX 660 Ti",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 144,
+      "tdpW": 150,
+      "bench": {
+        "ts": 1720,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GeForce GTX 660 Ti",
       "kakaku": null
     },
     {
@@ -2813,6 +4019,42 @@
       "kakaku": null
     },
     {
+      "id": "quadro-m2000",
+      "name": "Quadro M2000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 106,
+      "tdpW": 75,
+      "bench": {
+        "ts": 1650,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro M2000",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-k4200",
+      "name": "Quadro K4200",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 173,
+      "tdpW": 108,
+      "bench": {
+        "ts": 1650,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K4200",
+      "kakaku": null
+    },
+    {
       "id": "r9-270",
       "name": "Radeon R9 270",
       "vendor": "amd",
@@ -2828,6 +4070,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "R9 270",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-k5000",
+      "name": "Quadro K5000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 173,
+      "tdpW": 122,
+      "bench": {
+        "ts": 1600,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K5000",
       "kakaku": null
     },
     {
@@ -2849,6 +4109,60 @@
       "kakaku": null
     },
     {
+      "id": "hd-7850",
+      "name": "Radeon HD 7850",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 154,
+      "tdpW": 130,
+      "bench": {
+        "ts": 1480,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon HD 7850",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-p620",
+      "name": "Quadro P620",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 2,
+      "bandwidthGbs": 80,
+      "tdpW": 40,
+      "bench": {
+        "ts": 1450,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro P620",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-580",
+      "name": "GeForce GTX 580",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1.5,
+      "bandwidthGbs": 192,
+      "tdpW": 244,
+      "bench": {
+        "ts": 1420,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GeForce GTX 580",
+      "kakaku": null
+    },
+    {
       "id": "r7-360",
       "name": "Radeon R7 360",
       "vendor": "amd",
@@ -2864,6 +4178,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "R7 360",
+      "kakaku": null
+    },
+    {
+      "id": "nv-t400-4gb",
+      "name": "NVIDIA T400 4GB",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 80,
+      "tdpW": 30,
+      "bench": {
+        "ts": 1350,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA T400 4GB",
       "kakaku": null
     },
     {
@@ -2885,6 +4217,24 @@
       "kakaku": null
     },
     {
+      "id": "nv-t400-2gb",
+      "name": "NVIDIA T400 2GB",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 2,
+      "bandwidthGbs": 80,
+      "tdpW": 30,
+      "bench": {
+        "ts": 1300,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA T400 2GB",
+      "kakaku": null
+    },
+    {
       "id": "gtx-750-ti",
       "name": "GeForce GTX 750 Ti",
       "vendor": "nvidia",
@@ -2900,6 +4250,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 750 Ti",
+      "kakaku": null
+    },
+    {
+      "id": "rx-550-4gb",
+      "name": "Radeon RX 550 4GB",
+      "vendor": "amd",
+      "series": "rx500",
+      "tier": "legacy",
+      "vramGb": 4,
+      "bandwidthGbs": 112,
+      "tdpW": 50,
+      "bench": {
+        "ts": 1220,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon RX 550 4GB",
       "kakaku": null
     },
     {
@@ -2924,6 +4292,78 @@
       }
     },
     {
+      "id": "gtx-750",
+      "name": "GeForce GTX 750",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 80,
+      "tdpW": 55,
+      "bench": {
+        "ts": 1180,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GeForce GTX 750",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-k2200",
+      "name": "Quadro K2200",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 80,
+      "tdpW": 68,
+      "bench": {
+        "ts": 1150,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K2200",
+      "kakaku": null
+    },
+    {
+      "id": "pro-wx-3200",
+      "name": "Radeon PRO WX 3200",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 96,
+      "tdpW": 50,
+      "bench": {
+        "ts": 1150,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO WX 3200",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-p600",
+      "name": "Quadro P600",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 2,
+      "bandwidthGbs": 64,
+      "tdpW": 40,
+      "bench": {
+        "ts": 1150,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro P600",
+      "kakaku": null
+    },
+    {
       "id": "gt-1030",
       "name": "GeForce GT 1030",
       "vendor": "nvidia",
@@ -2945,6 +4385,60 @@
       }
     },
     {
+      "id": "quadro-k1200",
+      "name": "Quadro K1200",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 4,
+      "bandwidthGbs": 80,
+      "tdpW": 45,
+      "bench": {
+        "ts": 1050,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K1200",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-k4000",
+      "name": "Quadro K4000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 3,
+      "bandwidthGbs": 134,
+      "tdpW": 80,
+      "bench": {
+        "ts": 1050,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K4000",
+      "kakaku": null
+    },
+    {
+      "id": "gtx-560",
+      "name": "GeForce GTX 560",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 128,
+      "tdpW": 150,
+      "bench": {
+        "ts": 950,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GeForce GTX 560",
+      "kakaku": null
+    },
+    {
       "id": "gtx-650-ti",
       "name": "GeForce GTX 650 Ti",
       "vendor": "nvidia",
@@ -2963,21 +4457,39 @@
       "kakaku": null
     },
     {
-      "id": "hd-6850",
-      "name": "Radeon HD 6850",
-      "vendor": "amd",
-      "series": "hd_old",
-      "tier": "legacy",
-      "vramGb": 1,
-      "bandwidthGbs": 128,
-      "tdpW": 127,
+      "id": "quadro-p400",
+      "name": "Quadro P400",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 2,
+      "bandwidthGbs": 32,
+      "tdpW": 30,
       "bench": {
-        "ts": null,
+        "ts": 780,
         "sn": null,
         "pr": null
       },
       "refPriceYen": null,
-      "searchQuery": "HD 6850",
+      "searchQuery": "Quadro P400",
+      "kakaku": null
+    },
+    {
+      "id": "pro-wx-2100",
+      "name": "Radeon PRO WX 2100",
+      "vendor": "amd",
+      "series": "pro",
+      "tier": "pro",
+      "vramGb": 2,
+      "bandwidthGbs": 48,
+      "tdpW": 35,
+      "bench": {
+        "ts": 750,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Radeon PRO WX 2100",
       "kakaku": null
     },
     {
@@ -2996,6 +4508,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "GTX 480",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-k2000",
+      "name": "Quadro K2000",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 2,
+      "bandwidthGbs": 64,
+      "tdpW": 51,
+      "bench": {
+        "ts": 680,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K2000",
       "kakaku": null
     },
     {
@@ -3032,6 +4562,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "GT 1030(DDR4)",
+      "kakaku": null
+    },
+    {
+      "id": "quadro-k620",
+      "name": "Quadro K620",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 2,
+      "bandwidthGbs": 29,
+      "tdpW": 45,
+      "bench": {
+        "ts": 620,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K620",
       "kakaku": null
     },
     {
@@ -3182,6 +4730,24 @@
       }
     },
     {
+      "id": "quadro-k420",
+      "name": "Quadro K420",
+      "vendor": "nvidia",
+      "series": "quadro",
+      "tier": "pro",
+      "vramGb": 2,
+      "bandwidthGbs": 29,
+      "tdpW": 41,
+      "bench": {
+        "ts": 340,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "Quadro K420",
+      "kakaku": null
+    },
+    {
       "id": "gt730-gddr3",
       "name": "GeForce GT730(GDDR3)",
       "vendor": "nvidia",
@@ -3221,24 +4787,6 @@
       "kakaku": null
     },
     {
-      "id": "hd-5770",
-      "name": "Radeon HD 5770",
-      "vendor": "amd",
-      "series": "hd_old",
-      "tier": "legacy",
-      "vramGb": 1,
-      "bandwidthGbs": 76.8,
-      "tdpW": 108,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "HD 5770",
-      "kakaku": null
-    },
-    {
       "id": "gts-450",
       "name": "GeForce GTS 450",
       "vendor": "nvidia",
@@ -3257,42 +4805,6 @@
       "kakaku": null
     },
     {
-      "id": "hd-6670",
-      "name": "Radeon HD 6670",
-      "vendor": "amd",
-      "series": "hd_old",
-      "tier": "legacy",
-      "vramGb": 1,
-      "bandwidthGbs": 64,
-      "tdpW": 66,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "HD 6670",
-      "kakaku": null
-    },
-    {
-      "id": "hd-5670",
-      "name": "Radeon HD 5670",
-      "vendor": "amd",
-      "series": "hd_old",
-      "tier": "legacy",
-      "vramGb": 1,
-      "bandwidthGbs": 64,
-      "tdpW": 64,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "HD 5670",
-      "kakaku": null
-    },
-    {
       "id": "gt-440",
       "name": "GeForce GT 440",
       "vendor": "nvidia",
@@ -3308,117 +4820,6 @@
       },
       "refPriceYen": null,
       "searchQuery": "GT 440",
-      "kakaku": null
-    },
-    {
-      "id": "gts-250",
-      "name": "GeForce GTS 250",
-      "vendor": "nvidia",
-      "series": "nv_old",
-      "tier": "legacy",
-      "vramGb": 1,
-      "bandwidthGbs": null,
-      "tdpW": null,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "GTS 250",
-      "kakaku": null
-    },
-    {
-      "id": "9800-gt",
-      "name": "GeForce 9800 GT",
-      "vendor": "nvidia",
-      "series": "nv_old",
-      "tier": "legacy",
-      "vramGb": 0.5,
-      "bandwidthGbs": null,
-      "tdpW": null,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "9800 GT",
-      "kakaku": null
-    },
-    {
-      "id": "9600-gt",
-      "name": "GeForce 9600 GT",
-      "vendor": "nvidia",
-      "series": "nv_old",
-      "tier": "legacy",
-      "vramGb": 0.5,
-      "bandwidthGbs": null,
-      "tdpW": null,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "9600 GT",
-      "kakaku": null
-    },
-    {
-      "id": "gt-710",
-      "name": "GeForce GT 710",
-      "vendor": "nvidia",
-      "series": "gtx700",
-      "tier": "legacy",
-      "vramGb": 2,
-      "bandwidthGbs": 14.4,
-      "tdpW": 19,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "GT 710",
-      "kakaku": {
-        "param": "pdf_Spec103",
-        "val": "459"
-      }
-    },
-    {
-      "id": "gt-430",
-      "name": "GeForce GT 430",
-      "vendor": "nvidia",
-      "series": "nv_old",
-      "tier": "legacy",
-      "vramGb": 1,
-      "bandwidthGbs": null,
-      "tdpW": 49,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "GT 430",
-      "kakaku": null
-    },
-    {
-      "id": "r5-230",
-      "name": "Radeon R5 230",
-      "vendor": "amd",
-      "series": "r9_r7",
-      "tier": "legacy",
-      "vramGb": 1,
-      "bandwidthGbs": null,
-      "tdpW": 19,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "R5 230",
       "kakaku": null
     },
     {
@@ -3458,39 +4859,57 @@
       "kakaku": null
     },
     {
-      "id": "hd-6450",
-      "name": "Radeon HD 6450",
+      "id": "amd-instinct-mi355x",
+      "name": "AMD Instinct MI355X",
       "vendor": "amd",
-      "series": "hd_old",
-      "tier": "legacy",
-      "vramGb": 1,
-      "bandwidthGbs": null,
-      "tdpW": 27,
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 288,
+      "bandwidthGbs": 8000,
+      "tdpW": 1400,
       "bench": {
         "ts": null,
         "sn": null,
         "pr": null
       },
       "refPriceYen": null,
-      "searchQuery": "HD 6450",
+      "searchQuery": "AMD Instinct MI355X",
       "kakaku": null
     },
     {
-      "id": "hd-5450",
-      "name": "Radeon HD 5450",
-      "vendor": "amd",
-      "series": "hd_old",
-      "tier": "legacy",
-      "vramGb": 1,
-      "bandwidthGbs": null,
-      "tdpW": 19,
+      "id": "nv-b300",
+      "name": "NVIDIA B300",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "dc",
+      "vramGb": 288,
+      "bandwidthGbs": 8000,
+      "tdpW": 1400,
       "bench": {
         "ts": null,
         "sn": null,
         "pr": null
       },
       "refPriceYen": null,
-      "searchQuery": "HD 5450",
+      "searchQuery": "NVIDIA B300",
+      "kakaku": null
+    },
+    {
+      "id": "amd-instinct-mi325x",
+      "name": "AMD Instinct MI325X",
+      "vendor": "amd",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 256,
+      "bandwidthGbs": 6000,
+      "tdpW": 1000,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "AMD Instinct MI325X",
       "kakaku": null
     },
     {
@@ -3530,6 +4949,24 @@
       "kakaku": null
     },
     {
+      "id": "amd-instinct-mi300x",
+      "name": "AMD Instinct MI300X",
+      "vendor": "amd",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 192,
+      "bandwidthGbs": 5300,
+      "tdpW": 750,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "AMD Instinct MI300X",
+      "kakaku": null
+    },
+    {
       "id": "nvidia-h200-sxm",
       "name": "NVIDIA H200 SXM",
       "vendor": "nvidia",
@@ -3563,6 +5000,24 @@
       },
       "refPriceYen": null,
       "searchQuery": "NVIDIA H200 NVL",
+      "kakaku": null
+    },
+    {
+      "id": "amd-instinct-mi250x",
+      "name": "AMD Instinct MI250X",
+      "vendor": "amd",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 128,
+      "bandwidthGbs": 3277,
+      "tdpW": 560,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "AMD Instinct MI250X",
       "kakaku": null
     },
     {
@@ -3638,6 +5093,60 @@
       "kakaku": null
     },
     {
+      "id": "nvidia-l40s",
+      "name": "NVIDIA L40S",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "pro",
+      "vramGb": 48,
+      "bandwidthGbs": 864,
+      "tdpW": 350,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA L40S",
+      "kakaku": null
+    },
+    {
+      "id": "nv-l40",
+      "name": "NVIDIA L40",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "dc",
+      "vramGb": 48,
+      "bandwidthGbs": 864,
+      "tdpW": 300,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA L40",
+      "kakaku": null
+    },
+    {
+      "id": "nv-a40",
+      "name": "NVIDIA A40",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "dc",
+      "vramGb": 48,
+      "bandwidthGbs": 696,
+      "tdpW": 300,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA A40",
+      "kakaku": null
+    },
+    {
       "id": "nvidia-a100-40gb",
       "name": "NVIDIA A100 40GB",
       "vendor": "nvidia",
@@ -3656,21 +5165,21 @@
       "kakaku": null
     },
     {
-      "id": "nvidia-l40s",
-      "name": "NVIDIA L40S",
+      "id": "nv-v100-32gb",
+      "name": "NVIDIA V100 32GB",
       "vendor": "nvidia",
       "series": "dc",
-      "tier": "pro",
-      "vramGb": 48,
-      "bandwidthGbs": 864,
-      "tdpW": 350,
+      "tier": "dc",
+      "vramGb": 32,
+      "bandwidthGbs": 900,
+      "tdpW": 250,
       "bench": {
         "ts": null,
         "sn": null,
         "pr": null
       },
       "refPriceYen": null,
-      "searchQuery": "NVIDIA L40S",
+      "searchQuery": "NVIDIA V100 32GB",
       "kakaku": null
     },
     {
@@ -3692,6 +5201,42 @@
       "kakaku": null
     },
     {
+      "id": "nv-a30",
+      "name": "NVIDIA A30",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "dc",
+      "vramGb": 24,
+      "bandwidthGbs": 933,
+      "tdpW": 165,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA A30",
+      "kakaku": null
+    },
+    {
+      "id": "nv-a10",
+      "name": "NVIDIA A10",
+      "vendor": "nvidia",
+      "series": "dc",
+      "tier": "dc",
+      "vramGb": 24,
+      "bandwidthGbs": 600,
+      "tdpW": 150,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "NVIDIA A10",
+      "kakaku": null
+    },
+    {
       "id": "nvidia-t4",
       "name": "NVIDIA T4",
       "vendor": "nvidia",
@@ -3710,129 +5255,258 @@
       "kakaku": null
     },
     {
-      "id": "amd-instinct-mi355x",
-      "name": "AMD Instinct MI355X",
-      "vendor": "amd",
-      "series": "dc",
-      "tier": "pro",
-      "vramGb": 288,
-      "bandwidthGbs": 8000,
-      "tdpW": 1400,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "AMD Instinct MI355X",
-      "kakaku": null
-    },
-    {
-      "id": "amd-instinct-mi325x",
-      "name": "AMD Instinct MI325X",
-      "vendor": "amd",
-      "series": "dc",
-      "tier": "pro",
-      "vramGb": 256,
-      "bandwidthGbs": 6000,
-      "tdpW": 1000,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "AMD Instinct MI325X",
-      "kakaku": null
-    },
-    {
-      "id": "amd-instinct-mi300x",
-      "name": "AMD Instinct MI300X",
-      "vendor": "amd",
-      "series": "dc",
-      "tier": "pro",
-      "vramGb": 192,
-      "bandwidthGbs": 5300,
-      "tdpW": 750,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "AMD Instinct MI300X",
-      "kakaku": null
-    },
-    {
-      "id": "amd-instinct-mi250x",
-      "name": "AMD Instinct MI250X",
-      "vendor": "amd",
-      "series": "dc",
-      "tier": "pro",
-      "vramGb": 128,
-      "bandwidthGbs": 3277,
-      "tdpW": 560,
-      "bench": {
-        "ts": null,
-        "sn": null,
-        "pr": null
-      },
-      "refPriceYen": null,
-      "searchQuery": "AMD Instinct MI250X",
-      "kakaku": null
-    },
-    {
-      "id": "rtx-6000-ada",
-      "name": "NVIDIA RTX 6000 Ada",
+      "id": "nv-v100-16gb",
+      "name": "NVIDIA V100 16GB",
       "vendor": "nvidia",
-      "series": "pro",
-      "tier": "pro",
-      "vramGb": 48,
-      "bandwidthGbs": 960,
-      "tdpW": 300,
-      "bench": {
-        "ts": 31500,
-        "sn": 7900,
-        "pr": 22400
-      },
-      "refPriceYen": null,
-      "searchQuery": "RTX 6000 Ada",
-      "kakaku": null
-    },
-    {
-      "id": "rtx-5000-ada",
-      "name": "NVIDIA RTX 5000 Ada",
-      "vendor": "nvidia",
-      "series": "pro",
-      "tier": "pro",
-      "vramGb": 32,
-      "bandwidthGbs": 576,
+      "series": "dc",
+      "tier": "dc",
+      "vramGb": 16,
+      "bandwidthGbs": 900,
       "tdpW": 250,
       "bench": {
-        "ts": 25600,
-        "sn": 6100,
-        "pr": 16800
+        "ts": null,
+        "sn": null,
+        "pr": null
       },
       "refPriceYen": null,
-      "searchQuery": "RTX 5000 Ada",
+      "searchQuery": "NVIDIA V100 16GB",
       "kakaku": null
     },
     {
-      "id": "rtx-a6000",
-      "name": "NVIDIA RTX A6000",
+      "id": "nv-p100",
+      "name": "NVIDIA P100",
       "vendor": "nvidia",
-      "series": "pro",
-      "tier": "pro",
-      "vramGb": 48,
-      "bandwidthGbs": 768,
-      "tdpW": 300,
+      "series": "dc",
+      "tier": "dc",
+      "vramGb": 16,
+      "bandwidthGbs": 732,
+      "tdpW": 250,
       "bench": {
-        "ts": 19400,
-        "sn": 4200,
-        "pr": 12600
+        "ts": null,
+        "sn": null,
+        "pr": null
       },
       "refPriceYen": null,
-      "searchQuery": "RTX A6000",
+      "searchQuery": "NVIDIA P100",
+      "kakaku": null
+    },
+    {
+      "id": "gt-710",
+      "name": "GeForce GT 710",
+      "vendor": "nvidia",
+      "series": "gtx700",
+      "tier": "legacy",
+      "vramGb": 2,
+      "bandwidthGbs": 14.4,
+      "tdpW": 19,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT 710",
+      "kakaku": {
+        "param": "pdf_Spec103",
+        "val": "459"
+      }
+    },
+    {
+      "id": "hd-6850",
+      "name": "Radeon HD 6850",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 128,
+      "tdpW": 127,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 6850",
+      "kakaku": null
+    },
+    {
+      "id": "hd-5770",
+      "name": "Radeon HD 5770",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 76.8,
+      "tdpW": 108,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 5770",
+      "kakaku": null
+    },
+    {
+      "id": "hd-6670",
+      "name": "Radeon HD 6670",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 64,
+      "tdpW": 66,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 6670",
+      "kakaku": null
+    },
+    {
+      "id": "hd-5670",
+      "name": "Radeon HD 5670",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": 64,
+      "tdpW": 64,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 5670",
+      "kakaku": null
+    },
+    {
+      "id": "gts-250",
+      "name": "GeForce GTS 250",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": null,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GTS 250",
+      "kakaku": null
+    },
+    {
+      "id": "gt-430",
+      "name": "GeForce GT 430",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 49,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "GT 430",
+      "kakaku": null
+    },
+    {
+      "id": "r5-230",
+      "name": "Radeon R5 230",
+      "vendor": "amd",
+      "series": "r9_r7",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 19,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "R5 230",
+      "kakaku": null
+    },
+    {
+      "id": "hd-6450",
+      "name": "Radeon HD 6450",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 27,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 6450",
+      "kakaku": null
+    },
+    {
+      "id": "hd-5450",
+      "name": "Radeon HD 5450",
+      "vendor": "amd",
+      "series": "hd_old",
+      "tier": "legacy",
+      "vramGb": 1,
+      "bandwidthGbs": null,
+      "tdpW": 19,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "HD 5450",
+      "kakaku": null
+    },
+    {
+      "id": "9800-gt",
+      "name": "GeForce 9800 GT",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 0.5,
+      "bandwidthGbs": null,
+      "tdpW": null,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "9800 GT",
+      "kakaku": null
+    },
+    {
+      "id": "9600-gt",
+      "name": "GeForce 9600 GT",
+      "vendor": "nvidia",
+      "series": "nv_old",
+      "tier": "legacy",
+      "vramGb": 0.5,
+      "bandwidthGbs": null,
+      "tdpW": null,
+      "bench": {
+        "ts": null,
+        "sn": null,
+        "pr": null
+      },
+      "refPriceYen": null,
+      "searchQuery": "9600 GT",
       "kakaku": null
     }
   ]

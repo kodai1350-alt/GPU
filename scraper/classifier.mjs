@@ -21,7 +21,7 @@ export function isNewInStockDiscreteGpu(title, extraText = '') {
 // Minimum & maximum plausible JPY price sanity bounds by rough performance tier
 function isPlausiblePrice(gpu, priceYen) {
   if (!Number.isFinite(priceYen) || priceYen < 7000 || priceYen > 4000000) return false;
-  if (gpu.tier === 'pro') return priceYen >= 25000;
+  if (gpu.tier === 'pro') return priceYen >= 10000 && priceYen <= 3000000;
   const ts = gpu.bench?.ts || 0;
   // Prevent cheap accessories or overpriced full BTO PCs from polluting GPU prices
   if (ts >= 40000) return priceYen >= 250000 && priceYen <= 1800000; // RTX 5090
@@ -50,11 +50,12 @@ function extractVramFromTitle(text) {
 // Build ordered matchers (most specific model tokens first!)
 export function createGpuMatcher(gpus) {
   const entries = gpus
-    .filter((g) => g.tier === 'main' || g.tier === 'legacy')
+    .filter((g) => g.tier === 'main' || g.tier === 'legacy' || g.tier === 'pro')
     .map((g) => {
       // Base chip name without vendor prefix and without trailing VRAM like "16GB"
+      const isShortTSeries = /^NVIDIA\s+T(?:1000|600|400)\b/i.test(g.name);
       const base = g.name
-        .replace(/^(GeForce|Radeon|Intel|NVIDIA)\s+/i, '')
+        .replace(isShortTSeries ? /^$/ : /^(GeForce|Radeon|Intel|NVIDIA)\s+/i, '')
         .replace(/\s+\d+GB$/i, '')
         .replace(/\s+GDDR6X$/i, '')
         .trim();
@@ -63,21 +64,27 @@ export function createGpuMatcher(gpus) {
       const explicitVram = hasVramVariant ? parseInt(g.name.match(/\s+(\d+)GB$/i)[1], 10) : null;
       const isGddr6x = /GDDR6X/i.test(g.name);
 
-      // Build flexible regex allowing optional spaces between e.g. "5070" and "Ti"
-      const escaped = base
+      // Build flexible regex allowing optional spaces between tokens
+      let escaped = base
         .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
         .replace(/\s+/g, '\\s*');
+      if (isShortTSeries) {
+        // Match "NVIDIA T1000", "ELSA NVIDIA T1000", "Quadro T1000" safely
+        const code = base.replace(/^NVIDIA\s+/i, '');
+        escaped = `(?:NVIDIA|Quadro|ELSA|PNY)[\\s\\S]{0,12}${code}`;
+      }
 
       // Negative lookahead so "RTX 5070" does NOT match "RTX 5070 Ti" or "RTX 5070 SUPER",
-      // "RX 9070" does NOT match "RX 9070 XT" or "RX 9070 GRE",
-      // "RX 7900 XT" does NOT match "RX 7900 XTX"
+      // "RTX 5090" does NOT match "RTX 5090 D", "RX 9070" does NOT match "RX 9070 XT" / "GRE"
       let suffixGuard = '(?![a-z0-9])';
-      if (!/(Ti|SUPER|XT|XTX|GRE)$/i.test(base)) {
-        suffixGuard = '(?!\\s*(?:Ti|SUPER|XTX|XT|GRE|M\\b))(?![0-9])';
+      if (!/(Ti|SUPER|XT|XTX|GRE|Ada|Blackwell|Max-Q|SFF|D)$/i.test(base)) {
+        suffixGuard = '(?!\\s*(?:Ti|SUPER|XTX|XT|GRE|Ada|Blackwell|SFF|D\\b|M\\b))(?![0-9])';
       } else if (/Ti$/i.test(base)) {
         suffixGuard = '(?!\\s*SUPER)(?![a-z0-9])';
       } else if (/XT$/i.test(base) && !/XTX$/i.test(base)) {
         suffixGuard = '(?!X)(?![a-z0-9])';
+      } else if (/Blackwell$/i.test(base)) {
+        suffixGuard = '(?!\\s*(?:Max-Q|SFF))(?![a-z0-9])';
       }
 
       const regex = new RegExp(`(?<![a-z0-9])${escaped}${suffixGuard}`, 'i');

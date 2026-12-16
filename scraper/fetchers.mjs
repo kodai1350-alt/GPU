@@ -138,14 +138,26 @@ export async function fetchKakaku(gpus, matchGpu, onLog = () => {}) {
     if (g.tier === 'main') specGroups.get(key).isMain = true;
   }
 
-  const groupList = [...specGroups.values()];
-  onLog(`価格.com: ${groupList.length} チップの新品最安一覧を取得中...`);
+  const groupList = [
+    ...specGroups.values(),
+    // Workstation / Quadro / RTX Ada / RTX A / RTX PRO / Radeon PRO keyword lists
+    { key: 'kw_quadro', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=Quadro', gpus: [], isMain: false },
+    { key: 'kw_rtx_ada', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+Ada', gpus: [], isMain: false },
+    { key: 'kw_rtx_pro', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+PRO', gpus: [], isMain: false },
+    { key: 'kw_radeon_pro', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=Radeon+PRO', gpus: [], isMain: false },
+    { key: 'kw_nv_t1000', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=NVIDIA+T1000', gpus: [], isMain: false },
+    { key: 'kw_nv_t400', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=NVIDIA+T400', gpus: [], isMain: false },
+    { key: 'kw_rtx_a2000', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+A2000', gpus: [], isMain: false },
+    { key: 'kw_rtx_a1000', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+A1000', gpus: [], isMain: false },
+    { key: 'kw_rtx_a400', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+A400', gpus: [], isMain: false }
+  ];
+  onLog(`価格.com: ${groupList.length} チップ・ワークステーションの新品最安一覧を取得中...`);
 
   // Store per-GPU ranked cheapest items so we inspect round-robin (rank 1 of EVERY GPU first!)
   const itemsByRank = [[], [], []];
 
   await mapPool(groupList, 5, async (grp) => {
-    const url = `https://kakaku.com/pc/videocard/itemlist.aspx?${grp.param}=${grp.val}&pdf_se=2&pdf_so=p1`;
+    const url = grp.urlOverride || `https://kakaku.com/pc/videocard/itemlist.aspx?${grp.param}=${grp.val}&pdf_se=2&pdf_so=p1`;
     const html = await fetchHtml(url, { charset: 'shift_jis', timeoutMs: 12000 });
 
     const chunks = html.split('<td class="ckitemLink">').slice(1);

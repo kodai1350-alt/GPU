@@ -263,7 +263,7 @@ function getFilteredRows() {
   const computed = state.catalog.map(computeGpuRow);
 
   const SERIES_BY_VENDOR = {
-    nvidia: new Set(['rtx50', 'rtx40', 'rtx30', 'rtx20', 'gtx16', 'gtx10', 'gtx900', 'gtx700', 'nv_old', 'pro', 'dc']),
+    nvidia: new Set(['rtx50', 'rtx40', 'rtx30', 'rtx20', 'gtx16', 'gtx10', 'gtx900', 'gtx700', 'nv_old', 'quadro', 'pro', 'dc']),
     amd: new Set(['rx9000', 'rx7000', 'rx6000', 'rx5000', 'rxvega', 'rx500', 'rx400', 'r9_r7', 'hd_old', 'pro', 'dc']),
     intel: new Set(['arc', 'pro'])
   };
