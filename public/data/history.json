@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T16:19:29.901Z",
+  "updatedAt": "2026-12-18T04:17:46.579Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -241,10 +241,10 @@
       {
         "date": "2026-12-18",
         "minTaxPrice": 161980,
-        "minTaxShop": "joshin",
+        "minTaxShop": "amazon",
         "minEffPrice": 160360,
-        "minEffShop": "joshin",
-        "shopCount": 5
+        "minEffShop": "amazon",
+        "shopCount": 6
       }
     ],
     "rtx-4080-super": [
@@ -314,6 +314,14 @@
       },
       {
         "date": "2026-12-17",
+        "minTaxPrice": 333000,
+        "minTaxShop": "amazon",
+        "minEffPrice": 329670,
+        "minEffShop": "amazon",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-18",
         "minTaxPrice": 333000,
         "minTaxShop": "amazon",
         "minEffPrice": 329670,
@@ -676,8 +684,8 @@
       },
       {
         "date": "2026-12-18",
-        "minTaxPrice": 149980,
-        "minTaxShop": "joshin",
+        "minTaxPrice": 149800,
+        "minTaxShop": "dospara",
         "minEffPrice": 146520,
         "minEffShop": "sofmap",
         "shopCount": 7
@@ -2421,6 +2429,14 @@
         "minEffPrice": 443560,
         "minEffShop": "applied",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-18",
+        "minTaxPrice": 448040,
+        "minTaxShop": "applied",
+        "minEffPrice": 443560,
+        "minEffShop": "applied",
+        "shopCount": 1
       }
     ],
     "arc-pro-b70": [
@@ -2434,6 +2450,14 @@
       },
       {
         "date": "2026-12-17",
+        "minTaxPrice": 452690,
+        "minTaxShop": "applied",
+        "minEffPrice": 448163,
+        "minEffShop": "applied",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-18",
         "minTaxPrice": 452690,
         "minTaxShop": "applied",
         "minEffPrice": 448163,
