@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:35:05.961Z",
+  "updatedAt": "2026-12-21T04:24:53.372Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -402,6 +402,14 @@
       },
       {
         "date": "2026-12-19",
+        "minTaxPrice": 333000,
+        "minTaxShop": "amazon",
+        "minEffPrice": 329670,
+        "minEffShop": "amazon",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-21",
         "minTaxPrice": 333000,
         "minTaxShop": "amazon",
         "minEffPrice": 329670,
@@ -2901,6 +2909,14 @@
         "minEffPrice": 443560,
         "minEffShop": "applied",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-21",
+        "minTaxPrice": 448040,
+        "minTaxShop": "applied",
+        "minEffPrice": 443560,
+        "minEffShop": "applied",
+        "shopCount": 1
       }
     ],
     "arc-pro-b70": [
@@ -2943,6 +2959,14 @@
         "minEffPrice": 386892,
         "minEffShop": "amazon",
         "shopCount": 2
+      },
+      {
+        "date": "2026-12-21",
+        "minTaxPrice": 452690,
+        "minTaxShop": "applied",
+        "minEffPrice": 448163,
+        "minEffShop": "applied",
+        "shopCount": 1
       }
     ],
     "nv-rtx-a5500": [
