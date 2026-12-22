@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T05:50:15.200Z",
+  "updatedAt": "2026-12-22T17:26:31.903Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -3045,6 +3045,14 @@
         "minEffPrice": 443560,
         "minEffShop": "applied",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-23",
+        "minTaxPrice": 448040,
+        "minTaxShop": "applied",
+        "minEffPrice": 443560,
+        "minEffShop": "applied",
+        "shopCount": 1
       }
     ],
     "arc-pro-b70": [
@@ -3098,6 +3106,14 @@
       },
       {
         "date": "2026-12-22",
+        "minTaxPrice": 452690,
+        "minTaxShop": "applied",
+        "minEffPrice": 448163,
+        "minEffShop": "applied",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-23",
         "minTaxPrice": 452690,
         "minTaxShop": "applied",
         "minEffPrice": 448163,
