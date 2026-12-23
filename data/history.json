@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T17:26:31.903Z",
+  "updatedAt": "2026-12-23T05:04:04.588Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -113,6 +113,14 @@
         "minEffPrice": 1168200,
         "minEffShop": "sofmap",
         "shopCount": 6
+      },
+      {
+        "date": "2026-12-23",
+        "minTaxPrice": 1285000,
+        "minTaxShop": "amazon",
+        "minEffPrice": 1168200,
+        "minEffShop": "sofmap",
+        "shopCount": 6
       }
     ],
     "rtx-5080": [
@@ -222,6 +230,14 @@
       },
       {
         "date": "2026-12-22",
+        "minTaxPrice": 319800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 318201,
+        "minEffShop": "dospara",
+        "shopCount": 2
+      },
+      {
+        "date": "2026-12-23",
         "minTaxPrice": 319800,
         "minTaxShop": "dospara",
         "minEffPrice": 318201,
@@ -341,6 +357,14 @@
         "minEffPrice": 144980,
         "minEffShop": "biccamera",
         "shopCount": 7
+      },
+      {
+        "date": "2026-12-23",
+        "minTaxPrice": 162980,
+        "minTaxShop": "pckoubou",
+        "minEffPrice": 162980,
+        "minEffShop": "pckoubou",
+        "shopCount": 4
       }
     ],
     "rtx-4080-super": [
@@ -561,6 +585,14 @@
         "minEffPrice": 238601,
         "minEffShop": "dospara",
         "shopCount": 2
+      },
+      {
+        "date": "2026-12-23",
+        "minTaxPrice": 239800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 238601,
+        "minEffShop": "dospara",
+        "shopCount": 2
       }
     ],
     "rx-9070": [
@@ -667,6 +699,14 @@
         "minEffPrice": 142065,
         "minEffShop": "amazon",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-23",
+        "minTaxPrice": 143500,
+        "minTaxShop": "amazon",
+        "minEffPrice": 142065,
+        "minEffShop": "amazon",
+        "shopCount": 1
       }
     ],
     "rx-7900-xt": [
@@ -736,6 +776,14 @@
       },
       {
         "date": "2026-12-22",
+        "minTaxPrice": 277079,
+        "minTaxShop": "amazon",
+        "minEffPrice": 274308,
+        "minEffShop": "amazon",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-23",
         "minTaxPrice": 277079,
         "minTaxShop": "amazon",
         "minEffPrice": 274308,
@@ -855,6 +903,14 @@
         "minEffPrice": 322003,
         "minEffShop": "amazon",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-23",
+        "minTaxPrice": 325256,
+        "minTaxShop": "amazon",
+        "minEffPrice": 322003,
+        "minEffShop": "amazon",
+        "shopCount": 1
       }
     ],
     "rtx-5070": [
@@ -968,6 +1024,14 @@
         "minTaxShop": "amazon",
         "minEffPrice": 146322,
         "minEffShop": "amazon",
+        "shopCount": 8
+      },
+      {
+        "date": "2026-12-23",
+        "minTaxPrice": 147800,
+        "minTaxShop": "pckoubou",
+        "minEffPrice": 146322,
+        "minEffShop": "tsukumo",
         "shopCount": 8
       }
     ],
