@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T17:04:00.670Z",
+  "updatedAt": "2026-12-24T05:11:20.850Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -388,7 +388,7 @@
         "minTaxShop": "amazon",
         "minEffPrice": 159727,
         "minEffShop": "amazon",
-        "shopCount": 4
+        "shopCount": 5
       }
     ],
     "rtx-4080-super": [
@@ -620,10 +620,10 @@
       },
       {
         "date": "2026-12-24",
-        "minTaxPrice": 242800,
-        "minTaxShop": "dospara",
-        "minEffPrice": 241586,
-        "minEffShop": "dospara",
+        "minTaxPrice": 237800,
+        "minTaxShop": "amazon",
+        "minEffPrice": 235422,
+        "minEffShop": "amazon",
         "shopCount": 2
       }
     ],
