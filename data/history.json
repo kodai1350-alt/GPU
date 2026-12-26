@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T17:06:35.825Z",
+  "updatedAt": "2026-12-26T04:54:13.078Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -700,10 +700,10 @@
       },
       {
         "date": "2026-12-26",
-        "minTaxPrice": 247800,
-        "minTaxShop": "amazon",
-        "minEffPrice": 245322,
-        "minEffShop": "amazon",
+        "minTaxPrice": 219800,
+        "minTaxShop": "sofmap",
+        "minEffPrice": 197820,
+        "minEffShop": "sofmap",
         "shopCount": 3
       }
     ],
@@ -838,9 +838,9 @@
       },
       {
         "date": "2026-12-26",
-        "minTaxPrice": 156980,
+        "minTaxPrice": 144000,
         "minTaxShop": "amazon",
-        "minEffPrice": 155410,
+        "minEffPrice": 142560,
         "minEffShop": "amazon",
         "shopCount": 1
       }
@@ -939,6 +939,14 @@
         "minTaxPrice": 218676,
         "minTaxShop": "amazon",
         "minEffPrice": 214302,
+        "minEffShop": "amazon",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-26",
+        "minTaxPrice": 277079,
+        "minTaxShop": "amazon",
+        "minEffPrice": 274308,
         "minEffShop": "amazon",
         "shopCount": 1
       }
