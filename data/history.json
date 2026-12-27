@@ -431,6 +431,14 @@
       {
         "date": "2026-12-16",
         "minTaxPrice": 125800,
+        "minTaxShop": "joshin",
+        "minEffPrice": 124542,
+        "minEffShop": "joshin",
+        "shopCount": 3
+      },
+      {
+        "date": "2026-12-18",
+        "minTaxPrice": 125800,
         "minTaxShop": "tsukumo",
         "minEffPrice": 124542,
         "minEffShop": "tsukumo",
@@ -1099,7 +1107,7 @@
       {
         "date": "2026-12-16",
         "minTaxPrice": 74800,
-        "minTaxShop": "tsukumo",
+        "minTaxShop": "dospara",
         "minEffPrice": 74052,
         "minEffShop": "tsukumo",
         "shopCount": 4
