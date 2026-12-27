@@ -90,15 +90,20 @@ function parseKakakuItemShopTable(html, itemUrl, itemTitle) {
       /在庫あり|あり|有|即納|○|〇|出荷|発送|当日|翌日|[1-7]営業日以内|[1-7]日以内/.test(stockTxt);
     if (!isPositiveStock) continue;
 
-    // 3. Shop name — handle both <h3>TSUKUMO</h3> and Amazon/other shopName structures
+    // 3. Shop name — capture major 11 shops AND all other Kakaku.com in-stock shops!
     const shopM =
       block.match(/class="p-priceList_shopName[^"]*"[^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/i) ||
       block.match(/class="p-priceList_shopName[^"]*"[^>]*>([\s\S]*?)<\/a>/i) ||
       block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) ||
       block.match(/p-priceList_data-shop[^>]*>([\s\S]{0,400})<\/div>/i);
-    const rawShopName = shopM ? stripTags(shopM[1]) : '';
-    const shopId = mapRawShopNameToId(rawShopName);
-    if (!shopId) continue;
+    const rawShopName = (shopM ? stripTags(shopM[1]) : '')
+      .replace(/(?:ショップの売り場へ行く|店舗情報|クチコミ|評価).*$/i, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 32);
+    if (!rawShopName) continue;
+    const mappedId = mapRawShopNameToId(rawShopName);
+    const shopId = mappedId || 'kakaku_other';
 
     // 4. Direct shop forwarder URL or Kakaku item URL
     const btnM = block.match(/class="p-shopBtn[^"]*"[^>]+href="([^"]+)"/i);
@@ -111,6 +116,7 @@ function parseKakakuItemShopTable(html, itemUrl, itemTitle) {
 
     offers.push({
       shopId,
+      shopName: mappedId ? null : rawShopName,
       rawShopName,
       title: itemTitle,
       priceYen,
@@ -200,7 +206,7 @@ export async function fetchKakaku(gpus, matchGpu, onLog = () => {}) {
     }
   });
 
-  // Round-robin merge: EVERY GPU's #1 cheapest item first, then #2, then #3 (cap at 180)
+  // Round-robin merge: EVERY GPU's #1 cheapest item first, then #2, then #3 (cap at 240)
   const uniqueItems = [];
   const seenUrl = new Set();
   for (const bucket of itemsByRank) {
@@ -208,13 +214,13 @@ export async function fetchKakaku(gpus, matchGpu, onLog = () => {}) {
       if (seenUrl.has(it.itemUrl)) continue;
       seenUrl.add(it.itemUrl);
       uniqueItems.push(it);
-      if (uniqueItems.length >= 180) break;
+      if (uniqueItems.length >= 240) break;
     }
-    if (uniqueItems.length >= 180) break;
+    if (uniqueItems.length >= 240) break;
   }
 
-  onLog(`価格.com: 上位 ${uniqueItems.length} 商品のショップ別在庫・価格表を検証中...`);
-  await mapPool(uniqueItems, 8, async (it) => {
+  onLog(`価格.com: 上位 ${uniqueItems.length} 商品の全掲載ショップ在庫・価格表を検証中...`);
+  await mapPool(uniqueItems, 10, async (it) => {
     const html = await fetchHtml(it.itemUrl, { charset: 'shift_jis', timeoutMs: 10000 });
     const shopOffers = parseKakakuItemShopTable(html, it.itemUrl, it.title);
     for (const o of shopOffers) {

@@ -11,10 +11,19 @@ const SHOPS_META = [
   { id: 'edion', name: 'エディオン', shortName: 'エディオン', color: '#2563eb', defaultPointRate: 1, group: 'mass', searchUrl: (q) => `https://www.edion.com/item_list.html?keyword=${encodeURIComponent(q + ' グラフィックボード')}` },
   { id: 'tsukumo', name: 'ツクモ', shortName: 'ツクモ', color: '#f59e0b', defaultPointRate: 1, group: 'pc', searchUrl: (q) => `https://shop.tsukumo.co.jp/search/?keyword=${encodeURIComponent(q)}&c1=201800000000000` },
   { id: 'applied', name: 'アプライド', shortName: 'アプライド', color: '#8b5cf6', defaultPointRate: 1, group: 'pc', searchUrl: (q) => `https://shop.applied-net.co.jp/view/search?search_keyword=${encodeURIComponent(q)}` },
-  { id: 'yodobashi', name: 'ヨドバシカメラ', shortName: 'ヨドバシ', color: '#dc2626', defaultPointRate: 10, group: 'mass', searchUrl: (q) => `https://www.yodobashi.com/category/19531/252001/250035/?word=${encodeURIComponent(q)}` }
+  { id: 'yodobashi', name: 'ヨドバシカメラ', shortName: 'ヨドバシ', color: '#dc2626', defaultPointRate: 10, group: 'mass', searchUrl: (q) => `https://www.yodobashi.com/category/19531/252001/250035/?word=${encodeURIComponent(q)}` },
+  { id: 'kakaku_other', name: '価格.com掲載店（その他）', shortName: '価格.com全店', color: '#059669', defaultPointRate: 0, group: 'kakaku', searchUrl: (q) => `https://kakaku.com/search_results/${encodeURIComponent(q)}/` }
 ];
 
 const SHOP_MAP = Object.fromEntries(SHOPS_META.map((s) => [s.id, s]));
+const MAJOR_SHOP_IDS = SHOPS_META.filter((s) => s.id !== 'kakaku_other').map((s) => s.id);
+
+function getOfferShopName(offer, short = false) {
+  if (!offer) return '';
+  if (offer.shopName) return offer.shopName;
+  const s = SHOP_MAP[offer.shopId];
+  return (short ? s?.shortName : s?.name) || offer.shopId;
+}
 const POINT_RATES_KEY = 'gpu_tracker_point_rates_v1';
 const PINNED_GPUS_KEY = 'gpu_tracker_pinned_gpus_v1';
 const PINNED_COLS_KEY = 'gpu_tracker_pinned_cols_v1';
@@ -238,7 +247,7 @@ function computeGpuRow(gpu) {
     activePrice,
     primaryUrl: bestOffer ? bestOffer.url : fallbackSearchUrl,
     primaryUrlLabel: bestOffer
-      ? `${SHOP_MAP[bestOffer.shopId]?.name || bestOffer.shopId} 最安ページへ`
+      ? `${getOfferShopName(bestOffer)} 最安ページへ`
       : priceSlot.kakakuLowest
       ? `価格.com掲載店 (${fmtYen(priceSlot.kakakuLowest.lowestPrice)})`
       : '新品在庫を検索',
@@ -307,7 +316,7 @@ function getFilteredRows() {
 
     // Keyword OR search
     if (tokens.length > 0) {
-      const hay = `${g.name} ${g.series} ${g.vendor} ${row.bestOffer ? SHOP_MAP[row.bestOffer.shopId]?.name : ''}`.toLowerCase();
+      const hay = `${g.name} ${g.series} ${g.vendor} ${row.bestOffer ? getOfferShopName(row.bestOffer) : ''}`.toLowerCase();
       if (!tokens.some((tok) => hay.includes(tok))) return false;
     }
 
@@ -530,17 +539,17 @@ function renderShopFilters() {
 function renderDetailRowHtml(row) {
   const g = row.gpu;
   const matchedShopIds = new Set(row.offers.map((o) => o.shopId));
-  const missingShops = SHOPS_META.filter((s) => state.enabledShops.has(s.id) && !matchedShopIds.has(s.id));
+  const missingShops = SHOPS_META.filter((s) => s.id !== 'kakaku_other' && state.enabledShops.has(s.id) && !matchedShopIds.has(s.id));
 
   const offerRows =
     row.offers.length > 0
       ? row.offers
           .map((o, idx) => {
-            const shop = SHOP_MAP[o.shopId];
+            const shopDispName = getOfferShopName(o);
             return `
               <tr class="${idx === 0 ? 'best-offer-row' : ''}">
                 <td>
-                  <span class="shop-name-plain">${esc(shop?.name || o.shopId)}</span>
+                  <span class="shop-name-plain">${esc(shopDispName)}</span>
                   ${idx === 0 ? '<span class="tag tag-atl" style="margin-left:6px;">最安</span>' : ''}
                   ${o.isSale ? '<span class="tag tag-sale" style="margin-left:4px;">SALE</span>' : ''}
                 </td>
@@ -663,7 +672,11 @@ function renderTable() {
   $('kpiPriced').textContent = pricedRows.length;
   $('kpiSaleCount').textContent = pricedRows.filter((r) => r.hasSale).length;
   $('kpiAtlCount').textContent = pricedRows.filter((r) => r.isAllTimeLow).length;
-  $('kpiActiveShops').textContent = state.enabledShops.size;
+  const majorEnabledCount = MAJOR_SHOP_IDS.filter((id) => state.enabledShops.has(id)).length;
+  const hasKakakuAll = state.enabledShops.has('kakaku_other');
+  $('kpiActiveShops').innerHTML = hasKakakuAll
+    ? `${majorEnabledCount}<span class="summary-unit">店＋価格.com全店</span>`
+    : `${majorEnabledCount}<span class="summary-unit"> / ${MAJOR_SHOP_IDS.length} 店舗</span>`;
   $('kpiPriceModeDesc').textContent = state.priceMode === 'eff' ? '実質価格基準（ポイント込）' : '税込価格基準';
 
   const bestCospaRow = [...pricedRows].filter((r) => r.cospa).sort((a, b) => b.cospa - a.cospa)[0];
@@ -672,7 +685,7 @@ function renderTable() {
       ? `<span class="summary-vram-tag">VRAM ${bestCospaRow.gpu.vramGb}GB</span>`
       : '';
     $('kpiBestValueName').innerHTML = `<a href="${esc(bestCospaRow.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="summary-best-link" title="${esc(bestCospaRow.gpu.name)}">${esc(bestCospaRow.gpu.name)}</a>${vramBadge}`;
-    $('kpiBestValueMeta').textContent = `${fmtYen(bestCospaRow.activePrice)}（${SHOP_MAP[bestCospaRow.bestOffer.shopId]?.name || bestCospaRow.bestOffer.shopId}） / コスパ ${fmtNum(bestCospaRow.cospa, 1)}`;
+    $('kpiBestValueMeta').textContent = `${fmtYen(bestCospaRow.activePrice)}（${getOfferShopName(bestCospaRow.bestOffer)}） / コスパ ${fmtNum(bestCospaRow.cospa, 1)}`;
   } else {
     $('kpiBestValueName').textContent = '—';
     $('kpiBestValueMeta').textContent = '在庫ありデータなし';
@@ -797,7 +810,6 @@ function renderTable() {
     // Price cell
     let priceHtml;
     if (r.bestOffer) {
-      const shop = SHOP_MAP[r.bestOffer.shopId];
       const altText =
         state.priceMode === 'eff'
           ? `税込 ${fmtYen(r.bestOffer.priceYen)} / pt -${fmtYen(r.bestOffer.pointYen)}`
@@ -810,7 +822,7 @@ function renderTable() {
           ${diffHtml}
         </div>
         <div class="price-meta-row">
-          <span class="shop-name-plain">${esc(shop?.shortName || r.bestOffer.shopId)}</span>
+          <span class="shop-name-plain">${esc(getOfferShopName(r.bestOffer, true))}</span>
           ${r.bestOffer.isSale ? '<span class="tag tag-sale">SALE</span>' : ''}
           ${r.isAllTimeLow ? '<span class="tag tag-atl">過去最安</span>' : ''}
         </div>
@@ -1039,7 +1051,7 @@ function openCompareModal() {
                 (r) => `
                 <td class="${r.activePrice === bestPrice ? 'compare-best' : ''}">
                   <div style="font-size:15px;font-weight:600;">${fmtYen(r.activePrice)}</div>
-                  <div style="font-size:11px;color:var(--text-muted);">${r.bestOffer ? esc(SHOP_MAP[r.bestOffer.shopId]?.name) : '在庫なし'}</div>
+                  <div style="font-size:11px;color:var(--text-muted);">${r.bestOffer ? esc(getOfferShopName(r.bestOffer)) : '在庫なし'}</div>
                 </td>
               `
               )
@@ -1077,7 +1089,7 @@ function openCompareModal() {
 }
 
 function openPointsModal() {
-  $('pointRateList').innerHTML = SHOPS_META.map((s) => {
+  $('pointRateList').innerHTML = SHOPS_META.filter((s) => s.id !== 'kakaku_other').map((s) => {
     const val = state.pointRates[s.id] ?? s.defaultPointRate;
     return `
       <div class="point-rate-row">
@@ -1379,6 +1391,15 @@ function bindEvents() {
     renderShopFilters();
     renderTable();
   });
+
+  const shopsMajor11Btn = $('shopsMajor11Btn');
+  if (shopsMajor11Btn) {
+    shopsMajor11Btn.addEventListener('click', () => {
+      state.enabledShops = new Set(MAJOR_SHOP_IDS);
+      renderShopFilters();
+      renderTable();
+    });
+  }
 
   $('shopsPcSpecialtyBtn').addEventListener('click', () => {
     state.enabledShops = new Set(SHOPS_META.filter((s) => s.group === 'pc').map((s) => s.id));

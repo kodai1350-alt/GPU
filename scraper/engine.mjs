@@ -133,18 +133,43 @@ export async function runPriceUpdate({ onProgress = () => {} } = {}) {
     }
   }
 
-  // Merge offers per (gpuId, shopId): keep lowest price; prefer direct link on tie
+  // Merge offers per (gpuId, shopId) + top 8 cheapest distinct Kakaku-other in-stock shops
   const byGpu = {};
+  const kakakuOtherBuckets = {}; // gpuId -> Map<normShopName, offer>
   for (const g of gpus) {
     byGpu[g.id] = {
-      offers: {}, // shopId -> best offer
+      offers: {}, // shopId or kk_N -> best offer
       kakakuLowest: kakakuMeta[g.id] || null
     };
+    kakakuOtherBuckets[g.id] = new Map();
   }
 
   for (const o of allOffers) {
     const slot = byGpu[o.gpuId];
     if (!slot) continue;
+
+    if (o.shopId === 'kakaku_other') {
+      const sName = (o.shopName || o.rawShopName || '価格.com掲載店').trim();
+      const normKey = sName.toLowerCase().replace(/\s+/g, '');
+      const bucket = kakakuOtherBuckets[o.gpuId];
+      const prev = bucket.get(normKey);
+      if (!prev || o.priceYen < prev.priceYen) {
+        bucket.set(normKey, {
+          shopId: 'kakaku_other',
+          shopName: sName,
+          title: o.title,
+          priceYen: o.priceYen,
+          originalPriceYen: o.originalPriceYen || null,
+          explicitPointYen: o.explicitPointYen ?? null,
+          isSale: Boolean(o.isSale),
+          stockText: o.stockText || '在庫あり',
+          url: o.url,
+          source: o.source
+        });
+      }
+      continue;
+    }
+
     const prev = slot.offers[o.shopId];
     const shouldReplace =
       !prev ||
@@ -164,6 +189,16 @@ export async function runPriceUpdate({ onProgress = () => {} } = {}) {
         source: o.source
       };
     }
+  }
+
+  // Attach top 8 cheapest distinct Kakaku-other shops per GPU
+  for (const g of gpus) {
+    const extras = [...kakakuOtherBuckets[g.id].values()]
+      .sort((a, b) => a.priceYen - b.priceYen)
+      .slice(0, 8);
+    extras.forEach((offer, idx) => {
+      byGpu[g.id].offers[`kk_${idx}`] = offer;
+    });
   }
 
   // Update daily history (data/history.json)
