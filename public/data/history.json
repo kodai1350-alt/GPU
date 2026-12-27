@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T16:03:36.795Z",
+  "updatedAt": "2026-12-27T04:42:13.752Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -732,11 +732,11 @@
       },
       {
         "date": "2026-12-27",
-        "minTaxPrice": 240200,
-        "minTaxShop": "tsukumo",
-        "minEffPrice": 237798,
-        "minEffShop": "tsukumo",
-        "shopCount": 2
+        "minTaxPrice": 237800,
+        "minTaxShop": "dospara",
+        "minEffPrice": 236611,
+        "minEffShop": "dospara",
+        "shopCount": 4
       }
     ],
     "rx-9070": [

@@ -1,8 +1,8 @@
 {
   "date": "2026-12-27",
-  "updatedAt": "2026-12-26T16:03:36.795Z",
-  "durationMs": 24055,
-  "totalOffersMatched": 80,
+  "updatedAt": "2026-12-27T04:42:13.752Z",
+  "durationMs": 24048,
+  "totalOffersMatched": 86,
   "gpusWithPrices": 10,
   "shops": [
     {
@@ -95,53 +95,53 @@
     }
   ],
   "shopStats": {
-    "amazon": {
-      "label": "Amazon",
-      "ok": true,
-      "count": 0,
-      "ms": 2222
-    },
     "pcones": {
       "label": "PCワンズ",
       "ok": true,
       "count": 0,
-      "ms": 2479
+      "ms": 1722
     },
     "applied": {
       "label": "アプライド",
       "ok": true,
       "count": 3,
-      "ms": 2619
+      "ms": 1911
     },
-    "sofmap": {
-      "label": "ソフマップ",
+    "kakaku": {
+      "label": "価格.com（11ショップ集約）",
       "ok": true,
-      "count": 0,
-      "ms": 3346
-    },
-    "dospara": {
-      "label": "ドスパラ",
-      "ok": true,
-      "count": 0,
-      "ms": 3409
+      "count": 83,
+      "ms": 2685
     },
     "tsukumo": {
       "label": "ツクモ",
       "ok": true,
       "count": 0,
-      "ms": 3772
+      "ms": 2899
     },
-    "kakaku": {
-      "label": "価格.com（11ショップ集約）",
+    "dospara": {
+      "label": "ドスパラ",
       "ok": true,
-      "count": 77,
-      "ms": 3927
+      "count": 0,
+      "ms": 3215
+    },
+    "amazon": {
+      "label": "Amazon",
+      "ok": true,
+      "count": 0,
+      "ms": 5865
+    },
+    "sofmap": {
+      "label": "ソフマップ",
+      "ok": true,
+      "count": 0,
+      "ms": 8313
     },
     "yodobashi": {
       "label": "ヨドバシカメラ",
       "ok": true,
       "count": 0,
-      "ms": 24003
+      "ms": 24004
     }
   },
   "byGpu": {
@@ -267,8 +267,8 @@
         }
       },
       "kakakuLowest": {
-        "lowestPrice": 311551,
-        "lowestShop": "携帯空間",
+        "lowestPrice": 311382,
+        "lowestShop": "販売一丁目",
         "itemUrl": "https://kakaku.com/item/K0001678650/",
         "title": "GAINWARD GeForce RTX 5080 Phoenix NE75080019T2-GB2031X [PCIExp 16GB]"
       }
@@ -317,7 +317,7 @@
           "explicitPointYen": null,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001680191&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0CVVLV5TV%252fref%253dasc_df_B0CVVLV5TV1798275600000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0CVVLV5TV_K0001680191_115%2526me%253dA2SLCPU63Z4C25&Hash=50b992ce0288332ecb24b99e2564809e",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001680191&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0CVVLV5TV%252fref%253dasc_df_B0CVVLV5TV1798326000000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0CVVLV5TV_K0001680191_115%2526me%253dA2SLCPU63Z4C25&Hash=3080424ffde1d19f406f2b9f19a52503",
           "source": "kakaku"
         }
       },
@@ -347,6 +347,28 @@
     },
     "rtx-5070-ti": {
       "offers": {
+        "dospara": {
+          "shopId": "dospara",
+          "title": "GIGABYTE GV-N507TWF3OC-16GD [PCIExp 16GB]",
+          "priceYen": 237800,
+          "originalPriceYen": null,
+          "explicitPointYen": null,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1547&PrdKey=K0001686528&Url=https%3a%2f%2fwww.dospara.co.jp%2fSBR1892%2fIC558812.html%3futm_source%3dkakaku.com%26utm_medium%3dreferral%26utm_campaign%3dkakaku_parts_camp%26_bdadid%3dJPGTE5.00002isv&Hash=d88fc7c01a1b3052f5861ab0b1782e01",
+          "source": "kakaku"
+        },
+        "amazon": {
+          "shopId": "amazon",
+          "title": "GIGABYTE GV-N507TWF3OC-16GD [PCIExp 16GB]",
+          "priceYen": 240209,
+          "originalPriceYen": null,
+          "explicitPointYen": 2402,
+          "isSale": false,
+          "stockText": "在庫あり",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001686528&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0FHVZ6S86%252fref%253dasc_df_B0FHVZ6S861798315200000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0FHVZ6S86_K0001686528_91d%2526me%253dAN1VRQENFRJN5&Hash=51289db5950cabeae795cad0974aa000",
+          "source": "kakaku"
+        },
         "tsukumo": {
           "shopId": "tsukumo",
           "title": "GIGABYTE GV-N507TWF3OC-16GD [PCIExp 16GB]",
@@ -358,15 +380,15 @@
           "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1827&PrdKey=K0001686528&Url=http%3a%2f%2fck.jp.ap.valuecommerce.com%2fservlet%2freferral%3fsid%3d36997%26pid%3d878233630%26vc_url%3dhttp%253A%252F%252Fshop.tsukumo.co.jp%252Fgoods%252F0409172450017%252F%253Fcid%253Dkakakukcom&Hash=8e2c625bbb65ea492c0f2559a5f236b3",
           "source": "kakaku"
         },
-        "amazon": {
-          "shopId": "amazon",
+        "yodobashi": {
+          "shopId": "yodobashi",
           "title": "GIGABYTE GV-N507TWF3OC-16GD [PCIExp 16GB]",
-          "priceYen": 240209,
+          "priceYen": 264230,
           "originalPriceYen": null,
-          "explicitPointYen": 2402,
+          "explicitPointYen": 26423,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001686528&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0FHVZ6S86%252fref%253dasc_df_B0FHVZ6S861798275600000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0FHVZ6S86_K0001686528_91d%2526me%253dAN1VRQENFRJN5&Hash=6d5d3c9ebdb997fd0c28d03a9ad5bc5e",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=2220&PrdKey=K0001686528&Url=http%3a%2f%2fwww.yodobashi.com%2fec%2fproduct%2f100000001009239260%3fkad1%3d1%26xfr%3dkad%26utm_source%3dkakaku%26utm_medium%3dcpc%26utm_term%3dGeforce%2bRTX%2b5070%2bTi%25E6%2590%25AD%25E8%25BC%2589%2b%25E3%2582%25B0%25E3%2583%25A9%25E3%2583%2595%25E3%2582%25A3%25E3%2583%2583%25E3%2582%25AF%25E3%2583%259C%25E3%2583%25BC%25E3%2583%2589%2bGV-N507TWF3OC-16GD&Hash=4e9434658e3ccf88fc7ff78e909d23d1",
           "source": "kakaku"
         }
       },
@@ -478,7 +500,7 @@
           "explicitPointYen": 1543,
           "isSale": false,
           "stockText": "在庫あり",
-          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001679747&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DX7JJ87N%252fref%253dasc_df_B0DX7JJ87N1798275600000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DX7JJ87N_K0001679747_6d3%2526me%253dAN1VRQENFRJN5&Hash=dba3b3108621745369a57c6ce2589fee",
+          "url": "https://c.kakaku.com/forwarder/forward.aspx?ShopCD=1208&PrdKey=K0001679747&Url=https%3a%2f%2fkakaku.com%2fpt%2fard.asp%3furl%3dhttps%253a%252f%252fwww.amazon.co.jp%252fdp%252fB0DX7JJ87N%252fref%253dasc_df_B0DX7JJ87N1798336800000%253ftag%253dkakaku-subtag-22%2526linkCode%253ddf0%2526ascsubtag%253dkakaku-pc-pcparts-22_B0DX7JJ87N_K0001679747_6d3%2526me%253dAN1VRQENFRJN5&Hash=6e99ae351cf0fcf3e6de39a14821892f",
           "source": "kakaku"
         },
         "sofmap": {
