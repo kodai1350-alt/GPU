@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T16:50:13.504Z",
+  "updatedAt": "2026-12-28T05:06:34.099Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -162,7 +162,7 @@
         "minTaxShop": "kakaku_other",
         "minEffPrice": 311182,
         "minEffShop": "kakaku_other",
-        "shopCount": 4
+        "shopCount": 6
       }
     ],
     "rx-9070-xt": [
@@ -405,10 +405,10 @@
       {
         "date": "2026-12-28",
         "minTaxPrice": 237800,
-        "minTaxShop": "tsukumo",
+        "minTaxShop": "amazon",
         "minEffPrice": 235422,
-        "minEffShop": "tsukumo",
-        "shopCount": 3
+        "minEffShop": "amazon",
+        "shopCount": 4
       }
     ],
     "rx-9070": [
@@ -610,6 +610,14 @@
       },
       {
         "date": "2026-12-27",
+        "minTaxPrice": 325256,
+        "minTaxShop": "amazon",
+        "minEffPrice": 322003,
+        "minEffShop": "amazon",
+        "shopCount": 1
+      },
+      {
+        "date": "2026-12-28",
         "minTaxPrice": 325256,
         "minTaxShop": "amazon",
         "minEffPrice": 322003,
