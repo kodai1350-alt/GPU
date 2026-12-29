@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T20:38:57.138Z",
+  "updatedAt": "2026-12-29T06:13:38.769Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -534,9 +534,9 @@
       },
       {
         "date": "2026-12-29",
-        "minTaxPrice": 156980,
+        "minTaxPrice": 131790,
         "minTaxShop": "amazon",
-        "minEffPrice": 155410,
+        "minEffPrice": 130472,
         "minEffShop": "amazon",
         "shopCount": 1
       }
