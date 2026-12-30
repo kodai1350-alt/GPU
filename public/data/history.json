@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:46:12.542Z",
+  "updatedAt": "2026-12-30T05:19:37.624Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -375,6 +375,14 @@
         "minEffPrice": 329670,
         "minEffShop": "amazon",
         "shopCount": 1
+      },
+      {
+        "date": "2026-12-30",
+        "minTaxPrice": 333000,
+        "minTaxShop": "amazon",
+        "minEffPrice": 329670,
+        "minEffShop": "amazon",
+        "shopCount": 1
       }
     ],
     "rtx-5070-ti": [
@@ -468,10 +476,10 @@
       },
       {
         "date": "2026-12-30",
-        "minTaxPrice": 244800,
-        "minTaxShop": "dospara",
-        "minEffPrice": 242352,
-        "minEffShop": "tsukumo",
+        "minTaxPrice": 234800,
+        "minTaxShop": "joshin",
+        "minEffPrice": 232452,
+        "minEffShop": "joshin",
         "shopCount": 4
       }
     ],
@@ -578,7 +586,7 @@
         "minTaxShop": "amazon",
         "minEffPrice": 155410,
         "minEffShop": "amazon",
-        "shopCount": 1
+        "shopCount": 4
       }
     ],
     "rx-7900-xt": [
@@ -828,10 +836,10 @@
       },
       {
         "date": "2026-12-30",
-        "minTaxPrice": 149980,
+        "minTaxPrice": 144980,
         "minTaxShop": "pckoubou",
-        "minEffPrice": 149968,
-        "minEffShop": "kakaku_other",
+        "minEffPrice": 144980,
+        "minEffShop": "pckoubou",
         "shopCount": 6
       }
     ],
