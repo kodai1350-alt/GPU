@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T17:58:01.201Z",
+  "updatedAt": "2027-01-02T05:09:27.749Z",
   "byGpu": {
     "rtx-5090": [
       {
@@ -242,7 +242,7 @@
         "minTaxShop": "dospara",
         "minEffPrice": 318201,
         "minEffShop": "dospara",
-        "shopCount": 5
+        "shopCount": 6
       }
     ],
     "rx-9070-xt": [
@@ -463,6 +463,14 @@
         "minEffPrice": 329670,
         "minEffShop": "amazon",
         "shopCount": 1
+      },
+      {
+        "date": "2027-01-02",
+        "minTaxPrice": 333000,
+        "minTaxShop": "amazon",
+        "minEffPrice": 329670,
+        "minEffShop": "amazon",
+        "shopCount": 1
       }
     ],
     "rtx-5070-ti": [
@@ -572,10 +580,10 @@
       },
       {
         "date": "2027-01-02",
-        "minTaxPrice": 244800,
-        "minTaxShop": "dospara",
-        "minEffPrice": 243576,
-        "minEffShop": "dospara",
+        "minTaxPrice": 240209,
+        "minTaxShop": "amazon",
+        "minEffPrice": 237807,
+        "minEffShop": "amazon",
         "shopCount": 2
       }
     ],
@@ -1032,7 +1040,7 @@
         "minTaxShop": "pckoubou",
         "minEffPrice": 144980,
         "minEffShop": "pckoubou",
-        "shopCount": 14
+        "shopCount": 15
       }
     ],
     "rx-9070-gre-12gb": [
