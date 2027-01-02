@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GPU価格・性能比較 | 価格.com全店＋主要11店最安と3DMarkスコア</title>
+  <title>GPU価格・性能比較 | 国内ショップ最安と3DMarkスコア</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -15,7 +15,7 @@
     <div class="container topbar-inner">
       <div class="brand">
         <h1 class="brand-title">GPU価格・性能比較</h1>
-        <p class="brand-sub">価格.com掲載全店＋主要11ショップの新品在庫最安と3DMarkスコア</p>
+        <p class="brand-sub">国内主要11店・各通販ショップの新品在庫最安と3DMarkスコア</p>
       </div>
 
       <div class="topbar-actions">
@@ -75,7 +75,7 @@
         </div>
         <div class="summary-metric">
           <div class="summary-label">集計対象ショップ</div>
-          <div class="summary-value"><span id="kpiActiveShops">主要11店＋価格.com</span></div>
+          <div class="summary-value"><span id="kpiActiveShops">--</span><span class="summary-unit"> / <span id="kpiTotalShops">--</span> 店舗</span></div>
           <div class="summary-sub" id="kpiPriceModeDesc">税込価格基準</div>
         </div>
       </div>
@@ -207,15 +207,19 @@
         <!-- Shops ON/OFF -->
         <div class="control-block shop-filter-block">
           <div class="control-label-row">
-            <span class="control-label">対象ショップ</span>
+            <span class="control-label">対象ショップ（店舗別にON/OFF可）</span>
             <div class="shop-bulk-btns">
-              <button type="button" id="shopsAllOnBtn" class="mini-link">全選択（価格.com含む）</button>
+              <button type="button" id="shopsAllOnBtn" class="mini-link">全店舗</button>
               <button type="button" id="shopsMajor11Btn" class="mini-link">主要11店のみ</button>
               <button type="button" id="shopsPcSpecialtyBtn" class="mini-link">PC専門店のみ</button>
               <button type="button" id="shopsMassRetailBtn" class="mini-link">家電量販・Amazon</button>
             </div>
           </div>
           <div id="shopFilterGroup" class="pill-group shop-pills"></div>
+          <div id="extraShopSection" class="extra-shop-section hidden">
+            <div class="extra-shop-label">その他の取扱ショップ</div>
+            <div id="extraShopFilterGroup" class="pill-group shop-pills"></div>
+          </div>
         </div>
       </div>
     </section>

@@ -11,12 +11,19 @@ const SHOPS_META = [
   { id: 'edion', name: 'エディオン', shortName: 'エディオン', color: '#2563eb', defaultPointRate: 1, group: 'mass', searchUrl: (q) => `https://www.edion.com/item_list.html?keyword=${encodeURIComponent(q + ' グラフィックボード')}` },
   { id: 'tsukumo', name: 'ツクモ', shortName: 'ツクモ', color: '#f59e0b', defaultPointRate: 1, group: 'pc', searchUrl: (q) => `https://shop.tsukumo.co.jp/search/?keyword=${encodeURIComponent(q)}&c1=201800000000000` },
   { id: 'applied', name: 'アプライド', shortName: 'アプライド', color: '#8b5cf6', defaultPointRate: 1, group: 'pc', searchUrl: (q) => `https://shop.applied-net.co.jp/view/search?search_keyword=${encodeURIComponent(q)}` },
-  { id: 'yodobashi', name: 'ヨドバシカメラ', shortName: 'ヨドバシ', color: '#dc2626', defaultPointRate: 10, group: 'mass', searchUrl: (q) => `https://www.yodobashi.com/category/19531/252001/250035/?word=${encodeURIComponent(q)}` },
-  { id: 'kakaku_other', name: '価格.com掲載店（その他）', shortName: '価格.com全店', color: '#059669', defaultPointRate: 0, group: 'kakaku', searchUrl: (q) => `https://kakaku.com/search_results/${encodeURIComponent(q)}/` }
+  { id: 'yodobashi', name: 'ヨドバシカメラ', shortName: 'ヨドバシ', color: '#dc2626', defaultPointRate: 10, group: 'mass', searchUrl: (q) => `https://www.yodobashi.com/category/19531/252001/250035/?word=${encodeURIComponent(q)}` }
 ];
 
 const SHOP_MAP = Object.fromEntries(SHOPS_META.map((s) => [s.id, s]));
-const MAJOR_SHOP_IDS = SHOPS_META.filter((s) => s.id !== 'kakaku_other').map((s) => s.id);
+const MAJOR_SHOP_IDS = SHOPS_META.map((s) => s.id);
+
+function getOfferShopKey(offer) {
+  if (!offer) return '';
+  if (offer.shopId === 'kakaku_other' && offer.shopName) {
+    return `kshop:${offer.shopName}`;
+  }
+  return offer.shopId;
+}
 
 function getOfferShopName(offer, short = false) {
   if (!offer) return '';
@@ -68,6 +75,8 @@ const state = {
   budgetMin: 0,
   budgetMax: 0,
   selectedVrams: new Set(),
+  dynamicShops: [], // [{ id: 'kshop:<name>', name, count }]
+  shopsInitialized: false,
   enabledShops: new Set(SHOPS_META.map((s) => s.id)),
   pointRates: loadSavedPointRates(),
   searchQuery: '',
@@ -202,7 +211,7 @@ function computeGpuRow(gpu) {
   const rawOffers = Object.values(priceSlot.offers || {});
 
   const computedOffers = rawOffers
-    .filter((o) => state.enabledShops.has(o.shopId))
+    .filter((o) => state.enabledShops.has(getOfferShopKey(o)))
     .map(computeOfferMetrics)
     .sort((a, b) => a.activePriceYen - b.activePriceYen);
 
@@ -522,18 +531,66 @@ function renderVramFilters() {
   ].join('');
 }
 
+function getAllShopIds() {
+  return [...MAJOR_SHOP_IDS, ...state.dynamicShops.map((s) => s.id)];
+}
+
+function syncDynamicShopsFromLatest() {
+  const counts = new Map();
+  const byGpu = state.latest?.byGpu || {};
+  for (const slot of Object.values(byGpu)) {
+    for (const o of Object.values(slot.offers || {})) {
+      if (o.shopId === 'kakaku_other' && o.shopName) {
+        const name = String(o.shopName).trim();
+        if (!name) continue;
+        counts.set(name, (counts.get(name) || 0) + 1);
+      }
+    }
+  }
+  const prevKnown = new Set(state.dynamicShops.map((s) => s.id));
+  state.dynamicShops = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
+    .map(([name, count]) => ({ id: `kshop:${name}`, name, count }));
+
+  if (!state.shopsInitialized) {
+    state.enabledShops = new Set(getAllShopIds());
+    state.shopsInitialized = true;
+  } else {
+    for (const s of state.dynamicShops) {
+      if (!prevKnown.has(s.id)) state.enabledShops.add(s.id);
+    }
+  }
+}
+
 function renderShopFilters() {
   const wrap = $('shopFilterGroup');
   wrap.innerHTML = SHOPS_META.map((s) => {
     const active = state.enabledShops.has(s.id);
     const rate = state.pointRates[s.id] ?? s.defaultPointRate;
     return `
-      <button type="button" class="pill shop-pill ${active ? 'active' : ''}" data-shop="${s.id}">
+      <button type="button" class="pill shop-pill ${active ? 'active' : ''}" data-shop="${esc(s.id)}">
         <span>${esc(s.shortName)}</span>
         ${rate > 0 ? `<small>${rate}%</small>` : ''}
       </button>
     `;
   }).join('');
+
+  const extraSec = $('extraShopSection');
+  const extraWrap = $('extraShopFilterGroup');
+  if (extraSec && extraWrap) {
+    if (state.dynamicShops.length > 0) {
+      extraSec.classList.remove('hidden');
+      extraWrap.innerHTML = state.dynamicShops
+        .map((s) => {
+          const active = state.enabledShops.has(s.id);
+          return `<button type="button" class="pill shop-pill shop-pill-extra ${active ? 'active' : ''}" data-shop="${esc(s.id)}">${esc(s.name)}</button>`;
+        })
+        .join('');
+    } else {
+      extraSec.classList.add('hidden');
+      extraWrap.innerHTML = '';
+    }
+  }
 }
 
 function renderDetailRowHtml(row) {
@@ -672,11 +729,10 @@ function renderTable() {
   $('kpiPriced').textContent = pricedRows.length;
   $('kpiSaleCount').textContent = pricedRows.filter((r) => r.hasSale).length;
   $('kpiAtlCount').textContent = pricedRows.filter((r) => r.isAllTimeLow).length;
-  const majorEnabledCount = MAJOR_SHOP_IDS.filter((id) => state.enabledShops.has(id)).length;
-  const hasKakakuAll = state.enabledShops.has('kakaku_other');
-  $('kpiActiveShops').innerHTML = hasKakakuAll
-    ? `${majorEnabledCount}<span class="summary-unit">店＋価格.com全店</span>`
-    : `${majorEnabledCount}<span class="summary-unit"> / ${MAJOR_SHOP_IDS.length} 店舗</span>`;
+  const allShopIds = getAllShopIds();
+  const enabledCount = allShopIds.filter((id) => state.enabledShops.has(id)).length;
+  $('kpiActiveShops').textContent = enabledCount;
+  if ($('kpiTotalShops')) $('kpiTotalShops').textContent = allShopIds.length;
   $('kpiPriceModeDesc').textContent = state.priceMode === 'eff' ? '実質価格基準（ポイント込）' : '税込価格基準';
 
   const bestCospaRow = [...pricedRows].filter((r) => r.cospa).sort((a, b) => b.cospa - a.cospa)[0];
@@ -698,7 +754,7 @@ function renderTable() {
     (state.budgetMin > 0 || state.budgetMax > 0 ? 1 : 0) +
     state.selectedVrams.size +
     (state.inStockOnly ? 1 : 0) +
-    (state.enabledShops.size < SHOPS_META.length ? 1 : 0);
+    (enabledCount < allShopIds.length ? 1 : 0);
   const mfBadge = $('mobileActiveFilterBadge');
   if (mfBadge) {
     if (activeFilterCount > 0) {
@@ -1195,6 +1251,7 @@ async function loadBootstrap(allowAutoTrigger = true) {
       state.latest = data.latest || null;
       state.history = data.history || { byGpu: {} };
 
+      syncDynamicShopsFromLatest();
       renderVramFilters();
       renderShopFilters();
       renderTable();
@@ -1221,6 +1278,7 @@ async function loadBootstrap(allowAutoTrigger = true) {
   state.catalog = cat.gpus || [];
   state.latest = latest;
   state.history = hist || { byGpu: {} };
+  syncDynamicShopsFromLatest();
   renderVramFilters();
   renderShopFilters();
   renderTable();
@@ -1372,7 +1430,7 @@ function bindEvents() {
   });
 
   // Shop ON/OFF pills
-  $('shopFilterGroup').addEventListener('click', (e) => {
+  const handleShopPillClick = (e) => {
     const btn = e.target.closest('button[data-shop]');
     if (!btn) return;
     const id = btn.dataset.shop;
@@ -1384,10 +1442,14 @@ function bindEvents() {
     }
     renderShopFilters();
     renderTable();
-  });
+  };
+
+  $('shopFilterGroup').addEventListener('click', handleShopPillClick);
+  const extraShopFilterGroup = $('extraShopFilterGroup');
+  if (extraShopFilterGroup) extraShopFilterGroup.addEventListener('click', handleShopPillClick);
 
   $('shopsAllOnBtn').addEventListener('click', () => {
-    state.enabledShops = new Set(SHOPS_META.map((s) => s.id));
+    state.enabledShops = new Set(getAllShopIds());
     renderShopFilters();
     renderTable();
   });
@@ -1402,13 +1464,19 @@ function bindEvents() {
   }
 
   $('shopsPcSpecialtyBtn').addEventListener('click', () => {
-    state.enabledShops = new Set(SHOPS_META.filter((s) => s.group === 'pc').map((s) => s.id));
+    const extraPc = state.dynamicShops
+      .filter((s) => /アーク|pc-|pc\s*depot|pcボンバー|アキバ|zoa|pgダイレクト/i.test(s.name))
+      .map((s) => s.id);
+    state.enabledShops = new Set([...SHOPS_META.filter((s) => s.group === 'pc').map((s) => s.id), ...extraPc]);
     renderShopFilters();
     renderTable();
   });
 
   $('shopsMassRetailBtn').addEventListener('click', () => {
-    state.enabledShops = new Set(SHOPS_META.filter((s) => s.group === 'mass').map((s) => s.id));
+    const extraMass = state.dynamicShops
+      .filter((s) => /ノジマ|xprice|ecjoy|ムラウチ|楽天|qoo10|ocn|イートレンド|アサヒデンキ|ディーライズ/i.test(s.name))
+      .map((s) => s.id);
+    state.enabledShops = new Set([...SHOPS_META.filter((s) => s.group === 'mass').map((s) => s.id), ...extraMass]);
     renderShopFilters();
     renderTable();
   });
@@ -1427,7 +1495,7 @@ function bindEvents() {
     state.budgetMax = 0;
     state.selectedVrams.clear();
     state.inStockOnly = false;
-    state.enabledShops = new Set(SHOPS_META.map((s) => s.id));
+    state.enabledShops = new Set(getAllShopIds());
     $('searchInput').value = '';
     $('inStockOnlyCheck').checked = false;
     document.querySelectorAll('.series-groups button[data-vendor]').forEach((b) => b.classList.remove('active'));
