@@ -144,25 +144,34 @@ export async function fetchKakaku(gpus, matchGpu, onLog = () => {}) {
     if (g.tier === 'main') specGroups.get(key).isMain = true;
   }
 
+  // Use compact paginated popular/price lists + main current chips + workstation lists
+  // (avoids 90+ rapid list hits that trigger Kakaku rate-limiting on cloud CI runners!)
+  const mainChipGroups = [...specGroups.values()].filter((g) => g.isMain);
   const groupList = [
-    ...specGroups.values(),
-    // Workstation / Quadro / RTX Ada / RTX A / RTX PRO / Radeon PRO keyword lists
+    // Broad paginated popular & lowest-price lists (covers main, legacy & newly listed GPUs in 8 calls)
+    { key: 'pop_1', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=e2', gpus: [], isMain: true },
+    { key: 'pop_2', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=e2&pdf_pg=2', gpus: [], isMain: true },
+    { key: 'pop_3', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=e2&pdf_pg=3', gpus: [], isMain: true },
+    { key: 'pop_4', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=e2&pdf_pg=4', gpus: [], isMain: true },
+    { key: 'pop_5', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=e2&pdf_pg=5', gpus: [], isMain: true },
+    { key: 'low_1', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1', gpus: [], isMain: false },
+    { key: 'low_2', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_pg=2', gpus: [], isMain: false },
+    { key: 'low_3', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_pg=3', gpus: [], isMain: false },
+    // Main active chip specs
+    ...mainChipGroups,
+    // Workstation / Quadro / RTX Ada / RTX PRO / Radeon PRO keyword lists
     { key: 'kw_quadro', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=Quadro', gpus: [], isMain: false },
     { key: 'kw_rtx_ada', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+Ada', gpus: [], isMain: false },
     { key: 'kw_rtx_pro', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+PRO', gpus: [], isMain: false },
     { key: 'kw_radeon_pro', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=Radeon+PRO', gpus: [], isMain: false },
-    { key: 'kw_nv_t1000', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=NVIDIA+T1000', gpus: [], isMain: false },
-    { key: 'kw_nv_t400', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=NVIDIA+T400', gpus: [], isMain: false },
-    { key: 'kw_rtx_a2000', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+A2000', gpus: [], isMain: false },
-    { key: 'kw_rtx_a1000', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+A1000', gpus: [], isMain: false },
-    { key: 'kw_rtx_a400', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=RTX+A400', gpus: [], isMain: false }
+    { key: 'kw_rtx_a', urlOverride: 'https://kakaku.com/pc/videocard/itemlist.aspx?pdf_se=2&pdf_so=p1&pdf_kw=NVIDIA+RTX+A', gpus: [], isMain: false }
   ];
-  onLog(`価格.com: ${groupList.length} チップ・ワークステーションの新品最安一覧を取得中...`);
+  onLog(`価格.com: ${groupList.length} ページ・主要チップの新品最安一覧を取得中...`);
 
   // Store per-GPU ranked cheapest items so we inspect round-robin (rank 1 of EVERY GPU first!)
   const itemsByRank = [[], [], []];
 
-  await mapPool(groupList, 5, async (grp) => {
+  await mapPool(groupList, 3, async (grp) => {
     const url = grp.urlOverride || `https://kakaku.com/pc/videocard/itemlist.aspx?${grp.param}=${grp.val}&pdf_se=2&pdf_so=p1`;
     const html = await fetchHtml(url, { charset: 'shift_jis', timeoutMs: 12000 });
 

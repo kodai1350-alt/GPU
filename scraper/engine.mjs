@@ -124,11 +124,13 @@ export async function runPriceUpdate({ onProgress = () => {} } = {}) {
     })
   );
 
-  // If network was offline / zero offers found, preserve previous cache instead of wiping it
-  if (allOffers.length === 0) {
-    const existing = await loadLatestPrices();
+  // If network was offline OR crawl was severely rate-limited (<35% of previous coverage), preserve previous cache!
+  const matchedGpuIds = new Set(allOffers.map((o) => o.gpuId));
+  const existing = await loadLatestPrices();
+  const minHealthy = existing && existing.gpusWithPrices >= 30 ? Math.floor(existing.gpusWithPrices * 0.35) : 0;
+  if (allOffers.length === 0 || (minHealthy > 0 && matchedGpuIds.size < minHealthy)) {
     if (existing && existing.totalOffersMatched > 0) {
-      emit('オフラインまたは取得0件のため、前回の価格キャッシュを保持しました。');
+      emit(`取得件数が極端に少ないため（${matchedGpuIds.size}機種）、前回の価格キャッシュを保持しました。`);
       return { latest: existing, history: await loadHistory() };
     }
   }
